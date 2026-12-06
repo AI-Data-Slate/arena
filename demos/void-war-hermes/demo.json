@@ -1,0 +1,20 @@
+{
+  "title": "Void War Rebellion (Hermes)",
+  "slug": "void-war-hermes",
+  "family": "hermes",
+  "model": "gemini-4-neon-high",
+  "harness": "hermes-agent",
+  "route": "antigravity-subscription-directsdk",
+  "date": "2026-12-06",
+  "prompt_ref": "bakeoffs/void-war/PROMPT.md",
+  "receipts": {
+    "wall_minutes": 25,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "transcript_ref": "bakeoffs/void-war/transcripts/hermes.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:void-war", "turn-based", "tactics", "space-combat"]
+}
