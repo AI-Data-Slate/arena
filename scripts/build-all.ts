@@ -68,6 +68,25 @@ export async function buildAll(): Promise<void> {
   }
 
   await writeFile(path.join(dist, 'demos.json'), `${JSON.stringify(index, null, 2)}\n`);
+
+  // Static route stubs: Pages and vite preview serve these directory indexes directly,
+  // so deep links work without a rewrite rule.
+  const indexHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
+  const bakeoffIds = new Set<string>(['void-war']);
+  for (const manifest of index) {
+    for (const tag of manifest.tags) {
+      if (tag.startsWith('bakeoff:')) bakeoffIds.add(tag.slice('bakeoff:'.length));
+    }
+  }
+  const stubs = [
+    path.join(dist, 'demo', 'index.html'),
+    ...[...bakeoffIds].map((id) => path.join(dist, 'bakeoff', id, 'index.html')),
+    ...index.map((manifest) => path.join(dist, 'demo', manifest.slug, 'index.html')),
+  ];
+  for (const stub of stubs) {
+    await mkdir(path.dirname(stub), { recursive: true });
+    await writeFile(stub, indexHtml);
+  }
   console.log(`Built site and ${index.length} demo(s) into dist/ (base ${base}).`);
 }
 

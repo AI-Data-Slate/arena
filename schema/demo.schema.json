@@ -25,7 +25,10 @@
     "harness": { "type": "string", "minLength": 1 },
     "route": { "type": "string", "minLength": 1 },
     "date": { "type": "string", "format": "date" },
-    "prompt_ref": { "type": "string", "minLength": 1 },
+    "prompt_ref": {
+      "type": "string",
+      "pattern": "^(?:https:\\/\\/[^\\s#]+(?:#[A-Za-z0-9._-]+)?|[A-Za-z0-9._~-]+(?:\\/[A-Za-z0-9._~-]+)*(?:#[A-Za-z0-9._-]+)?)$"
+    },
     "receipts": {
       "type": "object",
       "additionalProperties": false,
@@ -50,6 +53,12 @@
       "type": "object",
       "additionalProperties": { "type": "number" }
     },
-    "tags": { "type": "array", "items": { "type": "string" } }
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:[A-Za-z0-9._~-]+|[A-Za-z0-9._~-]+:[A-Za-z0-9._~/-]+)$"
+      }
+    }
   }
 }
