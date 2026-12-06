@@ -15,6 +15,16 @@
     "transcript_ref": "bakeoffs/void-war/transcripts/hermes.md",
     "nudges": []
   },
-  "scores": {},
+  "scores": {
+    "acceptance": 30,
+    "fidelity": 20,
+    "feel": 15,
+    "visual": 9.5,
+    "mobile": 9,
+    "code": 9.5,
+    "receipts": 1.25,
+    "total": 94.3,
+    "overall": 9.4
+  },
   "tags": ["bakeoff:void-war", "turn-based", "tactics", "space-combat"]
 }

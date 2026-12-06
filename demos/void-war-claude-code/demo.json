@@ -15,6 +15,16 @@
     "transcript_ref": "bakeoffs/void-war/transcripts/claude-code.md",
     "nudges": []
   },
-  "scores": {},
+  "scores": {
+    "acceptance": 30,
+    "fidelity": 20,
+    "feel": 15,
+    "visual": 9.5,
+    "mobile": 9,
+    "code": 10,
+    "receipts": 4.27,
+    "total": 97.8,
+    "overall": 9.8
+  },
   "tags": ["bakeoff:void-war", "game", "turn-based", "svg"]
 }
