@@ -1,0 +1,20 @@
+{
+  "title": "Void War Rebellion",
+  "slug": "void-war-claude-code",
+  "family": "void-war",
+  "model": "claude-opus-5-5",
+  "harness": "Claude Code (Claude Agent SDK)",
+  "route": "anthropic/claude-opus-5-5",
+  "date": "2026-12-06",
+  "prompt_ref": "bakeoffs/void-war/PROMPT.md",
+  "receipts": {
+    "wall_minutes": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "transcript_ref": "pending",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:void-war", "game", "turn-based", "svg"]
+}
