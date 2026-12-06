@@ -11,5 +11,11 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["scripts/**/*.ts", "tests/**/*.ts", "playwright.config.ts", "bakeoffs/**/*.ts"]
+  "include": [
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "playwright.config.ts",
+    "playwright.live.config.ts",
+    "bakeoffs/**/*.ts"
+  ]
 }

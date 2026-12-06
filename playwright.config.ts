@@ -6,6 +6,7 @@ const origin = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: 'live/**',
   use: {
     baseURL: `${origin}${base}`,
     ...devices['Desktop Chrome'],
