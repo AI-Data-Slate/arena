@@ -1,4 +1,6 @@
 /** Small typed DOM builder so all manifest text goes through textContent (no HTML injection). */
+import { safeHref } from './url.js';
+
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attrs: Record<string, string> = {},
@@ -18,7 +20,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 export function link(label: string, href: string, testId?: string): HTMLAnchorElement {
-  return el('a', testId ? { href, 'data-testid': testId } : { href }, label);
+  const safe = safeHref(href);
+  return el('a', testId ? { href: safe, 'data-testid': testId } : { href: safe }, label);
 }
 
 export function panel(label: string, ...children: Array<Node | string>): HTMLElement {

@@ -1,12 +1,12 @@
 import './fonts/share-tech-mono.css';
 import './fonts/cinzel.css';
 import './theme.css';
-import { loadDemos, type DemoManifest } from './data.js';
+import { loadDemos, type DemoManifest, type GalleryState } from './data.js';
 import { el, header } from './dom.js';
 import { navigate, parseRoute } from './router.js';
 import { renderBakeoff } from './render-bakeoff.js';
 import { renderDemo } from './render-demo.js';
-import { renderGallery, type GalleryState } from './render-gallery.js';
+import { renderGallery } from './render-gallery.js';
 
 const base = import.meta.env.BASE_URL || '/';
 const shell = document.querySelector<HTMLElement>('[data-testid="arena-shell"]');
@@ -51,7 +51,16 @@ function render(): void {
 document.addEventListener('click', (event) => {
   const target = event.target as Element | null;
   const anchor = target?.closest<HTMLAnchorElement>('a[href]');
-  if (!anchor || anchor.target === '_blank' || event.metaKey || event.ctrlKey) return;
+  if (
+    !anchor ||
+    anchor.target === '_blank' ||
+    anchor.hasAttribute('download') ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
   const url = new URL(anchor.href);
   if (anchor.hash && url.pathname === window.location.pathname) return;
   if (url.origin !== window.location.origin) return;

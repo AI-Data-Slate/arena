@@ -28,7 +28,15 @@ export interface DemoFilters {
   family: string;
 }
 
+export interface GalleryState {
+  filters: DemoFilters;
+}
+
 export const EMPTY_FILTERS: DemoFilters = { model: '', harness: '', family: '' };
+
+export function resetFilters(): GalleryState {
+  return { filters: { ...EMPTY_FILTERS } };
+}
 
 export async function loadDemos(base: string): Promise<DemoManifest[]> {
   const prefix = base.endsWith('/') ? base : `${base}/`;
@@ -59,7 +67,10 @@ export function contestantsFor(demos: DemoManifest[], bakeoffId: string): DemoMa
 export function highestScore(demo: DemoManifest): string | null {
   const values = Object.values(demo.scores).filter((n) => Number.isFinite(n));
   if (values.length === 0) return null;
-  const value = demo.scores.overall ?? values.reduce((a, b) => a + b, 0) / values.length;
+  const overall = demo.scores.overall;
+  const value = Number.isFinite(overall)
+    ? overall
+    : values.reduce((a, b) => a + b, 0) / values.length;
   return `${Number(value.toFixed(1))} / 10`;
 }
 

@@ -1,16 +1,18 @@
 import { contestantsFor, formatDate, highestScore, shotFor, type DemoManifest } from './data.js';
 import { backLink, el, link, panel } from './dom.js';
+import { promptUrl, shotUrl } from './url.js';
 
 const RESULTS_URL = 'https://github.com/AI-Data-Slate/arena/blob/main/bakeoffs/void-war/RESULTS.md';
 
 function contestant(demo: DemoManifest, base: string): HTMLElement {
-  const shot = shotFor(demo);
+  const shot = shotUrl(base, shotFor(demo));
   const frame = el('iframe', {
     class: 'contestant-frame',
     'data-testid': 'contestant-frame',
     src: `${base}demos/${demo.slug}/`,
     title: `${demo.title} live demo`,
     loading: 'lazy',
+    sandbox: 'allow-scripts',
   });
   const visual: HTMLElement = shot
     ? el(
@@ -19,10 +21,10 @@ function contestant(demo: DemoManifest, base: string): HTMLElement {
         el(
           'picture',
           {},
-          el('source', { media: '(max-width: 640px)', srcset: `${base}${shot}` }),
+          el('source', { media: '(max-width: 640px)', srcset: shot }),
           el('img', {
             class: 'contestant-shot',
-            src: `${base}${shot}`,
+            src: shot,
             alt: `${demo.title} screenshot`,
           }),
         ),
@@ -43,7 +45,7 @@ function contestant(demo: DemoManifest, base: string): HTMLElement {
         'div',
         { class: 'contestant-links' },
         link('View details', `${base}demo/${demo.slug}/`),
-        link('View prompt', demo.prompt_ref),
+        link('View prompt', promptUrl(demo.prompt_ref), 'prompt-link'),
       ),
     ),
   );

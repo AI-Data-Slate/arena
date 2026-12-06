@@ -1,5 +1,6 @@
 import { formatDate, highestScore, type DemoManifest } from './data.js';
 import { backLink, el, link, panel } from './dom.js';
+import { promptUrl } from './url.js';
 
 function receiptRow(label: string, value: string): HTMLElement {
   return el('div', { class: 'receipt-row' }, el('dt', { text: label }), el('dd', { text: value }));
@@ -24,6 +25,7 @@ export function renderDemo(demo: DemoManifest | undefined, base: string, root: H
     src: `${base}demos/${demo.slug}/`,
     title: `${demo.title} demo`,
     loading: 'lazy',
+    sandbox: 'allow-scripts',
   });
   const score = highestScore(demo);
   const receipts = el(
@@ -60,7 +62,7 @@ export function renderDemo(demo: DemoManifest | undefined, base: string, root: H
             'p',
             { class: 'prompt-row' },
             'Prompt: ',
-            link('View prompt', demo.prompt_ref, 'prompt-link'),
+            link('View prompt', promptUrl(demo.prompt_ref), 'prompt-link'),
           ),
         ),
       ),

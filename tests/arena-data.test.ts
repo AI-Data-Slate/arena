@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { contestantsFor, filterDemos, highestScore, type DemoManifest } from '../site/src/data.js';
+import {
+  contestantsFor,
+  filterDemos,
+  filterOptions,
+  highestScore,
+  resetFilters,
+  type DemoManifest,
+} from '../site/src/data.js';
+import { promptUrl, safeHref, shotUrl } from '../site/src/url.js';
 
 function demo(overrides: Partial<DemoManifest> = {}): DemoManifest {
   return {
@@ -51,9 +59,10 @@ describe('gallery filters', () => {
     );
   });
 
-  it('exposes sorted unique filter options', () => {
-    // Options are derived from the manifest set, not hard-coded.
-    expect(filterDemos(demos, { model: 'model-z', harness: '', family: '' })).toEqual([]);
+  it('exposes sorted unique filter options and resets filters', () => {
+    expect(filterOptions(demos, 'model')).toEqual(['model-a', 'model-b']);
+    expect(filterOptions(demos, 'harness')).toEqual(['CLI', 'Hermes']);
+    expect(resetFilters().filters).toEqual({ model: '', harness: '', family: '' });
   });
 });
 
@@ -78,5 +87,44 @@ describe('score badge', () => {
     expect(highestScore(demo({ scores: { overall: 7.25 } }))).toBe('7.3 / 10');
     expect(highestScore(demo({ scores: { rules: 4, visuals: 6 } }))).toBe('5 / 10');
     expect(highestScore(demo({ scores: {} }))).toBeNull();
+  });
+
+  it('ignores a non-finite overall score', () => {
+    expect(highestScore(demo({ scores: { overall: Number.NaN, rules: 4, visuals: 6 } }))).toBe(
+      '5 / 10',
+    );
+  });
+});
+
+describe('manifest URLs', () => {
+  it('resolves relative prompt refs to source blob URLs', () => {
+    expect(promptUrl('PLAN.md#what-this-is')).toBe(
+      'https://github.com/AI-Data-Slate/arena/blob/main/PLAN.md#what-this-is',
+    );
+    expect(promptUrl('bakeoffs/void-war/PROMPT.md')).toBe(
+      'https://github.com/AI-Data-Slate/arena/blob/main/bakeoffs/void-war/PROMPT.md',
+    );
+  });
+
+  it('keeps https prompt refs and rejects unsafe refs', () => {
+    const https = 'https://example.org/prompt.md';
+    expect(promptUrl(https)).toBe(https);
+    expect(promptUrl('javascript:alert(1)')).toBe('#');
+    expect(promptUrl('data:text/html,<b>x</b>')).toBe('#');
+  });
+
+  it('only builds shot URLs from safe relative paths', () => {
+    expect(shotUrl('/arena/', 'shots/example.png')).toBe('/arena/shots/example.png');
+    expect(shotUrl('/arena', 'https://evil.example/x.png')).toBeNull();
+    expect(shotUrl('/arena/', 'javascript:alert(1)')).toBeNull();
+  });
+
+  it('never turns a manifest string into a script href', () => {
+    expect(safeHref('javascript:alert(1)')).toBe('#');
+    expect(safeHref('data:text/html,x')).toBe('#');
+    expect(safeHref('/arena/demo/example/')).toBe('/arena/demo/example/');
+    expect(safeHref('https://github.com/AI-Data-Slate/arena')).toBe(
+      'https://github.com/AI-Data-Slate/arena',
+    );
   });
 });

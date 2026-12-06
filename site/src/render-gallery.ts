@@ -1,17 +1,14 @@
 import {
-  EMPTY_FILTERS,
   filterDemos,
   filterOptions,
   formatDate,
   highestScore,
   type DemoFilters,
   type DemoManifest,
+  type GalleryState,
 } from './data.js';
 import { el, panel } from './dom.js';
-
-export interface GalleryState {
-  filters: DemoFilters;
-}
+import { safeHref } from './url.js';
 
 function select(
   testId: string,
@@ -56,7 +53,7 @@ function card(demo: DemoManifest, base: string): HTMLElement {
       el('dt', { text: 'Family' }),
       el('dd', { text: demo.family }),
     ),
-    el('a', { class: 'button-link', href: `${base}demo/${demo.slug}/` }, 'Open demo'),
+    el('a', { class: 'button-link', href: safeHref(`${base}demo/${demo.slug}/`) }, 'Open demo'),
   );
 }
 
@@ -65,33 +62,31 @@ export function renderGallery(
   state: GalleryState,
   base: string,
   root: HTMLElement,
+  focusedFilter: keyof DemoFilters | null = null,
 ): void {
+  const changed = (key: keyof DemoFilters, value: string): void => {
+    state.filters = { ...state.filters, [key]: value };
+    renderGallery(demos, state, base, root, key);
+  };
   const filtersEl = el(
     'div',
     { class: 'filter-bar', role: 'group', 'aria-label': 'Filter demos' },
-    select('filter-model', 'Model', filterOptions(demos, 'model'), state.filters.model, (value) => {
-      state.filters = { ...state.filters, model: value };
-      renderGallery(demos, state, base, root);
-    }),
+    select('filter-model', 'Model', filterOptions(demos, 'model'), state.filters.model, (value) =>
+      changed('model', value),
+    ),
     select(
       'filter-harness',
       'Harness',
       filterOptions(demos, 'harness'),
       state.filters.harness,
-      (value) => {
-        state.filters = { ...state.filters, harness: value };
-        renderGallery(demos, state, base, root);
-      },
+      (value) => changed('harness', value),
     ),
     select(
       'filter-family',
       'Family',
       filterOptions(demos, 'family'),
       state.filters.family,
-      (value) => {
-        state.filters = { ...state.filters, family: value };
-        renderGallery(demos, state, base, root);
-      },
+      (value) => changed('family', value),
     ),
   );
 
@@ -118,10 +113,6 @@ export function renderGallery(
     ),
   );
   // Keep keyboard focus on the filter that was just used when the view re-renders.
-  const active = Object.entries(state.filters).find(([, value]) => value !== '')?.[0];
-  if (active) root.querySelector<HTMLSelectElement>(`[data-testid="filter-${active}"]`)?.focus();
-}
-
-export function resetFilters(): GalleryState {
-  return { filters: { ...EMPTY_FILTERS } };
+  if (focusedFilter)
+    root.querySelector<HTMLSelectElement>(`[data-testid="filter-${focusedFilter}"]`)?.focus();
 }
