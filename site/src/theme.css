@@ -1,0 +1,94 @@
+/* Cogitator theme tokens — shared with demos via relative import. */
+:root {
+  --bg: #07090a;
+  --glass: #0c1410;
+  --phosphor: #39ff88;
+  --phosphor-dim: #1f8a4c;
+  --amber: #ffb000;
+  --alert: #ff3b30;
+  --brass: #b08d57;
+  --gunmetal: #2a2f33;
+  --font-ui: 'Share Tech Mono', ui-monospace, monospace;
+  --font-title: 'Cinzel', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--phosphor);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+}
+
+#app {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.frame {
+  border: 2px solid var(--brass);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background: linear-gradient(var(--gunmetal), #14181a);
+  box-shadow:
+    inset 0 0 0 2px #111,
+    0 0 24px #000;
+}
+
+.rivets {
+  color: var(--brass);
+  letter-spacing: 1rem;
+  text-align: center;
+}
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--amber);
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 12px #ffb00055;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--brass);
+}
+
+.glass {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--phosphor-dim);
+  background: var(--glass);
+  box-shadow: inset 0 0 60px #39ff880d;
+  position: relative;
+}
+
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    #39ff880a 3px,
+    transparent 4px
+  );
+}
+
+.dim {
+  color: var(--phosphor-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

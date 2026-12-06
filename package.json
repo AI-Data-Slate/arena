@@ -1,0 +1,39 @@
+{
+  "name": "ai-data-slate-arena",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "site",
+    "demos/*"
+  ],
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -b tsconfig.json && tsc -p tsconfig.scripts.json --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate-demos.ts",
+    "build": "tsx scripts/build-all.ts",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run validate && VITE_BASE=/arena/ npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

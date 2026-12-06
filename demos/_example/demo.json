@@ -1,0 +1,20 @@
+{
+  "title": "Hello, Cogitator",
+  "slug": "example",
+  "family": "hello-world",
+  "model": "smart-v2",
+  "harness": "Hermes kanban coder worker",
+  "route": "smart-v2",
+  "date": "2026-12-05",
+  "prompt_ref": "PLAN.md#what-this-is",
+  "receipts": {
+    "wall_minutes": 5,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "transcript_ref": "kanban:t_91f9aec2",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["example", "scaffold"]
+}

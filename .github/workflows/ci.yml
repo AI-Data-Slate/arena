@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Lint, typecheck, test, validate
+        run: npm run lint && npm run typecheck && npm run test && npm run validate
+      - name: Build at /arena/
+        run: VITE_BASE=/arena/ npm run build
+      - name: End-to-end smoke
+        run: VITE_BASE=/arena/ npm run e2e
