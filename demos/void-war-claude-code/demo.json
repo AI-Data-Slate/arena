@@ -8,11 +8,11 @@
   "date": "2026-12-06",
   "prompt_ref": "bakeoffs/void-war/PROMPT.md",
   "receipts": {
-    "wall_minutes": 0,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "cost_usd": 0,
-    "transcript_ref": "pending",
+    "wall_minutes": 21.8,
+    "tokens_in": 11873124,
+    "tokens_out": 204428,
+    "cost_usd": 9.34,
+    "transcript_ref": "bakeoffs/void-war/transcripts/claude-code.md",
     "nudges": []
   },
   "scores": {},
