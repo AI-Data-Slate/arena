@@ -127,4 +127,11 @@ describe('manifest URLs', () => {
       'https://github.com/AI-Data-Slate/arena',
     );
   });
+
+  it('rejects protocol-relative URLs', () => {
+    expect(safeHref('//evil.example/x')).toBe('#');
+    expect(safeHref('///evil.example/x')).toBe('#');
+    expect(safeHref('/arena/demo/example/')).toBe('/arena/demo/example/');
+    expect(safeHref('#section')).toBe('#section');
+  });
 });
