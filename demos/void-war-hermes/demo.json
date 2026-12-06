@@ -18,12 +18,12 @@
   "scores": {
     "acceptance": 30,
     "fidelity": 20,
-    "feel": 14.5,
+    "feel": 15,
     "visual": 9.5,
     "mobile": 9,
     "code": 9.5,
     "receipts": 1.25,
-    "total": 93.8,
+    "total": 94.3,
     "overall": 9.4
   },
   "tags": ["bakeoff:void-war", "turn-based", "tactics", "space-combat"]

@@ -10,12 +10,12 @@ playtest, and a source review of the rules engine. The judge did not edit any co
 
 | Contestant | Acceptance (30) | Fidelity (20) | Feel (15) | Visual (10) | Mobile (10) | Code (10) | Receipts (5) | **Total (100)** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| hermes | 30 | 20 | 14.5 | 9.5 | 9 | 9.5 | 1.25 | **93.8** |
-| claude-code | 30 | 20 | 14.5 | 9.5 | 9 | 10 | 4.27 | **97.3** |
-| antigravity | 30 | 20 | 13 | 9 | 9 | 10 | 3.75 | **94.8** |
+| hermes | 30 | 20 | 15 | 9.5 | 9 | 9.5 | 1.25 | **94.3** |
+| claude-code | 30 | 20 | 15 | 9.5 | 9 | 10 | 4.27 | **97.8** |
+| antigravity | 30 | 20 | 14 | 9 | 9 | 10 | 3.75 | **95.8** |
 
-`overall` (0–10, shown on the bake-off page) is `total / 10`: hermes 9.4, claude-code 9.7,
-antigravity 9.5.
+`overall` (0–10, shown on the bake-off page) is `total / 10`: hermes 9.4, claude-code 9.8,
+antigravity 9.6.
 
 ## Acceptance (30) — all three pass 11/11
 
@@ -66,19 +66,21 @@ point was to exercise the full loop, not to win.
 
 | Contestant | Clarity (4) | AI (4) | Feedback (3) | Pace (2) | No soft-locks (2) | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| hermes | 4 | 4 | 3 | 2 | 2 | 15 → 14.5 |
-| claude-code | 4 | 4 | 3 | 2 | 2 | 15 → 14.5 |
-| antigravity | 4 | 4 | 2.5 | 1.5 | 2 | 14 → 13 |
+| hermes | 4 | 4 | 3 | 2 | 2 | 15 |
+| claude-code | 4 | 4 | 3 | 2 | 2 | 15 |
+| antigravity | 4 | 4 | 2.5 | 1.5 | 2 | 14 |
 
 - **Clarity** is strong in all three: the active side, phase, and why a control is disabled are
   always visible. hermes and claude-code additionally print an explicit "why disabled" hint line.
 - **AI** is a credible opponent in all three: it closes, turns to bring weapons to bear, focuses
   fire, and uses special orders (verified in `ai.ts`/`ai/` source and the AI-determinism tests).
 - **Feedback** is readable everywhere (dice tray + combat log). hermes and claude-code show
-  illustrated dice and detailed per-shot logs; antigravity's dice are pipped but its log is more
-  terse and its dice animation is borderline-too-fast (the AC4 flake).
-- **Pace**: no stalls or crashes in any game. antigravity loses 0.5 for the dice-animation timing
-  issue above.
+  illustrated dice and detailed per-shot logs. antigravity's dice are pipped but its combat log is
+  more terse (fewer per-shot details than the other two), so it loses 0.5 here.
+- **Pace**: no stalls or crashes in any game. antigravity loses 0.5 for its dice animation being
+  borderline-too-short (the AC4 flake — the turn-1 initiative roll settled before the test's
+  `data-rolling="true"` assertion ran), which is a distinct finding from the terse-log Feedback
+  deduction above.
 
 ## Visual (10)
 
@@ -91,9 +93,18 @@ point was to exercise the full loop, not to win.
 All three deliver a coherent grimdark sci-fi tabletop look (phosphor/brass/gunmetal, starfield
 board, serif titles + monospace readouts). Ship tokens are distinct per class and faction with
 obvious heading and visible damage state (hits pips/bars, blast markers, critical badges). Polish
-deductions are minor: hermes's dashed selection rings crowd the token labels; claude-code's combat
-log is clipped at the default viewport and its order-percentage labels are tiny; antigravity's
-on-board labels are small and its dimmed controls are low-contrast.
+deductions are minor, each with a screenshot and source reference:
+
+- **hermes** (−0.5): dashed selection rings crowd the token labels
+  (`shots/void-war-hermes-imperial-3-mid-game.png`; `demos/void-war-hermes/src/style.css:252,258,333`).
+- **claude-code** (−0.5): the combat log is clipped at the default viewport and its
+  order-percentage labels are tiny (`shots/void-war-claude-code-imperial-3-mid-game.png`;
+  `demos/void-war-claude-code/src/style.css:494-497` `max-height: 18rem; overflow-y: auto`,
+  `demos/void-war-claude-code/src/ui/panel.ts:130`).
+- **antigravity** (−1): on-board labels are small and its dimmed (disabled) controls are
+  low-contrast (`shots/void-war-antigravity-imperial-3-mid-game.png`;
+  `demos/void-war-antigravity/src/board.ts:321,339`, `demos/void-war-antigravity/src/style.css:44-45`
+  `button:disabled { opacity: 0.38 }`).
 
 ## Mobile (10)
 
@@ -107,7 +118,7 @@ At a 390×844 touch viewport (Pixel 7 emulation), all three have zero horizontal
 board fits the viewport width, and a full activation is playable by touch alone (AC8/AC9 pass, plus
 a judge tap-through). Command buttons are ≥32px (AC8). The shared deduction is ship-token hit
 targets: the visible tokens are ~20–30px, below the 44px comfort guideline, so ship selection is the
-fiddliest touch interaction in all three.
+fiddliest touch interaction in all three (see `shots/void-war-<demo>-mobile.png` for each).
 
 ## Code (10)
 
@@ -127,7 +138,8 @@ stub) is green at the root. Unit-test depth differs:
   worked examples, every battery-table row, column shifts, brace saves, criticals, destruction and
   VP scoring.
 - **hermes**: 11 tests (`engine.test.ts`) covering RNG determinism, geometry, min-move, orders,
-  lance hit targets, victory and AI determinism — solid but with fewer worked-example assertions.
+  lance hit targets, victory and AI determinism — solid but with fewer worked-example assertions
+  than the other two (hence 2.5/3 on tests; `demos/void-war-hermes/src/engine.test.ts`).
 
 ## Receipts (5)
 
@@ -142,8 +154,12 @@ stub) is green at the root. Unit-test depth differs:
   here — a receipts gap, not a speed claim.
 - **Cost** = `2.5 × cheapest / this` using `cost_usd` when every contestant has a known cost,
   otherwise total tokens. Only claude-code has a measurable cost/tokens, so it is the cheapest
-  measurable run (2.5). hermes and antigravity are subscription-billed with no measurable cost or
-  tokens, so each gets 1.25 per the rubric.
+  measurable run (2.5). hermes and antigravity have no measurable cost or tokens, so each gets the
+  1.25 floor per the rubric. Note the distinction: antigravity is genuinely subscription-billed
+  (wall time recorded, no per-run cost/tokens), whereas hermes's receipts are entirely unrecorded
+  (all zeros — no wall time, tokens or cost). hermes already scores 0 on time for that gap; for
+  cost we apply the same 1.25 floor as a no-measurable-cost run so the three are judged on one
+  scale.
 - No contestant used a follow-up nudge (0 deductions).
 
 ## Receipts table (for the bake-off page)
@@ -151,8 +167,8 @@ stub) is green at the root. Unit-test depth differs:
 | Contestant | Model | Harness | Minutes | Tokens in/out | Cost | Score |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | hermes | smart-frontier-v2 | hermes-agent | 0 | 0/0 | $0.00 | 9.4 / 10 |
-| claude-code | claude-opus-5-5 | Claude Code (Claude Agent SDK) | 21.8 | 11,873,124/204,428 | $9.34 | 9.7 / 10 |
-| antigravity | Gemini 4 Hydrogen | Antigravity CLI (agy) | 15.4 | 0/0 | $0.00 | 9.5 / 10 |
+| claude-code | claude-opus-5-5 | Claude Code (Claude Agent SDK) | 21.8 | 11,873,124/204,428 | $9.34 | 9.8 / 10 |
+| antigravity | Gemini 4 Hydrogen | Antigravity CLI (agy) | 15.4 | 0/0 | $0.00 | 9.6 / 10 |
 
 ## Screenshots
 
@@ -167,7 +183,8 @@ Key-moment screenshots for every contestant and faction are in `bakeoffs/void-wa
 ## Verdict
 
 All three builds are complete, faithful, and playable. **claude-code** wins on code quality (the
-most thorough worked-example test suite) and receipts (the only contestant that tracked wall time,
-tokens and cost). **antigravity** is the fastest and near-tied on code, but loses a little on feel
-(a dice-animation timing flake) and receipts (subscription-billed, no per-run cost). **hermes** is
-fully faithful and clean but is docked for recording no wall time/tokens/cost in its receipts.
+most thorough worked-example test suite) and receipts (the only contestant with full receipts —
+wall time, tokens and cost). **antigravity** is the fastest (15.4 min wall time) and near-tied on
+code, but loses a little on feel (a dice-animation timing flake and a terse combat log) and
+receipts (subscription-billed, no per-run cost). **hermes** is fully faithful and clean but is
+docked for recording no wall time/tokens/cost in its receipts.

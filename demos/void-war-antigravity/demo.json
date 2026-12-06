@@ -18,13 +18,13 @@
   "scores": {
     "acceptance": 30,
     "fidelity": 20,
-    "feel": 13,
+    "feel": 14,
     "visual": 9,
     "mobile": 9,
     "code": 10,
     "receipts": 3.75,
-    "total": 94.8,
-    "overall": 9.5
+    "total": 95.8,
+    "overall": 9.6
   },
   "tags": ["bakeoff:void-war", "void-war", "tabletop", "antigravity"]
 }

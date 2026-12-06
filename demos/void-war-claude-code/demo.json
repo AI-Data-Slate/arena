@@ -18,13 +18,13 @@
   "scores": {
     "acceptance": 30,
     "fidelity": 20,
-    "feel": 14.5,
+    "feel": 15,
     "visual": 9.5,
     "mobile": 9,
     "code": 10,
     "receipts": 4.27,
-    "total": 97.3,
-    "overall": 9.7
+    "total": 97.8,
+    "overall": 9.8
   },
   "tags": ["bakeoff:void-war", "game", "turn-based", "svg"]
 }
