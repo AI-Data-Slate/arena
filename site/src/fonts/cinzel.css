@@ -1,0 +1,15 @@
+/* Cinzel — SIL Open Font License 1.1. Self-hosted for the arena shell. */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./cinzel-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./cinzel-700.ttf') format('truetype');
+}

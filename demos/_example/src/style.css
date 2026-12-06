@@ -1,0 +1,10 @@
+body {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.glass {
+  max-width: 30rem;
+  text-align: center;
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-data-slate.github.io/arena/schema/demo.schema.json",
+  "title": "Demo manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "slug",
+    "family",
+    "model",
+    "harness",
+    "route",
+    "date",
+    "prompt_ref",
+    "receipts",
+    "scores",
+    "tags"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "family": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "harness": { "type": "string", "minLength": 1 },
+    "route": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "format": "date" },
+    "prompt_ref": { "type": "string", "minLength": 1 },
+    "receipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_minutes",
+        "tokens_in",
+        "tokens_out",
+        "cost_usd",
+        "transcript_ref",
+        "nudges"
+      ],
+      "properties": {
+        "wall_minutes": { "type": "number", "minimum": 0 },
+        "tokens_in": { "type": "integer", "minimum": 0 },
+        "tokens_out": { "type": "integer", "minimum": 0 },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "transcript_ref": { "type": "string", "minLength": 1 },
+        "nudges": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}
