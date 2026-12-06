@@ -107,3 +107,23 @@ Fonts: "Share Tech Mono" for UI, "Cinzel" for titles (both are OFL Google Fonts,
 - A Field Slate Short of the bake-off results.
 - More demo families.
 - Post-MVP consolidation and an ARCHITECTURE.md lock before feature waves start.
+
+### Post-MVP integration follow-ups (2026-12-06)
+- **Receipts gaps:** `void-war-hermes` reports `wall_minutes: 0` and zero tokens; both other
+  contestants have complete receipts. Recover the Hermes wall time/token counts from its transcript
+  and re-score receipts honestly, or document why they are unavailable. Antigravity has a
+  subscription (no per-token cost) — make that explicit in the receipts panel.
+- **Acceptance flake:** antigravity failed AC4 in 1 of 3 playtest runs (`RESULTS.md`). Investigate
+  the race and harden the contestant or the suite before adding more bake-offs.
+- **Live smoke coverage:** `e2e/live/` checks each demo's select screen and a click into battle.
+  Extend it to play a full seeded game and assert the win/lose screen on the deployed site.
+- **CI parity:** `npm run check` includes `acceptance:stub`, but CI runs only its first five steps.
+  Either run the stub acceptance in CI or document why the fixture is local-only.
+- **Deploy verification:** GitHub Pages redeploys on every push to `main`; the deploy is not
+  instantaneous after a merge. `npm run e2e:live` is a post-merge check, but CI does not gate on it.
+  Consider a live-status badge or a manual run after each judge merge.
+- **Screenshots unused:** playtest PNGs live under `bakeoffs/void-war/shots/`, but no `demo.json`
+  has a `shot:` tag and the build does not copy them into `dist/`, so the compare page shows live
+  iframes only. Either publish a curated shot with a `shot:` tag and copy it into `dist/`, or move
+  the PNGs out of the repo to keep it small.
+
