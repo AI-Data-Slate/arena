@@ -1,0 +1,319 @@
+{
+  "$schema": "./fleets.schema.json",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "board": { "width": 60, "height": 40 },
+  "turnLimit": 6,
+  "classes": [
+    {
+      "id": "sentinel-frigates",
+      "name": "Sentinel Frigate Squadron",
+      "faction": "imperial",
+      "kind": "squadron",
+      "class": "escort",
+      "points": 90,
+      "hits": 3,
+      "speed": 10,
+      "turns": 2,
+      "turnDistance": 0,
+      "shields": 1,
+      "armour": { "prow": 5, "flank": 5, "aft": 5 },
+      "leadership": 7,
+      "weapons": [
+        {
+          "id": "battery",
+          "name": "Frigate Battery",
+          "type": "battery",
+          "strength": 2,
+          "range": 20,
+          "arcs": ["prow", "port", "starboard"]
+        }
+      ]
+    },
+    {
+      "id": "dominion-cruiser",
+      "name": "Dominion Cruiser",
+      "faction": "imperial",
+      "kind": "capital",
+      "class": "cruiser",
+      "points": 180,
+      "hits": 8,
+      "speed": 7,
+      "turns": 1,
+      "turnDistance": 2,
+      "shields": 2,
+      "armour": { "prow": 6, "flank": 5, "aft": 4 },
+      "leadership": 8,
+      "weapons": [
+        {
+          "id": "port-broadside",
+          "name": "Port Broadside",
+          "type": "battery",
+          "strength": 8,
+          "range": 25,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-broadside",
+          "name": "Starboard Broadside",
+          "type": "battery",
+          "strength": 8,
+          "range": 25,
+          "arcs": ["starboard"]
+        },
+        {
+          "id": "prow-lance",
+          "name": "Prow Lance",
+          "type": "lance",
+          "strength": 1,
+          "range": 20,
+          "arcs": ["prow"]
+        }
+      ]
+    },
+    {
+      "id": "bastion-battleship",
+      "name": "Bastion Battleship",
+      "faction": "imperial",
+      "kind": "capital",
+      "class": "battleship",
+      "points": 360,
+      "hits": 12,
+      "speed": 6,
+      "turns": 1,
+      "turnDistance": 3,
+      "shields": 3,
+      "armour": { "prow": 6, "flank": 5, "aft": 4 },
+      "leadership": 8,
+      "weapons": [
+        {
+          "id": "port-broadside",
+          "name": "Port Broadside",
+          "type": "battery",
+          "strength": 12,
+          "range": 25,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-broadside",
+          "name": "Starboard Broadside",
+          "type": "battery",
+          "strength": 12,
+          "range": 25,
+          "arcs": ["starboard"]
+        },
+        {
+          "id": "dorsal-battery",
+          "name": "Dorsal Battery",
+          "type": "battery",
+          "strength": 6,
+          "range": 30,
+          "arcs": ["prow", "port", "starboard"]
+        },
+        {
+          "id": "nova-lance",
+          "name": "Nova Lance",
+          "type": "lance",
+          "strength": 3,
+          "range": 30,
+          "arcs": ["prow"]
+        }
+      ]
+    },
+    {
+      "id": "hexfang-raiders",
+      "name": "Hexfang Raider Squadron",
+      "faction": "traitor",
+      "kind": "squadron",
+      "class": "escort",
+      "points": 90,
+      "hits": 3,
+      "speed": 12,
+      "turns": 2,
+      "turnDistance": 0,
+      "shields": 1,
+      "armour": { "prow": 4, "flank": 4, "aft": 4 },
+      "leadership": 6,
+      "weapons": [
+        {
+          "id": "battery",
+          "name": "Raider Battery",
+          "type": "battery",
+          "strength": 2,
+          "range": 25,
+          "arcs": ["prow"]
+        }
+      ]
+    },
+    {
+      "id": "severance-cruiser",
+      "name": "Severance Cruiser",
+      "faction": "traitor",
+      "kind": "capital",
+      "class": "cruiser",
+      "points": 185,
+      "hits": 8,
+      "speed": 9,
+      "turns": 1,
+      "turnDistance": 2,
+      "shields": 2,
+      "armour": { "prow": 5, "flank": 5, "aft": 4 },
+      "leadership": 7,
+      "weapons": [
+        {
+          "id": "port-battery",
+          "name": "Port Battery",
+          "type": "battery",
+          "strength": 6,
+          "range": 30,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-battery",
+          "name": "Starboard Battery",
+          "type": "battery",
+          "strength": 6,
+          "range": 30,
+          "arcs": ["starboard"]
+        },
+        {
+          "id": "port-lance",
+          "name": "Port Lance",
+          "type": "lance",
+          "strength": 1,
+          "range": 30,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-lance",
+          "name": "Starboard Lance",
+          "type": "lance",
+          "strength": 1,
+          "range": 30,
+          "arcs": ["starboard"]
+        },
+        {
+          "id": "prow-battery",
+          "name": "Prow Battery",
+          "type": "battery",
+          "strength": 4,
+          "range": 30,
+          "arcs": ["prow"]
+        }
+      ]
+    },
+    {
+      "id": "malice-battleship",
+      "name": "Malice Battleship",
+      "faction": "traitor",
+      "kind": "capital",
+      "class": "battleship",
+      "points": 360,
+      "hits": 12,
+      "speed": 7,
+      "turns": 1,
+      "turnDistance": 3,
+      "shields": 3,
+      "armour": { "prow": 5, "flank": 5, "aft": 4 },
+      "leadership": 8,
+      "weapons": [
+        {
+          "id": "port-battery",
+          "name": "Port Battery",
+          "type": "battery",
+          "strength": 10,
+          "range": 30,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-battery",
+          "name": "Starboard Battery",
+          "type": "battery",
+          "strength": 10,
+          "range": 30,
+          "arcs": ["starboard"]
+        },
+        {
+          "id": "port-lance",
+          "name": "Port Lance",
+          "type": "lance",
+          "strength": 2,
+          "range": 30,
+          "arcs": ["port"]
+        },
+        {
+          "id": "starboard-lance",
+          "name": "Starboard Lance",
+          "type": "lance",
+          "strength": 2,
+          "range": 30,
+          "arcs": ["starboard"]
+        }
+      ]
+    }
+  ],
+  "fleets": [
+    {
+      "faction": "imperial",
+      "name": "Imperial Battle Group Resolute",
+      "flagship": "imp-bs",
+      "units": [
+        {
+          "id": "imp-bs",
+          "classId": "bastion-battleship",
+          "name": "Unyielding Oath",
+          "x": 6,
+          "y": 20,
+          "heading": 90
+        },
+        {
+          "id": "imp-cr",
+          "classId": "dominion-cruiser",
+          "name": "Iron Vigil",
+          "x": 8,
+          "y": 12,
+          "heading": 90
+        },
+        {
+          "id": "imp-esc",
+          "classId": "sentinel-frigates",
+          "name": "Sentinel Squadron Aurum",
+          "x": 8,
+          "y": 30,
+          "heading": 90
+        }
+      ]
+    },
+    {
+      "faction": "traitor",
+      "name": "Traitor Raid Fleet Ashen Crown",
+      "flagship": "tra-bs",
+      "units": [
+        {
+          "id": "tra-bs",
+          "classId": "malice-battleship",
+          "name": "Black Covenant",
+          "x": 54,
+          "y": 20,
+          "heading": 270
+        },
+        {
+          "id": "tra-cr",
+          "classId": "severance-cruiser",
+          "name": "Oathbreaker",
+          "x": 52,
+          "y": 28,
+          "heading": 270
+        },
+        {
+          "id": "tra-esc",
+          "classId": "hexfang-raiders",
+          "name": "Hexfang Pack Vex",
+          "x": 52,
+          "y": 10,
+          "heading": 270
+        }
+      ]
+    }
+  ]
+}

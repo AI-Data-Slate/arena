@@ -19,7 +19,9 @@
     "validate": "tsx scripts/validate-demos.ts",
     "build": "tsx scripts/build-all.ts",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run validate && VITE_BASE=/arena/ npm run build && npm run e2e"
+    "acceptance": "playwright test -c bakeoffs/void-war/acceptance/playwright.config.ts",
+    "acceptance:stub": "DEMO_SLUG=void-war-stub ACCEPTANCE_ROOT=bakeoffs/void-war/acceptance/fixtures playwright test -c bakeoffs/void-war/acceptance/playwright.config.ts",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run validate && VITE_BASE=/arena/ npm run build && npm run e2e && npm run acceptance:stub"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
