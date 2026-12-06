@@ -7,6 +7,26 @@ const root = process.cwd();
 const base = process.env.VITE_BASE ?? '/';
 const dist = path.join(root, 'dist');
 
+/** Bake-off ids become directory names, so they must be plain lowercase slugs. */
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Extract a valid bake-off id from a `bakeoff:` tag; null for other/invalid tags. */
+export function bakeoffId(tag: string): string | null {
+  if (!tag.startsWith('bakeoff:')) return null;
+  const id = tag.slice('bakeoff:'.length);
+  return SLUG_PATTERN.test(id) ? id : null;
+}
+
+/** Build a stub path and assert its resolved form cannot escape dist/. */
+export function stubInDist(distDir: string, ...segments: string[]): string {
+  const stub = path.join(distDir, ...segments);
+  const relative = path.relative(distDir, stub);
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw new Error(`Refusing to write stub outside dist/: ${stub}`);
+  }
+  return stub;
+}
+
 function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
@@ -75,13 +95,17 @@ export async function buildAll(): Promise<void> {
   const bakeoffIds = new Set<string>(['void-war']);
   for (const manifest of index) {
     for (const tag of manifest.tags) {
-      if (tag.startsWith('bakeoff:')) bakeoffIds.add(tag.slice('bakeoff:'.length));
+      const id = bakeoffId(tag);
+      if (id) bakeoffIds.add(id);
     }
   }
   const stubs = [
-    path.join(dist, 'demo', 'index.html'),
-    ...[...bakeoffIds].map((id) => path.join(dist, 'bakeoff', id, 'index.html')),
-    ...index.map((manifest) => path.join(dist, 'demo', manifest.slug, 'index.html')),
+    stubInDist(dist, 'demo', 'index.html'),
+    ...[...bakeoffIds].map((id) => {
+      if (!SLUG_PATTERN.test(id)) throw new Error(`Invalid bake-off id: ${id}`);
+      return stubInDist(dist, 'bakeoff', id, 'index.html');
+    }),
+    ...index.map((manifest) => stubInDist(dist, 'demo', manifest.slug, 'index.html')),
   ];
   for (const stub of stubs) {
     await mkdir(path.dirname(stub), { recursive: true });

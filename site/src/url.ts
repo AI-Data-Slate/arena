@@ -3,9 +3,9 @@
 const SOURCE_BLOB = 'https://github.com/AI-Data-Slate/arena/blob/main/';
 const RELATIVE_PATH = /^([A-Za-z0-9._~/-]+)(?:#([A-Za-z0-9._-]+))?$/;
 
-/** Reject javascript:, data: and other non-http(s) URLs before they reach an href. */
+/** Reject javascript:, data:, protocol-relative and other non-http(s) URLs before they reach an href. */
 export function safeHref(href: string): string {
-  return /^(?:https:\/\/|\/|#)/.test(href) ? href : '#';
+  return /^(?:https:\/\/|#|\/(?!\/))/.test(href) ? href : '#';
 }
 
 /** Resolve a manifest prompt reference to a clickable, safe source URL. */
