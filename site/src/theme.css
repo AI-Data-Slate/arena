@@ -84,11 +84,252 @@ h1 {
 }
 
 .dim {
-  color: var(--phosphor-dim);
+  color: #46b46e;
+}
+
+.prompt-row a,
+.results-row a {
+  color: var(--phosphor);
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;
+  }
+}
+
+/* Arena shell: navigation, gallery and views. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--amber);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+.status-line {
+  text-align: center;
+  color: var(--phosphor-dim);
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+}
+.arena-nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.arena-nav a,
+.back-link,
+.button-link,
+.contestant-links a {
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--brass);
+}
+.arena-nav a:hover,
+.back-link:hover,
+.button-link:hover,
+.contestant-links a:hover {
+  color: var(--phosphor);
+  border-bottom-color: var(--phosphor);
+}
+.arena-nav a[aria-current='page'],
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.view-content :is(h2, h3) {
+  color: var(--amber);
+  font-family: var(--font-title);
+  letter-spacing: 0.05em;
+}
+.page-title {
+  margin-bottom: 1rem;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0 1.25rem;
+}
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--brass);
+  font-size: 0.85rem;
+}
+.filter select {
+  background: var(--bg);
+  color: var(--phosphor);
+  border: 1px solid var(--phosphor-dim);
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  min-width: 10rem;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+.demo-card,
+.contestant {
+  border: 1px solid var(--phosphor-dim);
+  background: #08100c;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.demo-card h3,
+.contestant h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--brass);
+  font-size: 0.8rem;
+}
+.score-badge {
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  padding: 0.1rem 0.4rem;
+  white-space: nowrap;
+}
+.score-badge.unscored {
+  color: var(--phosphor-dim);
+  border-color: var(--phosphor-dim);
+}
+.card-meta,
+.receipts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.card-meta dt,
+.receipts dt {
+  color: var(--brass);
+}
+.card-meta dd,
+.receipts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+  gap: 1rem;
+}
+.demo-frame,
+.contestant-frame,
+.contestant-shot {
+  width: 100%;
+  border: 1px solid var(--gunmetal);
+  background: var(--bg);
+}
+.demo-frame,
+.contestant-shot {
+  aspect-ratio: 16 / 10;
+}
+.contestant-frame {
+  aspect-ratio: 4 / 3;
+}
+.bakeoff-note {
+  color: var(--brass);
+}
+.contestant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.contestant-stage {
+  min-height: 8rem;
+}
+.contestant-shot {
+  object-fit: cover;
+}
+.has-shot .contestant-shot {
+  display: none;
+}
+@media (max-width: 640px) {
+  .has-shot .contestant-frame {
+    display: none;
+  }
+  .has-shot .contestant-shot {
+    display: block;
+  }
+}
+.contestant-score {
+  color: var(--amber);
+  font-weight: bold;
+  margin: 0;
+}
+.contestant-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--gunmetal);
+}
+.table-hint {
+  display: none;
+  font-size: 0.8rem;
+  margin: 0 0 0.5rem;
+}
+@media (max-width: 780px) {
+  .table-hint {
+    display: block;
+  }
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+th,
+td {
+  border: 1px solid var(--gunmetal);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+thead th {
+  color: var(--amber);
+}
+.results-row {
+  color: var(--brass);
+}
+.results-row a {
+  color: var(--phosphor);
+}
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  font-size: 0.8rem;
+}
+@media (max-width: 780px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+  #app {
+    padding: 1rem 0.75rem;
   }
 }
