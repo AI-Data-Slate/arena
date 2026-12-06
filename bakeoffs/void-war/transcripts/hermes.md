@@ -2,8 +2,8 @@
 
 - **Contestant**: `hermes` (`demos/void-war-hermes/`)
 - **Harness**: `hermes-agent`
-- **Model**: `gemini-4-neon-high`
-- **Route**: `antigravity-subscription-directsdk`
+- **Model**: `smart-frontier-v2`
+- **Route**: `smart-frontier-v2`
 - **Date**: `2026-12-06`
 - **Prompt**: `bakeoffs/void-war/PROMPT.md`
 - **Nudges**: `[]` (0 follow-up nudges)
