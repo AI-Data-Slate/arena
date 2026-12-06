@@ -1,0 +1,20 @@
+{
+  "title": "Void War Rebellion",
+  "slug": "void-war-hermes",
+  "family": "void-war",
+  "model": "smart-frontier-v2",
+  "harness": "hermes-agent",
+  "route": "smart-frontier-v2",
+  "date": "2026-12-06",
+  "prompt_ref": "bakeoffs/void-war/PROMPT.md",
+  "receipts": {
+    "wall_minutes": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "transcript_ref": "bakeoffs/void-war/transcripts/hermes.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:void-war", "turn-based", "tactics", "space-combat"]
+}

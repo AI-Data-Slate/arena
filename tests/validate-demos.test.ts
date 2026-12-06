@@ -41,4 +41,19 @@ describe('demo manifest validation', () => {
     expect(validate(manifest({ prompt_ref: 'javascript:alert(1)' }))).toBe(false);
     expect(validate(manifest({ tags: ['shot:https://evil.example/x.png'] }))).toBe(false);
   });
+
+  it('restricts bake-off tag ids to lowercase slugs', () => {
+    const validate = createValidator();
+    expect(validate(manifest({ tags: ['bakeoff:void-war-2'] }))).toBe(true);
+    for (const tag of [
+      'bakeoff:',
+      'bakeoff:../evil',
+      'bakeoff:VOID',
+      'bakeoff:two_words',
+      'bakeoff:void--war',
+      'bakeoff:void-war/extra',
+    ]) {
+      expect(validate(manifest({ tags: [tag] })), tag).toBe(false);
+    }
+  });
 });
