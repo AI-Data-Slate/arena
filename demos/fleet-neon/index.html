@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iron Eclipse — Tabletop Fleet Command</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <canvas id="battle-canvas" aria-label="Orbital Tactical Chart"></canvas>
+      <div id="hud-root" class="hud-layer"></div>
+    </div>
+
+    <dialog id="howto-dialog" closedby="any" aria-labelledby="howto-title">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h1 id="howto-title">Admiral's Field Manual</h1>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" aria-label="Close manual">✕</button>
+          </form>
+        </header>
+        <div class="modal-body howto-grid">
+          <section class="rule-card">
+            <h2>1. Alternating Activations</h2>
+            <p>
+              Each turn, commanders alternate activating <strong>one ship at a time</strong>.
+              Pick a ready ship, optionally issue a <strong>Command Order</strong>, manoeuvre along
+              a curved course, then fire weapons and launch ordnance.
+            </p>
+          </section>
+          <section class="rule-card">
+            <h2>2. Momentum &amp; Firing Arcs</h2>
+            <p>
+              Warships are heavy and cannot stop dead. Hover inside the <strong>movement fan</strong>
+              to preview your future firing arcs (<strong>Prow Lance</strong>,
+              <strong>Port</strong> &amp; <strong>Starboard Broadsides</strong>) and live hit odds
+              before committing.
+            </p>
+          </section>
+          <section class="rule-card">
+            <h2>3. Visible d6 Combat &amp; Crits</h2>
+            <p>
+              Weapons roll <strong>d6</strong> on the dice tray. Standard hits land on
+              <strong>4+</strong> (<strong>3+</strong> at Close Range &le; 285u,
+              <strong>5+</strong> at Long Range or through cover). Natural <strong>6s</strong>
+              trigger <strong>Critical Damage</strong> on unshielded hulls!
+            </p>
+          </section>
+          <section class="rule-card">
+            <h2>4. Orders, Ordnance &amp; Terrain</h2>
+            <p>
+              <strong>Lock On</strong> sharpens aim by &minus;1 target and ignores cover;
+              <strong>Hard Turn</strong> whips broadsides around; <strong>Brace</strong> bolsters
+              shields &amp; armor. Launch <strong>Torpedoes</strong> &amp;
+              <strong>Bombers</strong>, capture <strong>Relay Beacons</strong> (+15 VP/turn), use
+              <strong>Asteroids</strong> &amp; <strong>Nebulae</strong> for cover, and watch
+              <strong>Planet Gravity Wells</strong> for slingshot boosts.
+            </p>
+          </section>
+        </div>
+        <footer class="modal-footer">
+          <div class="hotkey-strip">
+            <span><kbd>Tab</kbd> Next Ship</span>
+            <span><kbd>1–5</kbd> Orders</span>
+            <span><kbd>Space</kbd> End Activation</span>
+            <span><kbd>M</kbd> Mute</span>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="btn btn-primary" autofocus>Back to Bridge</button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="fleet-dialog" closedby="any" aria-labelledby="fleet-title">
+      <div class="modal-card modal-wide">
+        <header class="modal-header">
+          <div>
+            <h1 id="fleet-title">Fleet Requisition Dock</h1>
+            <p class="modal-subtitle">Assemble your taskforce within the 1,000-point tonnage limit.</p>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" aria-label="Close fleet builder">✕</button>
+          </form>
+        </header>
+        <div id="fleet-builder-body" class="modal-body"></div>
+        <footer class="modal-footer">
+          <div id="fleet-points-readout" class="points-pill"></div>
+          <div class="modal-actions">
+            <button type="button" id="fleet-reset-btn" class="btn btn-ghost">Balanced Preset</button>
+            <form method="dialog">
+              <button type="submit" class="btn btn-primary" value="confirm" autofocus>Confirm Fleet</button>
+            </form>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

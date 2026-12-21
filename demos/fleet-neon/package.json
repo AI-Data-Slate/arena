@@ -1,0 +1,12 @@
+{
+  "name": "fleet-neon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "shot": "node ../../tools/capture/bin/shot.mjs"
+  }
+}
