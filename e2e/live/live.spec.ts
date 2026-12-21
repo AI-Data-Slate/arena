@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { isIgnorableConsoleError } from './console-filter';
 
 /**
  * Checks the deployed GitHub Pages site (not a local preview). Override with ARENA_LIVE_URL.
@@ -40,10 +41,7 @@ function watch(page: Page): { errors: string[]; offOrigin: string[] } {
   page.on('pageerror', (e) => seen.errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
-    // Chrome's own intervention note when a sandboxed (opaque-origin) game frame has an
-    // `autofocus` control; the site's sandbox causes it and the game is unaffected.
-    if (/^Blocked autofocusing on a <\w+> element in a cross-origin subframe\.$/.test(m.text()))
-      return;
+    if (isIgnorableConsoleError(m.text())) return;
     seen.errors.push(`console: ${m.text()}`);
   });
   page.on('request', (r) => {

@@ -121,6 +121,21 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
       }).length,
   );
   expect(wrapped).toBe(0);
+  // The pair matrix fits the page at 1440px: no sideways scroll, column headings and row names
+  // stay within the container.
+  const matrix = await page.evaluate(() => {
+    const scroll = document.querySelector('[data-testid="pair-matrix"] .table-scroll');
+    const table = document.querySelector('[data-testid="pair-matrix"] table.matrix');
+    return {
+      scrollWidth: scroll?.scrollWidth ?? -1,
+      clientWidth: scroll?.clientWidth ?? -2,
+      tableWidth: table?.getBoundingClientRect().width ?? -1,
+    };
+  });
+  expect(matrix.scrollWidth, 'matrix scrolls sideways at 1440px').toBeLessThanOrEqual(
+    matrix.clientWidth,
+  );
+  expect(matrix.tableWidth).toBeLessThanOrEqual(matrix.clientWidth);
 });
 
 test('entry page: large frame, attract by default, switch to play, fullscreen button', async ({
