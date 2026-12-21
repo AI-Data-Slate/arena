@@ -1,0 +1,15 @@
+{
+  "pair": "ibis__marten",
+  "judge": "judge-anthropic",
+  "seat": 1,
+  "order": ["ibis", "marten"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

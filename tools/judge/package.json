@@ -1,0 +1,19 @@
+{
+  "name": "@arena/judge",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Offline judging tool: blind pair packets, verdict ingest, Bradley-Terry leaderboard, trust report.",
+  "scripts": {
+    "codenames": "tsx src/cli.ts codenames",
+    "packets": "tsx src/cli.ts packets",
+    "ingest": "tsx src/cli.ts ingest",
+    "rate": "tsx src/cli.ts rate",
+    "trust": "tsx src/cli.ts trust",
+    "example": "tsx src/example.ts && prettier --write example"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}

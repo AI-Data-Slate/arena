@@ -16,6 +16,7 @@
     "tests/**/*.ts",
     "playwright.config.ts",
     "playwright.live.config.ts",
-    "bakeoffs/**/*.ts"
+    "bakeoffs/**/*.ts",
+    "tools/**/*.ts"
   ]
 }

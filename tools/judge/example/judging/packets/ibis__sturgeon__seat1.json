@@ -1,0 +1,129 @@
+{
+  "pair": "ibis__sturgeon",
+  "seat": 1,
+  "order": ["sturgeon", "ibis"],
+  "orderSeed": "example:packets:ibis__sturgeon:1",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "sturgeon",
+      "shots": [
+        "evidence/sturgeon/shots/attract-10s.png",
+        "evidence/sturgeon/shots/attract-30s.png",
+        "evidence/sturgeon/shots/attract-60s.png",
+        "evidence/sturgeon/shots/first-screen.png",
+        "evidence/sturgeon/shots/mobile.png",
+        "evidence/sturgeon/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/sturgeon/playtest/play-01.png",
+        "evidence/sturgeon/playtest/play-02.png",
+        "evidence/sturgeon/playtest/play-03.png",
+        "evidence/sturgeon/playtest/play-04.png",
+        "evidence/sturgeon/playtest/play-05.png",
+        "evidence/sturgeon/playtest/play-06.png",
+        "evidence/sturgeon/playtest/play-07.png",
+        "evidence/sturgeon/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "sturgeon",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "anchor": true
+    },
+    "B": {
+      "codename": "ibis",
+      "shots": [
+        "evidence/ibis/shots/attract-10s.png",
+        "evidence/ibis/shots/attract-30s.png",
+        "evidence/ibis/shots/attract-60s.png",
+        "evidence/ibis/shots/first-screen.png",
+        "evidence/ibis/shots/mobile.png",
+        "evidence/ibis/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/ibis/playtest/play-01.png",
+        "evidence/ibis/playtest/play-02.png",
+        "evidence/ibis/playtest/play-03.png",
+        "evidence/ibis/playtest/play-04.png",
+        "evidence/ibis/playtest/play-05.png",
+        "evidence/ibis/playtest/play-06.png",
+        "evidence/ibis/playtest/play-07.png",
+        "evidence/ibis/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "ibis",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "anchor": false
+    }
+  }
+}

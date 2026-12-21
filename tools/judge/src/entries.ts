@@ -1,0 +1,150 @@
+import { randomInt } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Entry, Families } from './types';
+import { type Paths, readJson, readJsonIfExists, writeJson } from './util';
+
+const WORDS = [
+  'kestrel',
+  'marlin',
+  'osprey',
+  'heron',
+  'plover',
+  'curlew',
+  'merlin',
+  'tern',
+  'wren',
+  'ibis',
+  'egret',
+  'finch',
+  'harrier',
+  'shrike',
+  'swift',
+  'lark',
+  'pipit',
+  'siskin',
+  'bunting',
+  'dunlin',
+  'godwit',
+  'knot',
+  'avocet',
+  'petrel',
+  'skua',
+  'gannet',
+  'grebe',
+  'coot',
+  'teal',
+  'smew',
+  'pintail',
+  'wigeon',
+  'barbel',
+  'dace',
+  'roach',
+  'tench',
+  'chub',
+  'bream',
+  'perch',
+  'pike',
+  'sturgeon',
+  'wahoo',
+  'tarpon',
+  'bonito',
+  'cobia',
+  'mullet',
+  'snapper',
+  'grouper',
+  'otter',
+  'stoat',
+  'marten',
+  'badger',
+  'lynx',
+  'ocelot',
+  'serval',
+  'caracal',
+  'ermine',
+  'vole',
+  'shrew',
+  'dormouse',
+  'gerbil',
+  'jerboa',
+  'marmot',
+  'pika',
+];
+
+export function loadEntries(p: Paths): Entry[] {
+  if (!existsSync(p.entries)) {
+    throw new Error(
+      `missing ${p.entries}: list every entry as {"slug", "model", "harness", "role"?, "status"?}`,
+    );
+  }
+  const entries = readJson<Entry[]>(p.entries);
+  if (!Array.isArray(entries)) throw new Error(`${p.entries} must be a JSON array`);
+  const seen = new Set<string>();
+  for (const e of entries) {
+    if (!e || typeof e.slug !== 'string' || !e.slug) {
+      throw new Error(`${p.entries}: every entry needs a string "slug"`);
+    }
+    if (seen.has(e.slug)) throw new Error(`${p.entries}: duplicate slug "${e.slug}"`);
+    seen.add(e.slug);
+  }
+  return entries;
+}
+
+export function loadCodenames(p: Paths): Record<string, string> {
+  return readJsonIfExists<Record<string, string>>(p.codenames) ?? {};
+}
+
+export function loadFamilies(p: Paths): Families | null {
+  const raw = readJsonIfExists<Partial<Families>>(p.families);
+  if (!raw) return null;
+  return { judges: raw.judges ?? {}, entries: raw.entries ?? {} };
+}
+
+/** Assign codenames to slugs; existing assignments are never touched. */
+export function assignCodenames(
+  slugs: string[],
+  existing: Record<string, string>,
+  pick: (n: number) => number = (n) => randomInt(n),
+): Record<string, string> {
+  const out = { ...existing };
+  const used = new Set(Object.values(out));
+  const free = WORDS.filter((w) => !used.has(w));
+  for (const slug of slugs) {
+    if (out[slug]) continue;
+    if (free.length === 0) throw new Error('codename pool exhausted');
+    out[slug] = free.splice(pick(free.length), 1)[0];
+  }
+  return out;
+}
+
+export function runCodenames(p: Paths): Record<string, string> {
+  const entries = loadEntries(p);
+  const map = assignCodenames(
+    entries.map((e) => e.slug),
+    loadCodenames(p),
+  );
+  writeJson(p.codenames, map);
+  return map;
+}
+
+/** Gates summary from evidence/<codename>/gates.json: gate name -> passed. */
+export function readGates(p: Paths, codename: string): Record<string, boolean | null> {
+  const raw = readJsonIfExists<{ gates?: Record<string, unknown> }>(
+    join(p.evidence, codename, 'gates.json'),
+  );
+  const out: Record<string, boolean | null> = {};
+  for (const [name, v] of Object.entries(raw?.gates ?? {})) {
+    if (typeof v === 'boolean') out[name] = v;
+    else if (v && typeof v === 'object' && typeof (v as { pass?: unknown }).pass === 'boolean') {
+      out[name] = (v as { pass: boolean }).pass;
+    } else out[name] = null;
+  }
+  return out;
+}
+
+/** An entry is did-not-finish when listed so, or when `build` or `loads` failed. */
+export function isDidNotFinish(p: Paths, entry: Entry, codename: string): boolean {
+  if (entry.status === 'did-not-finish') return true;
+  const gates = readGates(p, codename);
+  return gates.build === false || gates.loads === false;
+}

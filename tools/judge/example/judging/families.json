@@ -1,0 +1,17 @@
+{
+  "judges": {
+    "judge-anthropic": "anthropic",
+    "judge-openai": "openai",
+    "judge-google": "google"
+  },
+  "entries": {
+    "entry-0": "anthropic",
+    "entry-1": "openai",
+    "entry-2": "google",
+    "entry-3": "anthropic",
+    "entry-4": "openai",
+    "entry-5": "google",
+    "entry-6": "anthropic",
+    "entry-7": "openai"
+  }
+}

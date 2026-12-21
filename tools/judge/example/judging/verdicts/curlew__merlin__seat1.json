@@ -1,0 +1,15 @@
+{
+  "pair": "curlew__merlin",
+  "judge": "judge-anthropic",
+  "seat": 1,
+  "order": ["merlin", "curlew"],
+  "overall": "A",
+  "axes": {
+    "fun": "B",
+    "look": "tie",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

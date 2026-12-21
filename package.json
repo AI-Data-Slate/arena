@@ -9,7 +9,8 @@
   },
   "workspaces": [
     "site",
-    "demos/*"
+    "demos/*",
+    "tools/*"
   ],
   "scripts": {
     "lint": "eslint . && prettier --check .",

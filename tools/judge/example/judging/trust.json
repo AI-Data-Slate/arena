@@ -1,0 +1,82 @@
+{
+  "floor": {
+    "passed": true,
+    "floor": ["sturgeon", "marten"],
+    "bottom": ["sturgeon", "marten"],
+    "message": "floor entries hold the bottom places"
+  },
+  "agreement": {
+    "pairs": 21,
+    "allAgree": 11,
+    "share": 0.524
+  },
+  "familyAgreement": [
+    {
+      "families": ["anthropic", "google"],
+      "pairs": 21,
+      "share": 0.619
+    },
+    {
+      "families": ["anthropic", "openai"],
+      "pairs": 21,
+      "share": 0.524
+    },
+    {
+      "families": ["google", "openai"],
+      "pairs": 21,
+      "share": 0.81
+    }
+  ],
+  "orderEffect": {
+    "decisive": 60,
+    "sideAWins": 35,
+    "sideAShare": 0.583,
+    "z": 1.291,
+    "biased": false,
+    "byJudge": {
+      "judge-anthropic": {
+        "decisive": 21,
+        "sideAShare": 0.667
+      },
+      "judge-openai": {
+        "decisive": 19,
+        "sideAShare": 0.474
+      },
+      "judge-google": {
+        "decisive": 20,
+        "sideAShare": 0.6
+      }
+    }
+  },
+  "selfPreference": [
+    {
+      "family": "anthropic",
+      "own": 0.5,
+      "others": 0.542,
+      "gap": -0.042,
+      "n": 12,
+      "z": -0.231,
+      "flagged": false
+    },
+    {
+      "family": "google",
+      "own": 0.7,
+      "others": 0.475,
+      "gap": 0.225,
+      "n": 10,
+      "z": 1.189,
+      "flagged": false
+    },
+    {
+      "family": "openai",
+      "own": 0.4,
+      "others": 0.425,
+      "gap": -0.025,
+      "n": 10,
+      "z": -0.127,
+      "flagged": false
+    }
+  ],
+  "humanAgreement": null,
+  "publishable": true
+}
