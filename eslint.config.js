@@ -11,6 +11,7 @@ export default [
       'test-results/**',
       'playwright-report/**',
       '**/node_modules/**',
+      'demos/fleet-*/**',
     ],
   },
   js.configs.recommended,

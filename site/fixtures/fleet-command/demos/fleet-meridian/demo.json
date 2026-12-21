@@ -1,0 +1,47 @@
+{
+  "title": "Quiet Meridian",
+  "slug": "fleet-meridian",
+  "family": "gamma",
+  "model": "Cinder-2",
+  "harness": "Rook Runner",
+  "route": "cinder-2",
+  "date": "2026-12-20",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "receipts": {
+    "wall_minutes": 60,
+    "tokens_in": 1220000,
+    "tokens_out": 96000,
+    "cost_usd": 4.1,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/meridian.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": [
+    "bakeoff:fleet-command"
+  ],
+  "id": "meridian",
+  "tagline": "A slow, heavy duel of arcs, shields and patience.",
+  "controls": "Arrow keys steer, Q/E rotate, Enter commits the turn.",
+  "bakeoff": "fleet-command",
+  "effort": "high",
+  "evidence": {
+    "poster": "bakeoffs/fleet-command/evidence/osprey/poster.png",
+    "video": "bakeoffs/fleet-command/evidence/osprey/attract.webm",
+    "shots": [
+      "bakeoffs/fleet-command/evidence/osprey/shots/title.png",
+      "bakeoffs/fleet-command/evidence/osprey/shots/attract-3s.png",
+      "bakeoffs/fleet-command/evidence/osprey/shots/mobile.png"
+    ],
+    "playtest": "bakeoffs/fleet-command/evidence/osprey/playtest.json"
+  },
+  "gates": {
+    "build": true,
+    "size": true,
+    "loads": true,
+    "hook": true,
+    "offline": true,
+    "clean": true,
+    "attract": true,
+    "seeded": false
+  }
+}

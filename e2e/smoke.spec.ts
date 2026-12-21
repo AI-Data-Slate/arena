@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 test('arena shell loads under the /arena/ subpath', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('arena-shell')).toBeVisible();
-  await expect(page.getByTestId('arena-status')).toContainText('SYSTEM READY');
+  await expect(page.getByTestId('nav-gallery')).toBeVisible();
+  await expect(page.getByTestId('hero')).toBeVisible();
 });
 
 test('example demo loads under the /arena/ subpath', async ({ page }) => {

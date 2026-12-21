@@ -19,48 +19,59 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-export function link(label: string, href: string, testId?: string): HTMLAnchorElement {
-  const safe = safeHref(href);
-  return el('a', testId ? { href: safe, 'data-testid': testId } : { href: safe }, label);
+export function link(
+  label: string,
+  href: string,
+  testId?: string,
+  cls?: string,
+): HTMLAnchorElement {
+  const attrs: Record<string, string> = { href: safeHref(href) };
+  if (testId) attrs['data-testid'] = testId;
+  if (cls) attrs.class = cls;
+  return el('a', attrs, label);
 }
 
-export function panel(label: string, ...children: Array<Node | string>): HTMLElement {
-  return el('section', { class: 'glass', 'aria-label': label }, ...children);
+/** Link that leaves the site (new tab). */
+export function external(label: string, href: string, cls?: string): HTMLAnchorElement {
+  const a = link(label, href, undefined, cls);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
 }
 
-export function header(title: string, subtitle: string, base: string): HTMLElement {
+export function siteHeader(base: string): HTMLElement {
+  const nav = el(
+    'nav',
+    { class: 'site-nav', 'aria-label': 'Arena navigation' },
+    link('Fleet Command', `${base}bakeoff/fleet-command/`, 'nav-bakeoff'),
+    link('Vote', `${base}vote/`, 'nav-vote'),
+    link('Legacy', `${base}bakeoff/void-war/`, 'nav-legacy'),
+  );
   return el(
     'header',
-    { class: 'frame' },
-    el('div', { class: 'rivets', 'aria-hidden': 'true' }, '◈ ◈ ◈'),
-    el('h1', { text: title }),
-    el('p', { class: 'subtitle', text: subtitle }),
-    el('p', {
-      class: 'status-line',
-      'data-testid': 'arena-status',
-      text: 'SYSTEM READY — manifest online.',
-    }),
+    { class: 'site-header' },
     el(
-      'nav',
-      { class: 'arena-nav', 'aria-label': 'Arena navigation' },
-      link('Gallery', `${base}`, 'nav-gallery'),
-      link('Void War bake-off', `${base}bakeoff/void-war/`, 'nav-bakeoff'),
+      'div',
+      { class: 'wrap site-header-inner' },
+      link('AI Data Slate Arena', base, 'nav-gallery', 'wordmark'),
+      nav,
     ),
   );
 }
 
 export function emptyState(title: string, message: string, testId: string): HTMLElement {
-  return panel(
-    title,
-    el('h2', { text: title }),
-    el('p', { class: 'dim', text: message, 'data-testid': testId }),
+  return el(
+    'section',
+    { class: 'wrap empty-state', 'aria-label': title },
+    el('h1', { text: title }),
+    el('p', { class: 'muted', text: message, 'data-testid': testId }),
   );
 }
 
-export function backLink(base: string): HTMLAnchorElement {
-  return el(
-    'a',
-    { href: base, class: 'back-link', 'data-testid': 'back-link' },
-    '← Back to gallery',
-  );
+export function backLink(base: string, label = '← All entries'): HTMLAnchorElement {
+  return el('a', { href: base, class: 'back-link', 'data-testid': 'back-link' }, label);
+}
+
+export function chip(text: string, tone: 'ok' | 'bad' | 'warm' | 'plain' = 'plain'): HTMLElement {
+  return el('span', { class: `chip chip-${tone}`, text });
 }

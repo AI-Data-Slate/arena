@@ -1,0 +1,29 @@
+{
+  "codename": "tern",
+  "gates": {
+    "build": {
+      "passed": false
+    },
+    "size": {
+      "passed": false
+    },
+    "loads": {
+      "passed": false
+    },
+    "hook": {
+      "passed": false
+    },
+    "offline": {
+      "passed": false
+    },
+    "clean": {
+      "passed": false
+    },
+    "attract": {
+      "passed": false
+    },
+    "seeded": {
+      "passed": false
+    }
+  }
+}

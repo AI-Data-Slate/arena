@@ -3,23 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>AI Data Slate Arena</title>
   </head>
   <body>
-    <main id="app" data-testid="arena-shell">
-      <header class="frame">
-        <div class="rivets" aria-hidden="true">◈ ◈ ◈</div>
-        <h1>AI Data Slate Arena</h1>
-        <p class="subtitle">Cogitator pict-display ·Demo archive online</p>
-      </header>
-      <section class="glass" aria-label="Status">
-        <p data-testid="arena-status">SYSTEM READY — gallery installation pending.</p>
-        <p class="dim">
-          The arena shell is scaffolding only. Demo manifests and receipts are indexed at build
-          time.
-        </p>
-      </section>
-    </main>
+    <div id="app" data-testid="arena-shell">
+      <noscript><p class="wrap">The arena needs JavaScript to show the games.</p></noscript>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

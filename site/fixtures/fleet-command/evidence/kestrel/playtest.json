@@ -1,0 +1,26 @@
+{
+  "codename": "kestrel",
+  "minutes_played": 15,
+  "reached_battle": true,
+  "finished_a_battle": true,
+  "understood_controls_after_minutes": 2.5,
+  "softlocks": [],
+  "bugs": [],
+  "moments": [
+    {
+      "minute": 6,
+      "shot": "attract-3s.png",
+      "note": "Two fleets trade broadsides."
+    }
+  ],
+  "what_the_game_is": "Two fleets of heavy ships trade broadsides on a star map. The playtester reached a battle and read the controls without help.",
+  "best_thing": "Ships drift and turn with weight, so lining up a broadside feels earned.",
+  "worst_thing": "The first turn gives few hints about what the dice odds mean.",
+  "axes": {
+    "fun": 5,
+    "look": 4,
+    "juice": 3,
+    "clarity": 6,
+    "ambition": 5
+  }
+}

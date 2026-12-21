@@ -1,5 +1,8 @@
 export type Route =
-  { view: 'gallery' } | { view: 'demo'; slug: string } | { view: 'bakeoff'; id: string };
+  | { view: 'home' }
+  | { view: 'entry'; slug: string }
+  | { view: 'bakeoff'; id: string }
+  | { view: 'vote' };
 
 /** Paths are relative to the Vite base (e.g. /arena/). */
 export function relativePath(base: string, pathname = window.location.pathname): string {
@@ -9,16 +12,20 @@ export function relativePath(base: string, pathname = window.location.pathname):
 
 export function parseRoute(base: string, pathname?: string): Route {
   const parts = relativePath(base, pathname).split('/').filter(Boolean);
-  if (parts[0] === 'demo' && parts[1]) return { view: 'demo', slug: decodeURIComponent(parts[1]) };
+  // /demo/<slug> is the v1 URL for the entry page and stays valid.
+  if ((parts[0] === 'entry' || parts[0] === 'demo') && parts[1])
+    return { view: 'entry', slug: decodeURIComponent(parts[1]) };
   if (parts[0] === 'bakeoff' && parts[1])
     return { view: 'bakeoff', id: decodeURIComponent(parts[1]) };
-  return { view: 'gallery' };
+  if (parts[0] === 'vote') return { view: 'vote' };
+  return { view: 'home' };
 }
 
 export function routePath(base: string, route: Route): string {
   const prefix = base.endsWith('/') ? base : `${base}/`;
-  if (route.view === 'demo') return `${prefix}demo/${encodeURIComponent(route.slug)}/`;
+  if (route.view === 'entry') return `${prefix}entry/${encodeURIComponent(route.slug)}/`;
   if (route.view === 'bakeoff') return `${prefix}bakeoff/${encodeURIComponent(route.id)}/`;
+  if (route.view === 'vote') return `${prefix}vote/`;
   return prefix;
 }
 

@@ -9,7 +9,7 @@ async function gotoReady(page: Page, path: string): Promise<void> {
 }
 
 /**
- * Smoke tests the deployed GitHub Pages site (not a local preview): gallery,
+ * Smoke tests the deployed GitHub Pages site (not a local preview): home,
  * bake-off page and each Void War demo iframe. Override with ARENA_LIVE_URL.
  */
 test('live manifest lists the example and all three contestants', async ({ request }) => {
@@ -22,30 +22,21 @@ test('live manifest lists the example and all three contestants', async ({ reque
   expect(demos.filter((d) => d.tags.includes('bakeoff:void-war'))).toHaveLength(3);
 });
 
-test('live gallery renders cards and filters', async ({ page }) => {
+test('live home shows the hero and entry tiles without iframes', async ({ page }) => {
   await gotoReady(page, './');
-  await expect(page.getByTestId('gallery')).toBeVisible();
-  await expect(page.getByTestId('demo-card').first()).toBeVisible();
-  await expect(page.getByTestId('demo-card')).toHaveCount(4);
-  await expect(page.getByTestId('gallery-count')).toContainText('4');
-  await page.getByTestId('filter-family').selectOption('void-war');
-  await expect(page.getByTestId('demo-card')).toHaveCount(3);
+  await expect(page.getByTestId('hero')).toBeVisible();
+  await expect(page.getByTestId('entry-tile').first()).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
 });
 
-test('live bake-off page shows three contestants, scorecard and results link', async ({ page }) => {
+test('live legacy bake-off page shows three contestants, scorecard and results link', async ({
+  page,
+}) => {
   await gotoReady(page, 'bakeoff/void-war/');
   await expect(page.getByTestId('bakeoff-page')).toBeVisible();
   await expect(page.getByTestId('contestant')).toHaveCount(3);
   await expect(page.getByTestId('scores-table')).toBeVisible();
   await expect(page.getByTestId('results-link')).toHaveAttribute('href', /RESULTS\.md/);
-  const frames = page.locator('[data-testid="contestant-frame"]');
-  await expect(frames).toHaveCount(3);
-  for (let i = 0; i < 3; i += 1) {
-    // Frames are lazy-loaded; bring each into view before checking its content.
-    await frames.nth(i).scrollIntoViewIfNeeded();
-    const frame = frames.nth(i).contentFrame();
-    await expect(frame.locator('[data-testid="game-title"]')).toHaveText('Void War Rebellion');
-  }
 });
 
 for (const slug of CONTESTANTS) {
@@ -66,11 +57,11 @@ for (const slug of CONTESTANTS) {
   });
 }
 
-test('live site has no console errors on the gallery or bake-off page', async ({ page }) => {
+test('live site has no console errors on the home or bake-off page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await gotoReady(page, './');
-  await expect(page.getByTestId('gallery')).toBeVisible();
+  await expect(page.getByTestId('hero')).toBeVisible();
   await gotoReady(page, 'bakeoff/void-war/');
   await expect(page.getByTestId('contestant')).toHaveCount(3);
   expect(errors, `browser errors: ${errors.join('; ')}`).toEqual([]);

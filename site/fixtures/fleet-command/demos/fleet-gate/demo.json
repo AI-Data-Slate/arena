@@ -1,0 +1,47 @@
+{
+  "title": "Tallow Gate",
+  "slug": "fleet-gate",
+  "family": "delta",
+  "model": "Dune-1",
+  "harness": "Plover CLI",
+  "route": "dune-1",
+  "date": "2026-12-20",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "receipts": {
+    "wall_minutes": 47,
+    "tokens_in": 880000,
+    "tokens_out": 61000,
+    "cost_usd": 2.2,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/gate.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": [
+    "bakeoff:fleet-command"
+  ],
+  "id": "gate",
+  "tagline": "Guard the gate, burn the convoy, count the dice.",
+  "controls": "Click to select, right-click to target, Tab to end the turn.",
+  "bakeoff": "fleet-command",
+  "effort": "high",
+  "evidence": {
+    "poster": "bakeoffs/fleet-command/evidence/heron/poster.png",
+    "video": "bakeoffs/fleet-command/evidence/heron/attract.webm",
+    "shots": [
+      "bakeoffs/fleet-command/evidence/heron/shots/title.png",
+      "bakeoffs/fleet-command/evidence/heron/shots/attract-3s.png",
+      "bakeoffs/fleet-command/evidence/heron/shots/mobile.png"
+    ],
+    "playtest": "bakeoffs/fleet-command/evidence/heron/playtest.json"
+  },
+  "gates": {
+    "build": true,
+    "size": true,
+    "loads": true,
+    "hook": true,
+    "offline": true,
+    "clean": true,
+    "attract": true,
+    "seeded": true
+  }
+}
