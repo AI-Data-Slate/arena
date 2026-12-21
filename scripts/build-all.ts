@@ -6,6 +6,7 @@ import {
   anchorManifests,
   isDnf,
   LEGACY_SOURCE,
+  isVotable,
   publishEvidence,
   readJson,
   resolveBakeoffs,
@@ -188,7 +189,7 @@ export async function buildAll(): Promise<void> {
   for (const manifest of index) {
     if (manifest.bakeoff && manifest.status !== 'dnf' && isDnf(manifest)) manifest.status = 'dnf';
     // Vote mode plays each entry from a codename path so no slug (and no model) is in the URL.
-    if (manifest.codename && manifest.status !== 'dnf') {
+    if (isVotable(manifest)) {
       await cp(
         path.join(dist, 'demos', manifest.slug),
         path.join(dist, 'play', manifest.codename),

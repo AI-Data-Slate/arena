@@ -2,7 +2,21 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { normalizeGates, resolveBakeoffs } from '../scripts/build-bakeoff.js';
+import type { DemoManifest } from '../scripts/validate-demos.js';
+import { isVotable, normalizeGates, resolveBakeoffs } from '../scripts/build-bakeoff.js';
+
+describe('isVotable', () => {
+  const m = (over: Record<string, unknown>) =>
+    ({ codename: 'finch', ...over }) as unknown as DemoManifest;
+  it('accepts a built contestant and rejects anchors, the broken fixture, dnf and uncodenamed entries', () => {
+    expect(isVotable(m({ role: 'contestant', status: 'ok' }))).toBe(true);
+    expect(isVotable(m({ status: 'ok' }))).toBe(true);
+    expect(isVotable(m({ role: 'anchor', status: 'ok' }))).toBe(false);
+    expect(isVotable(m({ role: 'broken', status: 'ok' }))).toBe(false);
+    expect(isVotable(m({ status: 'dnf' }))).toBe(false);
+    expect(isVotable(m({ codename: undefined, status: 'ok' }))).toBe(false);
+  });
+});
 
 describe('normalizeGates', () => {
   it('reads the runner array shape and the object map shapes', () => {

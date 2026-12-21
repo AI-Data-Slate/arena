@@ -332,6 +332,16 @@ export async function publishEvidence(
   }
 }
 
+/** Only real contestants with a codename that built are put to a human vote; anchors and the broken fixture never are. */
+export function isVotable(manifest: DemoManifest): manifest is DemoManifest & { codename: string } {
+  return (
+    !!manifest.codename &&
+    manifest.status !== 'dnf' &&
+    manifest.role !== 'anchor' &&
+    manifest.role !== 'broken'
+  );
+}
+
 /** Vote mode data: codenames and play paths only. Never model, harness or slug. */
 export async function writeVoteIndex(
   dist: string,
@@ -343,8 +353,7 @@ export async function writeVoteIndex(
   const entries: Array<{ codename: string; label: string; play: string; poster: string | null }> =
     [];
   for (const manifest of manifests) {
-    if (manifest.bakeoff !== current.id || !manifest.codename || manifest.status === 'dnf')
-      continue;
+    if (!isVotable(manifest) || manifest.bakeoff !== current.id) continue;
     const label = manifest.codename.replace(/^./, (c) => c.toUpperCase());
     entries.push({
       codename: manifest.codename,

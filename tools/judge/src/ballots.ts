@@ -31,6 +31,7 @@ export interface BallotImport {
   skipped: Array<{ issue: number; reason: string }>;
 }
 
+const CODENAME = /^[a-z0-9-]+$/;
 const FENCE = /```json\s*([\s\S]*?)```/;
 
 /**
@@ -45,6 +46,10 @@ export function ballotsFromIssues(issues: BallotIssue[], bakeoff: string): Ballo
   const files: BallotFile[] = [];
   const skipped: BallotImport['skipped'] = [];
   for (const issue of issues) {
+    if (!Number.isSafeInteger(issue.number) || issue.number < 0) {
+      skipped.push({ issue: issue.number, reason: 'issue number is not a plain integer' });
+      continue;
+    }
     const block = FENCE.exec(issue.body ?? '')?.[1];
     if (!block) {
       skipped.push({ issue: issue.number, reason: 'no fenced json block' });
@@ -73,6 +78,11 @@ export function ballotsFromIssues(issues: BallotIssue[], bakeoff: string): Ballo
         continue;
       }
       const [a, b] = order as [string, string];
+      // Codenames become part of a file name, so anything off-pattern is dropped before a path is built.
+      if (!CODENAME.test(a) || !CODENAME.test(b) || a === b) {
+        skipped.push({ issue: issue.number, reason: 'a vote has an invalid codename' });
+        continue;
+      }
       latest.set(pairId(a, b), vote);
     }
     for (const [pair, vote] of latest) {
@@ -93,6 +103,11 @@ export function ballotsFromIssues(issues: BallotIssue[], bakeoff: string): Ballo
 
 /** Write the files under `dir` (judging/ballots). Existing files are overwritten with the same content. */
 export function writeBallotFiles(dir: string, imported: BallotImport): number {
-  for (const f of imported.files) writeJson(join(dir, f.name), f.ballot);
+  for (const f of imported.files) {
+    if (!/^issue-\d+__[a-z0-9-]+__[a-z0-9-]+\.json$/.test(f.name)) {
+      throw new Error(`refusing to write ballot file with unsafe name: ${f.name}`);
+    }
+    writeJson(join(dir, f.name), f.ballot);
+  }
   return imported.files.length;
 }

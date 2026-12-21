@@ -1,5 +1,4 @@
 import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ballotsFromIssues, writeBallotFiles } from '../src/ballots';
 import { tempDir } from './helpers';
@@ -55,6 +54,42 @@ describe('ballotsFromIssues', () => {
     const n = writeBallotFiles(dir, ballotsFromIssues([{ number: 9, body }], 'fleet-command'));
     expect(n).toBe(1);
     expect(readdirSync(dir)).toEqual(['issue-9__finch__otter.json']);
-    expect(join(dir, 'issue-9__finch__otter.json')).toContain('issue-9');
+  });
+
+  it('skips votes whose codenames could escape the ballots directory', () => {
+    const bad = [
+      ['../../../../pwned', 'zzz'],
+      ['a/b', 'zzz'],
+      ['..', 'zzz'],
+      ['Finch', 'otter'],
+      ['finch', 'finch'],
+      ['finch', ''],
+    ];
+    const body = issueBody([
+      ...bad.map((order) => ({ order, overall: 'A', axes })),
+      { order: ['finch', 'otter'], overall: 'A', axes },
+    ]);
+    const out = ballotsFromIssues([{ number: 5, body }], 'fleet-command');
+    expect(out.files.map((f) => f.name)).toEqual(['issue-5__finch__otter.json']);
+    expect(out.skipped).toHaveLength(bad.length);
+  });
+
+  it('skips an issue whose number is not a plain integer and never writes outside dir', () => {
+    const body = issueBody([{ order: ['finch', 'otter'], overall: 'A', axes }]);
+    const out = ballotsFromIssues([{ number: Number.NaN, body }], 'fleet-command');
+    expect(out.files).toEqual([]);
+    const dir = tempDir();
+    expect(() =>
+      writeBallotFiles(dir, {
+        files: [
+          {
+            name: '../escape.json',
+            ballot: { pair: 'a__b', voter: 'x', order: ['a', 'b'], overall: 'A', axes },
+          },
+        ],
+        skipped: [],
+      }),
+    ).toThrow(/unsafe name/);
+    expect(readdirSync(dir)).toEqual([]);
   });
 });

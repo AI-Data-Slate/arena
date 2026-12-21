@@ -168,6 +168,10 @@ test('live vote mode shows two codenamed entries and no model or harness string'
   };
   const dnf = entries.find((d) => d.status === 'dnf');
   expect(vote.entries.map((e) => e.codename)).not.toContain(dnf?.codename);
+  // The legacy anchor and the broken fixture are never put to a human vote.
+  for (const d of entries.filter((e) => e.role && e.codename)) {
+    expect(vote.entries.map((e) => e.codename)).not.toContain(d.codename);
+  }
   const secrets = [
     ...new Set(
       entries

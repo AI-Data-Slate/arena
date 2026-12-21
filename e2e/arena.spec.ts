@@ -229,6 +229,14 @@ test('vote mode never exposes a model or harness string', async ({ page }) => {
   await expect(page.getByTestId('entry-receipts')).toBeVisible();
   expect((await leaksOn(page, secrets)).length).toBeGreaterThan(0);
 
+  // Anchors and the broken fixture are never offered for a human vote.
+  const voteJson = (await (await page.request.get('vote.json')).json()) as {
+    entries: Array<{ codename: string }>;
+  };
+  for (const d of all.filter((e) => e.role && e.codename)) {
+    expect(voteJson.entries.map((e) => e.codename)).not.toContain(d.codename);
+  }
+
   await page.goto('vote/');
   await expect(page.getByTestId('vote-page')).toBeVisible();
   expect(await leaksOn(page, secrets)).toEqual([]);
