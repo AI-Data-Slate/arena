@@ -69,6 +69,10 @@ Wall clock is from the start of the playtester process to its exit (measured by 
 | siskin   |         15.2 |       0 |                11 |    0 |
 | sturgeon |         15.0 |       0 |                12 |    0 |
 
+Every codename here maps to an entry whose exhibit is already in `demos/` on main (finch included;
+its evidence set is in this PR because it was added after the first capture pass). Which slug each
+codename stands for stays in the private mapping, by design.
+
 No session played under 12 minutes, so there were no shortfall re-runs.
 
 One setup failure, not a re-run: the first launch for finch used port 3001, which an unrelated
@@ -96,9 +100,19 @@ so no result was discarded for that reason.
 ## Normalisation (runner, mechanical only)
 
 - `codename` was set in each JSON (the playtester wrote `"unknown"`, as instructed).
-- Three playtesters (finch, siskin, sturgeon) saved their screenshots without a `.png` extension. The
-  files are PNGs; the runner added `.png` to the filename and to the matching `moments[].shot`
-  value so the packet builder lists them. No other field was touched.
+- Three playtesters (finch, siskin, sturgeon) saved all of their screenshots without a `.png`
+  extension (`act.sh` names the file exactly as the playtester typed it), and cited them that way
+  in `moments[].shot` (for example `play-03`). The files are PNGs; the runner added `.png` to the
+  filename and to the matching `moments[].shot` value so the packet builder lists them. Checked
+  against the original rooms: finch 142, siskin 110 and sturgeon 156 extensionless files and no
+  `.png` ones.
+- The other three (barbel, otter, petrel) typed `.png` names and cited them as such, so their
+  `moments[].shot` values and filenames are exactly as the playtester wrote them. Each of those
+  rooms also holds stray extensionless files (barbel `play-00` and `play-01`, otter and petrel
+  `play-00`: the initial screenshot from the bare `act.sh` call, uncited and not committed;
+  barbel's `play-01` is also saved as `play-01.png`, which is the cited one); otter and petrel
+  mention it in their `bugs`, as the playtester wrote it. That is not the normalised case.
+  No other field of any JSON was touched.
 - Each session saved 130 to 160 screenshots (about 150 MB per entry). Only the screenshots cited
   by `moments[]` are committed under `evidence/<codename>/playtest/`, as the playtester chose
   them; every cited file exists.
