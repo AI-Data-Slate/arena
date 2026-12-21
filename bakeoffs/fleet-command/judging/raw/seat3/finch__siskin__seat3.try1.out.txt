@@ -1,0 +1,15 @@
+{
+  "pair": "finch__siskin",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["siskin", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "A",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "A"
+  },
+  "reason": "B is the stronger game to show a friend: detailed ships, atmospheric battlefields, cohesive typography, readable dice, and a clearly organized command panel. Its beams and explosions feel more polished. A offers more tactical variety through larger fleets, movement fans, multiple batteries, persistent critical damage, bombers, and fleet swapping. That makes A more tempting for extended play, but crowded labels and clipped command details weaken its presentation."
+}

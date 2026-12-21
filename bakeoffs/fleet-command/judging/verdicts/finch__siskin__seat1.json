@@ -1,0 +1,15 @@
+{
+  "pair": "finch__siskin",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["finch", "siskin"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "A",
+    "juice": "tie",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Finch looks far better: painted key art, detailed ship sprites, clean command deck, tumbling dice, beams. But it is only 3v3 with Port/Ahead/Starboard moves, and the tester lost every battle with little room to steer the result. Siskin has 6v6 fleets, a free movement fan, orders, crits like fire, magazine and weapon out, torpedo and bomber tracks, two factions and several battlefields. Its UI is busier and flatter, but each turn offers more real decisions."
+}

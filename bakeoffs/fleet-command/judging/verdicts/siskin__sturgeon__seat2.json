@@ -1,0 +1,15 @@
+{
+  "pair": "siskin__sturgeon",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["sturgeon", "siskin"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B (Ironwake) looks and plays like a much fuller tabletop fleet game. Its battlefield has planets, asteroids, and nebulae with detailed asymmetric fleets, torpedo and bomber runs, flak, color-coded dice trays, live fleet rosters, floating damage and crit callouts, destruction banners, and an AI attract mode. A (Void War Rebellion) offers clear arc wedges and step-by-step helm controls, but plays on an empty grid with smaller fleets, thin visual feedback, clipped logs, and less onboarding."
+}

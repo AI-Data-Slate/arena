@@ -1,0 +1,254 @@
+{
+  "pair": "petrel__sturgeon",
+  "seat": 3,
+  "order": ["sturgeon", "petrel"],
+  "orderSeed": "37035cadbe62515b:petrel__sturgeon:3",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "sturgeon",
+      "shots": [
+        "evidence/sturgeon/shots/imperial-1-select.png",
+        "evidence/sturgeon/shots/imperial-2-battle-start.png",
+        "evidence/sturgeon/shots/imperial-3-mid-game.png",
+        "evidence/sturgeon/shots/imperial-4-result.png",
+        "evidence/sturgeon/shots/mobile.png",
+        "evidence/sturgeon/shots/traitor-1-select.png",
+        "evidence/sturgeon/shots/traitor-2-battle-start.png",
+        "evidence/sturgeon/shots/traitor-3-mid-game.png",
+        "evidence/sturgeon/shots/traitor-4-result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/sturgeon/playtest/play-01.png",
+        "evidence/sturgeon/playtest/play-02.png",
+        "evidence/sturgeon/playtest/play-05.png",
+        "evidence/sturgeon/playtest/play-113.png",
+        "evidence/sturgeon/playtest/play-124.png",
+        "evidence/sturgeon/playtest/play-139.png",
+        "evidence/sturgeon/playtest/play-14.png",
+        "evidence/sturgeon/playtest/play-20.png",
+        "evidence/sturgeon/playtest/play-32.png",
+        "evidence/sturgeon/playtest/play-55.png",
+        "evidence/sturgeon/playtest/play-59.png",
+        "evidence/sturgeon/playtest/play-94.png"
+      ],
+      "playtest": {
+        "codename": "sturgeon",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "Screenshots in out/ are saved without a .png extension (act.sh output), so they had to be opened by bare name.",
+          "Reloading/restarting reuses the same seed (1bnimm5), so the enemy opening and dice repeat exactly; fine for a replay, but there is no way to pick a new seed.",
+          "Clicking a ship while the enemy is activating does nothing and gives no hint, and my queued clicks silently missed.",
+          "A raider/frigate click on 'DONE' or just-moved ships sometimes selected nothing; the selection ring overlaps when ships stack (cruiser and battleship drawn on top of each other), making targets hard to click.",
+          "Firing with no weapon in arc just disables Fire with small orange text; the 'turn limit reached' and arc explanations are easy to miss, and the Traitor flagship has no prow weapon so 'enemy directly ahead' is a dead end."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-01.png",
+            "note": "Battle starts: turn 1 of 6, initiative dice rolling, 3 ships per side on a starfield grid."
+          },
+          {
+            "minute": 1,
+            "shot": "play-02.png",
+            "note": "Imperial battleship selected: firing arc and range shown as coloured wedge, move dots, stats panel with hits/shields/armour."
+          },
+          {
+            "minute": 2,
+            "shot": "play-05.png",
+            "note": "Enemy targeted with dashed red line, but 'No unfired weapon has the target in arc and range' - out of range."
+          },
+          {
+            "minute": 4,
+            "shot": "play-14.png",
+            "note": "First weapon fired: Dorsal Battery rolls 5 dice, 1 success; dice shown with hits highlighted green and a green beam to the target."
+          },
+          {
+            "minute": 5,
+            "shot": "play-20.png",
+            "note": "Enemy cruiser Oathbreaker's prow battery rolls 0 successes against my battleship; the enemy turn is shown with a red banner."
+          },
+          {
+            "minute": 6,
+            "shot": "play-32.png",
+            "note": "Midgame: my frigate squadron was wiped out and the cruiser is CRIPPLED; wreck markers appear."
+          },
+          {
+            "minute": 8,
+            "shot": "play-55.png",
+            "note": "Flagship crippled at 3/12 hits, shields down, burning ('FIRE x1'); next shot ended the battle."
+          },
+          {
+            "minute": 9,
+            "shot": "play-59.png",
+            "note": "DEFEAT modal: flagship destroyed, victory points 30 vs 630, Restart button."
+          },
+          {
+            "minute": 11,
+            "shot": "play-94.png",
+            "note": "Playing Traitor: cruiser prow battery hit the enemy battleship, 1 success; broadside arcs drawn as teal wedges."
+          },
+          {
+            "minute": 13,
+            "shot": "play-113.png",
+            "note": "Second DEFEAT as Traitor after Imperial flagship's 12-dice starboard broadside and a critical hit."
+          },
+          {
+            "minute": 14,
+            "shot": "play-124.png",
+            "note": "Second Imperial game: Lock On order re-rolled 3 misses; fleet still intact."
+          },
+          {
+            "minute": 14,
+            "shot": "play-139.png",
+            "note": "Cruiser port broadside scored 2 successes on enemy raiders; critical hit on enemy battleship earlier (play-135)."
+          }
+        ],
+        "what_the_game_is": "Void War Rebellion is a turn-based tabletop-style space fleet battle in the browser. Each side has a battleship, a cruiser and a small squadron, and you alternate activating ships over six turns. You move in straight segments, turn within limits, pick orders on a 2d6-vs-Leadership roll, and fire weapon batteries that roll visible dice against armour and shields, and the other fleet is run by an AI.",
+        "best_thing": "The tabletop feel: every die roll is shown, firing arcs and ranges are drawn on the map as soon as you select a ship, and orders such as Lock On have clear, risky odds shown on the buttons.",
+        "worst_thing": "Not enough guidance for a first-timer: Lock On and Brace are never explained, the tip text only says 'move 3 more before firing', and it is easy to end a move out of arc. I lost both battles and never won, with little warning that fire and crippling were killing my flagship. Effects are thin too: there is little visible animation on hits, and I heard no sound.",
+        "axes": {
+          "fun": 4,
+          "look": 5,
+          "juice": 3,
+          "clarity": 4,
+          "ambition": 5
+        }
+      },
+      "gates": {}
+    },
+    "B": {
+      "codename": "petrel",
+      "shots": [
+        "evidence/petrel/shots/attract-10s.png",
+        "evidence/petrel/shots/attract-30s.png",
+        "evidence/petrel/shots/attract-60s.png",
+        "evidence/petrel/shots/mobile.png",
+        "evidence/petrel/shots/result.png",
+        "evidence/petrel/shots/title.png"
+      ],
+      "video": "evidence/petrel/attract.webm",
+      "frames": [
+        "judging/frames/petrel/frame-1.png",
+        "judging/frames/petrel/frame-2.png",
+        "judging/frames/petrel/frame-3.png",
+        "judging/frames/petrel/frame-4.png",
+        "judging/frames/petrel/frame-5.png",
+        "judging/frames/petrel/frame-6.png",
+        "judging/frames/petrel/frame-7.png",
+        "judging/frames/petrel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/petrel/playtest/play-01.png",
+        "evidence/petrel/playtest/play-03.png",
+        "evidence/petrel/playtest/play-136.png",
+        "evidence/petrel/playtest/play-146.png",
+        "evidence/petrel/playtest/play-149.png",
+        "evidence/petrel/playtest/play-17.png",
+        "evidence/petrel/playtest/play-32.png",
+        "evidence/petrel/playtest/play-47.png",
+        "evidence/petrel/playtest/play-67.png",
+        "evidence/petrel/playtest/play-83.png",
+        "evidence/petrel/playtest/play-93.png"
+      ],
+      "playtest": {
+        "codename": "petrel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "act.sh saved the first screenshot without a .png extension (out/play-00), unlike what the task described",
+          "Hard Turn and Ahead Full did not visibly change the movement fan much, so I could not tell what Hard Turn did when I needed to turn a ship around; ships such as Sovereign Oath kept a fan pointing away from the enemy with no way to reverse",
+          "Some of my ships' fire phase was skipped or auto-ended when I clicked a destination (e.g. turn 1 Aurelia Prime moved but I was never offered a fire step), so I could not tell if it was auto-fired or lost",
+          "Both losses show the same 'FLEET DEFEATED' banner. In battle 2 it was teal with 'Veylan Fleet Destroyed' while Solaris had 109 VP, so a win and a loss are hard to tell apart without reading the small text",
+          "Watch AI Clash advanced very slowly (about 1 turn in over 2 minutes) and had no visible speed control (the 1x button was gone)"
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-01.png",
+            "note": "Title screen: Iron Eclipse, faction, map and fleet choices"
+          },
+          {
+            "minute": 2,
+            "shot": "play-03.png",
+            "note": "Battle start on Eclipse Relay, my ship selected with firing fan and order buttons"
+          },
+          {
+            "minute": 4,
+            "shot": "play-17.png",
+            "note": "Valiant Spire autocannon rolls dice on the tray, -1 SHD on Rift Stalker, with a Reroll Misses option"
+          },
+          {
+            "minute": 5,
+            "shot": "play-32.png",
+            "note": "Velvet Fang destroys Valiant Spire, with -4 HULL DESTROYED on the dice tray"
+          },
+          {
+            "minute": 5,
+            "shot": "play-47.png",
+            "note": "Sovereign Oath obliterates Hollow Star with a crit"
+          },
+          {
+            "minute": 7,
+            "shot": "play-67.png",
+            "note": "Aurelia Prime destroyed, explosion debris; enemy at 92 of 120 VP"
+          },
+          {
+            "minute": 7,
+            "shot": "play-83.png",
+            "note": "After-action report: Fleet Defeated, Veylan 122 VP on turn 5"
+          },
+          {
+            "minute": 9,
+            "shot": "play-93.png",
+            "note": "Battle 2 as Veylan on The Shattered Belt, torpedo trails flying"
+          },
+          {
+            "minute": 10,
+            "shot": "play-136.png",
+            "note": "Nightveil crippled with a Thruster Rupture crit; Belt South contested"
+          },
+          {
+            "minute": 11,
+            "shot": "play-146.png",
+            "note": "Second after-action report: another defeat, my fleet wiped on turn 4"
+          },
+          {
+            "minute": 12,
+            "shot": "play-149.png",
+            "note": "Watch AI Clash mode: AI vs AI with Bombers Launched and Flak popups"
+          }
+        ],
+        "what_the_game_is": "Iron Eclipse is a turn-based tabletop space fleet battle where players alternate activating one ship at a time. Each ship plots a curved move inside a momentum fan, picks a command order, and fires arc-based weapons using visible d6 rolls. Victory comes from holding relay beacons for victory points, up to 120, or by wiping out the enemy fleet.",
+        "best_thing": "The dice tray with visible d6 rolls, crits, reroll option and damage popups makes every shot readable and tense, and the firing-fan and hit-odds hover previews make decisions meaningful. Torpedo and bomber trails and the destroyed-ship bursts look good.",
+        "worst_thing": "I lost both battles. I could not tell why I was losing relay points early, momentum fans kept ships pointing the wrong way, and the AI wins on relay VP while I fight. The fire step is unclear: sometimes it is skipped and I never found a keyboard shortcut for it. The result banner is ambiguous, and Watch AI Clash is very slow.",
+        "axes": {
+          "fun": 5,
+          "look": 6,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 6
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

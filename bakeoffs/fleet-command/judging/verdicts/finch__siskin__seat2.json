@@ -1,0 +1,15 @@
+{
+  "pair": "finch__siskin",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["siskin", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "A",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "A"
+  },
+  "reason": "B (Wake Meridian) stands out on screen with painted key art, detailed ship sprites, glowing lance beams, tumbling dice, and a crisp command deck that previews ghost courses, arcs, and hit odds before committing. A (Ironwake) is more ambitious and tactically deeper, featuring asymmetric playable fleets, free steering fans, bomber and torpedo tracks, and critical hits, but flatter visuals, overlapping callouts, and move-fan misclicks make B the more polished, shareable game."
+}

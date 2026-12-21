@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__petrel",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["barbel", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B’s distinct ship silhouettes, planetary terrain, firing arcs, dice trays and damage feedback make battles more inviting and readable. Orders, rerolls and multiple charts promise more replay value. A’s sidebar obscures ships and objectives; repeated destruction logs and impossible casualty totals undermine its otherwise useful targeting previews. B has crowded labels, but presents the stronger finished experience. Assessment uses all attached images; local image-tool access failed."
+}

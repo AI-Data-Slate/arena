@@ -1,0 +1,15 @@
+{
+  "pair": "finch__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["finch", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "A's relay objectives, movement previews and readable attack forecasts make another turn more inviting. Detailed ships, cohesive typography, beams, explosions and prominent dice results give battles substantially stronger presentation and feedback. Two operations, replay and a detailed battle log round out the experience. B offers richer movement restrictions and weapon systems, but tiny explanations, sparse effects and repeated disabled controls make those decisions harder to enjoy. Reviewed attached images; local image-tool access failed."
+}

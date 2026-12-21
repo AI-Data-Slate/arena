@@ -1,0 +1,15 @@
+{
+  "pair": "finch__petrel",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["finch", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Finch wins look and clarity with painted key art, detailed ship sprites, atmospheric backdrops, a clean command deck, tumbling dice, and a full battle log. Petrel wins overall with far more tabletop game to keep playing: two factions, a fleet builder, three maps, 5v5 curved maneuvering with arc previews, flying torpedoes and bombers with flak, crits, and dice rerolls, despite simpler vector art, occasional overlapping labels, and rougher turn flow."
+}

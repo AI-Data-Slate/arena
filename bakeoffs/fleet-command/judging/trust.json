@@ -1,0 +1,82 @@
+{
+  "floor": {
+    "passed": false,
+    "floor": ["sturgeon"],
+    "bottom": ["barbel"],
+    "message": "floor entries (sturgeon) are not all at the bottom; the bottom 1 are barbel"
+  },
+  "agreement": {
+    "pairs": 14,
+    "allAgree": 11,
+    "share": 0.786
+  },
+  "familyAgreement": [
+    {
+      "families": ["anthropic", "google"],
+      "pairs": 14,
+      "share": 0.929
+    },
+    {
+      "families": ["anthropic", "openai"],
+      "pairs": 14,
+      "share": 0.786
+    },
+    {
+      "families": ["google", "openai"],
+      "pairs": 15,
+      "share": 0.867
+    }
+  ],
+  "orderEffect": {
+    "decisive": 44,
+    "sideAWins": 19,
+    "sideAShare": 0.432,
+    "z": -0.905,
+    "biased": false,
+    "byJudge": {
+      "claude-opus-5-5": {
+        "decisive": 14,
+        "sideAShare": 0.429
+      },
+      "gemini-4-neon-high": {
+        "decisive": 15,
+        "sideAShare": 0.6
+      },
+      "gpt-6-astra": {
+        "decisive": 15,
+        "sideAShare": 0.267
+      }
+    }
+  },
+  "selfPreference": [
+    {
+      "family": "anthropic",
+      "own": 0.75,
+      "others": 0.563,
+      "gap": 0.188,
+      "n": 8,
+      "z": 0.902,
+      "flagged": false
+    },
+    {
+      "family": "google",
+      "own": 0.8,
+      "others": 0.778,
+      "gap": 0.022,
+      "n": 5,
+      "z": 0.09,
+      "flagged": false
+    },
+    {
+      "family": "openai",
+      "own": 1,
+      "others": 0.7,
+      "gap": 0.3,
+      "n": 5,
+      "z": 1.885,
+      "flagged": false
+    }
+  ],
+  "humanAgreement": null,
+  "publishable": false
+}

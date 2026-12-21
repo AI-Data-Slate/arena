@@ -1,0 +1,15 @@
+{
+  "pair": "otter__petrel",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["petrel", "otter"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Side A (Iron Eclipse) is cleaner and more complete: non-overlapping desktop and mobile HUD, persistent hit-odds header, dice modifier breakdowns, reroll seals, three maps, a Fleet Dock, and lively torpedo, bomber, flak, and lance effects. Side B (Ironwake) has punchy lance beams, burning ships, and wrecks, but its order bar overlaps the ship card and log, title text bleeds over ships, and a ship near the planet softlocked with no move or skip."
+}

@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__petrel",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["barbel", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "tie",
+    "ambition": "B"
+  },
+  "reason": "Petrel has a full tactical star chart with a ringed planet, nebula cover, relay beacons, detailed ship sprites, firing-arc fans, visible d6 trays with crits and rerolls, five command orders, three maps and a fleet dock. Barbel's hex duel is tidy and its hit-odds preview is good, but the side panel clips the board, log lines repeat and stats are wrong. A turn-8 tie softlocked it. Petrel's result banner is ambiguous and its fire step is murky."
+}

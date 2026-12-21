@@ -1,0 +1,15 @@
+{
+  "pair": "otter__siskin",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["siskin", "otter"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "A delivers a polished, readable tabletop experience: crisp fleet sidebars, clean non-overlapping HUD, color-coded hit/shield/crit dice with flak rolls, four map presets, and tidy mobile layout. B brings flashier lance beams, glowing torpedo volleys, smoking wrecks, and VP beacons, edging out weapon juice. However, B's order bar overlaps the ship card and combat log, mid-board labels pile up unreadably, mobile clips text, and a ship pinned by the planet softlocks with no legal moves."
+}

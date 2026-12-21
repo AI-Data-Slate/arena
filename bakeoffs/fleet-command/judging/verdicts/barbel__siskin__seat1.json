@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__siskin",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["siskin", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Siskin's Ironwake has detailed ships, a planet and nebula backdrop, a full HUD with fleet rosters, a dice tray, crit tags, float text, END OF ROUND banners, bombers and torpedo tracks, plus a stats result screen and a swap-fleets option. Barbel's hex board is partly hidden under the side panel, ships are simple, log lines and stats are duplicated, and a tie hangs at turn 8. Barbel's targeting preview is good, but it has less game and less polish."
+}

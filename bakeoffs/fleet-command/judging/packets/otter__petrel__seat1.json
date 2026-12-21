@@ -1,0 +1,263 @@
+{
+  "pair": "otter__petrel",
+  "seat": 1,
+  "order": ["petrel", "otter"],
+  "orderSeed": "37035cadbe62515b:otter__petrel:1",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "petrel",
+      "shots": [
+        "evidence/petrel/shots/attract-10s.png",
+        "evidence/petrel/shots/attract-30s.png",
+        "evidence/petrel/shots/attract-60s.png",
+        "evidence/petrel/shots/mobile.png",
+        "evidence/petrel/shots/result.png",
+        "evidence/petrel/shots/title.png"
+      ],
+      "video": "evidence/petrel/attract.webm",
+      "frames": [
+        "judging/frames/petrel/frame-1.png",
+        "judging/frames/petrel/frame-2.png",
+        "judging/frames/petrel/frame-3.png",
+        "judging/frames/petrel/frame-4.png",
+        "judging/frames/petrel/frame-5.png",
+        "judging/frames/petrel/frame-6.png",
+        "judging/frames/petrel/frame-7.png",
+        "judging/frames/petrel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/petrel/playtest/play-01.png",
+        "evidence/petrel/playtest/play-03.png",
+        "evidence/petrel/playtest/play-136.png",
+        "evidence/petrel/playtest/play-146.png",
+        "evidence/petrel/playtest/play-149.png",
+        "evidence/petrel/playtest/play-17.png",
+        "evidence/petrel/playtest/play-32.png",
+        "evidence/petrel/playtest/play-47.png",
+        "evidence/petrel/playtest/play-67.png",
+        "evidence/petrel/playtest/play-83.png",
+        "evidence/petrel/playtest/play-93.png"
+      ],
+      "playtest": {
+        "codename": "petrel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "act.sh saved the first screenshot without a .png extension (out/play-00), unlike what the task described",
+          "Hard Turn and Ahead Full did not visibly change the movement fan much, so I could not tell what Hard Turn did when I needed to turn a ship around; ships such as Sovereign Oath kept a fan pointing away from the enemy with no way to reverse",
+          "Some of my ships' fire phase was skipped or auto-ended when I clicked a destination (e.g. turn 1 Aurelia Prime moved but I was never offered a fire step), so I could not tell if it was auto-fired or lost",
+          "Both losses show the same 'FLEET DEFEATED' banner. In battle 2 it was teal with 'Veylan Fleet Destroyed' while Solaris had 109 VP, so a win and a loss are hard to tell apart without reading the small text",
+          "Watch AI Clash advanced very slowly (about 1 turn in over 2 minutes) and had no visible speed control (the 1x button was gone)"
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-01.png",
+            "note": "Title screen: Iron Eclipse, faction, map and fleet choices"
+          },
+          {
+            "minute": 2,
+            "shot": "play-03.png",
+            "note": "Battle start on Eclipse Relay, my ship selected with firing fan and order buttons"
+          },
+          {
+            "minute": 4,
+            "shot": "play-17.png",
+            "note": "Valiant Spire autocannon rolls dice on the tray, -1 SHD on Rift Stalker, with a Reroll Misses option"
+          },
+          {
+            "minute": 5,
+            "shot": "play-32.png",
+            "note": "Velvet Fang destroys Valiant Spire, with -4 HULL DESTROYED on the dice tray"
+          },
+          {
+            "minute": 5,
+            "shot": "play-47.png",
+            "note": "Sovereign Oath obliterates Hollow Star with a crit"
+          },
+          {
+            "minute": 7,
+            "shot": "play-67.png",
+            "note": "Aurelia Prime destroyed, explosion debris; enemy at 92 of 120 VP"
+          },
+          {
+            "minute": 7,
+            "shot": "play-83.png",
+            "note": "After-action report: Fleet Defeated, Veylan 122 VP on turn 5"
+          },
+          {
+            "minute": 9,
+            "shot": "play-93.png",
+            "note": "Battle 2 as Veylan on The Shattered Belt, torpedo trails flying"
+          },
+          {
+            "minute": 10,
+            "shot": "play-136.png",
+            "note": "Nightveil crippled with a Thruster Rupture crit; Belt South contested"
+          },
+          {
+            "minute": 11,
+            "shot": "play-146.png",
+            "note": "Second after-action report: another defeat, my fleet wiped on turn 4"
+          },
+          {
+            "minute": 12,
+            "shot": "play-149.png",
+            "note": "Watch AI Clash mode: AI vs AI with Bombers Launched and Flak popups"
+          }
+        ],
+        "what_the_game_is": "Iron Eclipse is a turn-based tabletop space fleet battle where players alternate activating one ship at a time. Each ship plots a curved move inside a momentum fan, picks a command order, and fires arc-based weapons using visible d6 rolls. Victory comes from holding relay beacons for victory points, up to 120, or by wiping out the enemy fleet.",
+        "best_thing": "The dice tray with visible d6 rolls, crits, reroll option and damage popups makes every shot readable and tense, and the firing-fan and hit-odds hover previews make decisions meaningful. Torpedo and bomber trails and the destroyed-ship bursts look good.",
+        "worst_thing": "I lost both battles. I could not tell why I was losing relay points early, momentum fans kept ships pointing the wrong way, and the AI wins on relay VP while I fight. The fire step is unclear: sometimes it is skipped and I never found a keyboard shortcut for it. The result banner is ambiguous, and Watch AI Clash is very slow.",
+        "axes": {
+          "fun": 5,
+          "look": 6,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 6
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "otter",
+      "shots": [
+        "evidence/otter/shots/attract-10s.png",
+        "evidence/otter/shots/attract-30s.png",
+        "evidence/otter/shots/attract-60s.png",
+        "evidence/otter/shots/mobile.png",
+        "evidence/otter/shots/result.png",
+        "evidence/otter/shots/title.png"
+      ],
+      "video": "evidence/otter/attract.webm",
+      "frames": [
+        "judging/frames/otter/frame-1.png",
+        "judging/frames/otter/frame-2.png",
+        "judging/frames/otter/frame-3.png",
+        "judging/frames/otter/frame-4.png",
+        "judging/frames/otter/frame-5.png",
+        "judging/frames/otter/frame-6.png",
+        "judging/frames/otter/frame-7.png",
+        "judging/frames/otter/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/otter/playtest/play-02.png",
+        "evidence/otter/playtest/play-03.png",
+        "evidence/otter/playtest/play-119.png",
+        "evidence/otter/playtest/play-139.png",
+        "evidence/otter/playtest/play-147.png",
+        "evidence/otter/playtest/play-21.png",
+        "evidence/otter/playtest/play-25.png",
+        "evidence/otter/playtest/play-44.png",
+        "evidence/otter/playtest/play-72.png",
+        "evidence/otter/playtest/play-81.png"
+      ],
+      "playtest": {
+        "codename": "otter",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [
+          "Round 3 as Cinder Pact: Kindle (raider parked against the planet) was my only unactivated ship. Selecting it showed zero ghost chevrons, even with the Come About order. Space, Enter and Escape did not end its activation, and the banner kept saying 'click one of your glowing ships'. I found no way to skip it or end the turn. See play-127.png and play-139.png."
+        ],
+        "bugs": [
+          "Kindle can be left with no legal move, and there is no pass or skip for it (see softlocks).",
+          "Space / End Activation only works in the fire phase. In the order/move phase it does nothing, so a ship that can't move can't be ended.",
+          "Scorch's forward chevrons ran off the map edge. There was no warning, and the ship wandered out to the board edge.",
+          "Auto-selection of the next ship happens by itself and can leave a stuck ship selected.",
+          "The camera zooms and pans around during shots, so screen positions shift between clicks. Blind clicks on ships or chevrons often land on something else.",
+          "Round 4 had ships piled on top of each other with overlapping labels, which made it hard to pick a target.",
+          "Wrecks and strike-craft debris stay on the board and clutter it.",
+          "The first screenshot was saved as out/play-00 with no .png extension.",
+          "MENU from inside a battle goes straight to the title with no confirm. The stuck battle was abandoned."
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-02.png",
+            "note": "Battle starts. Both fleets are lined up on a star map with a planet, nebulae, asteroids and beacons. Glowing ring on my ships."
+          },
+          {
+            "minute": 2,
+            "shot": "play-03.png",
+            "note": "Steadfast selected. The firing arcs and a fan of ghost move chevrons are drawn, and the order bar is at the bottom."
+          },
+          {
+            "minute": 4,
+            "shot": "play-21.png",
+            "note": "First shot. Meridian's torpedo salvo on Ember Hive shows a dice panel, '4 HITS, 2 SHIELDED, 4 HULL, 1 CRIT', and a torpedo streaks across."
+          },
+          {
+            "minute": 5,
+            "shot": "play-25.png",
+            "note": "Halcyon torpedoes Scorch for 3 hits and a crit. The raider is set on fire and a red firing cone is drawn."
+          },
+          {
+            "minute": 6,
+            "shot": "play-44.png",
+            "note": "Halcyon's starboard broadside hits Ashen Crown with 2 crits, 4 hull."
+          },
+          {
+            "minute": 7,
+            "shot": "play-72.png",
+            "note": "My Larkspur and Steadfast are gone and I'm behind 23 to 4 on VP. Ashen Crown is at 1 hull."
+          },
+          {
+            "minute": 8,
+            "shot": "play-81.png",
+            "note": "DEFEAT screen. The table shows VP, ships left, hull dealt and crits, 'Ship of the battle', and Rematch / Switch sides / Title buttons."
+          },
+          {
+            "minute": 11,
+            "shot": "play-119.png",
+            "note": "Playing Cinder Pact. Ashen Crown's prow lance fires a bright beam across the map at Steadfast: 2 hits, piercing, 3 hull, engines hit."
+          },
+          {
+            "minute": 12,
+            "shot": "play-139.png",
+            "note": "Softlock. Kindle is selected with no chevrons and no way to end its activation."
+          },
+          {
+            "minute": 14,
+            "shot": "play-147.png",
+            "note": "'Watch the admirals duel' mode: AI vs AI on a different map with a new planet palette. Ships fight on their own and the dice panel narrates asteroid-field passes. I could not leave my stuck battle except through MENU, which went straight to the title screen."
+          }
+        ],
+        "what_the_game_is": "Ironwake is a browser tabletop-style space fleet battle for two fleets of 5 ships each, played over 8 rounds. Sides alternate activating one ship at a time: you optionally spend a command point on an order, pick a ghost chevron to move (speed, turn limits and firing arcs matter), then click red-ringed enemies to roll dice with all the guns that bear. You win by destroying the enemy fleet or leading on VP (ship points plus beacons) after round 8. The two fleets are the Concord Line (heavy shields, broadsides, torpedoes) and the Cinder Pact (shield-piercing lances, a strike-craft carrier, fast raiders).",
+        "best_thing": "The firing. Dice panels show hits, shielded hits, hull damage and crits for every volley. Torpedo trails and the long lance beam look good, and the fire, magazine breach and ship-breaks-apart events are fun to watch. Arcs and move previews are drawn on the board, so positioning is a real decision, and the two factions play differently.",
+        "worst_thing": "The AI turns and movement are slow and the camera keeps zooming, so it is easy to misclick. Ships can end up with no legal move and no way to pass, and one did, which locked my turn. The orders do not show clearly what they changed, and when ships pile up in the middle the labels overlap and can't be read.",
+        "axes": {
+          "fun": 4,
+          "look": 5,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 5
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

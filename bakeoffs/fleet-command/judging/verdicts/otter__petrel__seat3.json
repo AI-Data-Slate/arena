@@ -1,0 +1,15 @@
+{
+  "pair": "otter__petrel",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["otter", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Petrel’s cohesive gold, teal and magenta presentation, tidy command panel, explicit targeting odds, separate weapon choices and rerolls make it more inviting to keep playing. Map selection and the fleet dock suggest greater breadth, while its mobile menu fits cleanly. Otter delivers punchier lance beams, torpedo impacts and burning ships, but overlapping controls and labels hurt readability; Kindle’s missing movement options undermine continuation. Petrel’s tiny battlefield text and confusing defeat heading still need work."
+}

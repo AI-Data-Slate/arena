@@ -1,0 +1,15 @@
+{
+  "pair": "otter__petrel",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["petrel", "otter"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Petrel is the more finished game. It has three charts, a fleet dock, five orders, rerolls, bombers and named crits, plus hit-odds tags, a needed-roll line on every shot and clean after-action reports. Its gold-and-teal UI is polished. Otter has strong moments: lance beams, fires, breaking ships, varied planets and a clear how-to-play panel. But the playtester softlocked on a ship with no legal move, the camera drifts, and labels pile up, which makes Petrel easier to recommend."
+}

@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__siskin",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["siskin", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "A’s distinctive ships, readable dice tray, damage statuses, ordnance tracks and varied battlefields make battles more compelling and worth replaying. Its movement flow causes mistakes, but both fleets remain playable. B offers appealing hex tactics and targeting previews, yet its sidebar obscures ships, repeated destruction messages undermine feedback, and impossible casualty totals weaken results. A’s stronger effects, tactical variety and more complete presentation make it the clear choice."
+}

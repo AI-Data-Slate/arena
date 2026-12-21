@@ -1,0 +1,268 @@
+{
+  "pair": "barbel__petrel",
+  "seat": 1,
+  "order": ["barbel", "petrel"],
+  "orderSeed": "37035cadbe62515b:barbel__petrel:1",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "barbel",
+      "shots": [
+        "evidence/barbel/shots/attract-10s.png",
+        "evidence/barbel/shots/attract-30s.png",
+        "evidence/barbel/shots/attract-60s.png",
+        "evidence/barbel/shots/mobile.png",
+        "evidence/barbel/shots/result.png",
+        "evidence/barbel/shots/title.png"
+      ],
+      "video": "evidence/barbel/attract.webm",
+      "frames": [
+        "judging/frames/barbel/frame-1.png",
+        "judging/frames/barbel/frame-2.png",
+        "judging/frames/barbel/frame-3.png",
+        "judging/frames/barbel/frame-4.png",
+        "judging/frames/barbel/frame-5.png",
+        "judging/frames/barbel/frame-6.png",
+        "judging/frames/barbel/frame-7.png",
+        "judging/frames/barbel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/barbel/playtest/play-01.png",
+        "evidence/barbel/playtest/play-03.png",
+        "evidence/barbel/playtest/play-07.png",
+        "evidence/barbel/playtest/play-107.png",
+        "evidence/barbel/playtest/play-128.png",
+        "evidence/barbel/playtest/play-14.png",
+        "evidence/barbel/playtest/play-22.png",
+        "evidence/barbel/playtest/play-27.png",
+        "evidence/barbel/playtest/play-32.png",
+        "evidence/barbel/playtest/play-49.png",
+        "evidence/barbel/playtest/play-74.png"
+      ],
+      "playtest": {
+        "codename": "barbel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [
+          "First battle (as Verdance): ended turn 8 with 0 spires each and only Kestrel alive vs. Iron Meridian. The bottom bar stayed on 'The enemy admiral is moving...' for 25+ seconds with no result screen. Space, click and Esc did nothing. The only way out was the MENU button, which dumped me back to the title with no outcome. This looks like an unhandled draw/tie at the end of turn 8."
+        ],
+        "bugs": [
+          "As Meridian, my fleet starts on the right side of the board under the translucent ORDERS side panel. Hex highlights for them are hidden and clicks on that area don't give orders, so I effectively couldn't move or aim my own ships. I could only cycle with N and end turns.",
+          "The board is wider than the viewport. The right third of the map, including the far spires and the enemy deployment, is clipped by the side panel.",
+          "Ship-death log lines repeat 3-6 times ('LSV Thornhall breaks up and burns!' x5). The end-screen stats are inflated by the same duplicates: 'Ships lost 9/9' and 'Ships destroyed 12' in a 6-ship fleet game, and 'Turns fought: 9' for an 8-turn game.",
+          "The Meridian doctrine says 'no screens', but the Iron Meridian dreadnought shows SCREEN 4/4.",
+          "'Rematch' after playing Meridian keeps you on Meridian. Clicking at 846,405 on the title screen picked a faction but gave no obvious selection state.",
+          "A second ship named Sable Wing, Thornhall, etc. appears as an enemy in the Meridian game: the AI fleet uses the same names as mine, so the log is confusing.",
+          "Some glyphs render as tofu boxes: the SOUND ON icon and the 'course' arrow on orders rows.",
+          "Setting a course for a ship doesn't show where its facing ends up. Several times my ships had 'no guns bear' because they ended pointing the wrong way, with no preview of that."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-01.png",
+            "note": "Title screen: EMBER LANES, two factions with doctrine blurbs, Begin / How to play."
+          },
+          {
+            "minute": 1,
+            "shot": "play-03.png",
+            "note": "Battle starts. Dreadship Lodestone selected with blue movement hexes, weapon list with arcs and dice in the right panel."
+          },
+          {
+            "minute": 1.5,
+            "shot": "play-07.png",
+            "note": "All six ships have ghost course markers; Kestrel selected with its torpedo and gun info."
+          },
+          {
+            "minute": 2,
+            "shot": "play-14.png",
+            "note": "Enemy phase: a lance beam streaks across the map, a CRIT dice popup on Emberfast, debris where Sable Wing broke up."
+          },
+          {
+            "minute": 3.5,
+            "shot": "play-22.png",
+            "note": "Targeting preview: clicking an enemy shows its hull/screen and each weapon's hit chance (67%, close +1) before committing."
+          },
+          {
+            "minute": 4,
+            "shot": "play-27.png",
+            "note": "My volleys killed Grey Sweep (debris burst), after Thornhall was nearly dead from two enemy crits."
+          },
+          {
+            "minute": 4.5,
+            "shot": "play-32.png",
+            "note": "Lodestone takes a CRIT with explosion; dice shown over the ship."
+          },
+          {
+            "minute": 4,
+            "shot": "play-49.png",
+            "note": "Softlock: turn 8 ended and the bar is stuck on 'The enemy admiral is moving...' with no result screen."
+          },
+          {
+            "minute": 8.5,
+            "shot": "play-74.png",
+            "note": "As Meridian, I couldn't command my hidden fleet and got a DEFEAT screen with obviously inflated stats (12 ships destroyed)."
+          },
+          {
+            "minute": 10,
+            "shot": "play-107.png",
+            "note": "A real win as Verdance: Iron Meridian dead, 1 spire to 0. The result screen offers Rematch, Same seed and Menu."
+          },
+          {
+            "minute": 12.5,
+            "shot": "play-128.png",
+            "note": "Third battle: I lost 0-1 on spires; Defeat screen."
+          }
+        ],
+        "what_the_game_is": "Ember Lanes is a turn-based hex-grid fleet duel against an AI admiral, played in the browser. You give each ship a movement course (turns cost movement) and assign fire lanes with visible hit odds, then both sides resolve at once. After 8 turns the side holding more relay spires wins, and you also lose if your fleet is wiped out.",
+        "best_thing": "The targeting preview. Clicking an enemy shows its hull and screen and the per-weapon hit chance with range modifiers before you commit. Crits, dice, beams and explosions make the resolution phase readable and exciting. Facing and arcs add real positional decisions.",
+        "worst_thing": "The UI breaks the game in places. The side panel covers a third of the board, which made the Meridian faction effectively unplayable for me. A 0-0 spire tie at turn 8 hung the game with no result. Events are logged and counted in duplicate.",
+        "axes": {
+          "fun": 4,
+          "look": 5,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "petrel",
+      "shots": [
+        "evidence/petrel/shots/attract-10s.png",
+        "evidence/petrel/shots/attract-30s.png",
+        "evidence/petrel/shots/attract-60s.png",
+        "evidence/petrel/shots/mobile.png",
+        "evidence/petrel/shots/result.png",
+        "evidence/petrel/shots/title.png"
+      ],
+      "video": "evidence/petrel/attract.webm",
+      "frames": [
+        "judging/frames/petrel/frame-1.png",
+        "judging/frames/petrel/frame-2.png",
+        "judging/frames/petrel/frame-3.png",
+        "judging/frames/petrel/frame-4.png",
+        "judging/frames/petrel/frame-5.png",
+        "judging/frames/petrel/frame-6.png",
+        "judging/frames/petrel/frame-7.png",
+        "judging/frames/petrel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/petrel/playtest/play-01.png",
+        "evidence/petrel/playtest/play-03.png",
+        "evidence/petrel/playtest/play-136.png",
+        "evidence/petrel/playtest/play-146.png",
+        "evidence/petrel/playtest/play-149.png",
+        "evidence/petrel/playtest/play-17.png",
+        "evidence/petrel/playtest/play-32.png",
+        "evidence/petrel/playtest/play-47.png",
+        "evidence/petrel/playtest/play-67.png",
+        "evidence/petrel/playtest/play-83.png",
+        "evidence/petrel/playtest/play-93.png"
+      ],
+      "playtest": {
+        "codename": "petrel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "act.sh saved the first screenshot without a .png extension (out/play-00), unlike what the task described",
+          "Hard Turn and Ahead Full did not visibly change the movement fan much, so I could not tell what Hard Turn did when I needed to turn a ship around; ships such as Sovereign Oath kept a fan pointing away from the enemy with no way to reverse",
+          "Some of my ships' fire phase was skipped or auto-ended when I clicked a destination (e.g. turn 1 Aurelia Prime moved but I was never offered a fire step), so I could not tell if it was auto-fired or lost",
+          "Both losses show the same 'FLEET DEFEATED' banner. In battle 2 it was teal with 'Veylan Fleet Destroyed' while Solaris had 109 VP, so a win and a loss are hard to tell apart without reading the small text",
+          "Watch AI Clash advanced very slowly (about 1 turn in over 2 minutes) and had no visible speed control (the 1x button was gone)"
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-01.png",
+            "note": "Title screen: Iron Eclipse, faction, map and fleet choices"
+          },
+          {
+            "minute": 2,
+            "shot": "play-03.png",
+            "note": "Battle start on Eclipse Relay, my ship selected with firing fan and order buttons"
+          },
+          {
+            "minute": 4,
+            "shot": "play-17.png",
+            "note": "Valiant Spire autocannon rolls dice on the tray, -1 SHD on Rift Stalker, with a Reroll Misses option"
+          },
+          {
+            "minute": 5,
+            "shot": "play-32.png",
+            "note": "Velvet Fang destroys Valiant Spire, with -4 HULL DESTROYED on the dice tray"
+          },
+          {
+            "minute": 5,
+            "shot": "play-47.png",
+            "note": "Sovereign Oath obliterates Hollow Star with a crit"
+          },
+          {
+            "minute": 7,
+            "shot": "play-67.png",
+            "note": "Aurelia Prime destroyed, explosion debris; enemy at 92 of 120 VP"
+          },
+          {
+            "minute": 7,
+            "shot": "play-83.png",
+            "note": "After-action report: Fleet Defeated, Veylan 122 VP on turn 5"
+          },
+          {
+            "minute": 9,
+            "shot": "play-93.png",
+            "note": "Battle 2 as Veylan on The Shattered Belt, torpedo trails flying"
+          },
+          {
+            "minute": 10,
+            "shot": "play-136.png",
+            "note": "Nightveil crippled with a Thruster Rupture crit; Belt South contested"
+          },
+          {
+            "minute": 11,
+            "shot": "play-146.png",
+            "note": "Second after-action report: another defeat, my fleet wiped on turn 4"
+          },
+          {
+            "minute": 12,
+            "shot": "play-149.png",
+            "note": "Watch AI Clash mode: AI vs AI with Bombers Launched and Flak popups"
+          }
+        ],
+        "what_the_game_is": "Iron Eclipse is a turn-based tabletop space fleet battle where players alternate activating one ship at a time. Each ship plots a curved move inside a momentum fan, picks a command order, and fires arc-based weapons using visible d6 rolls. Victory comes from holding relay beacons for victory points, up to 120, or by wiping out the enemy fleet.",
+        "best_thing": "The dice tray with visible d6 rolls, crits, reroll option and damage popups makes every shot readable and tense, and the firing-fan and hit-odds hover previews make decisions meaningful. Torpedo and bomber trails and the destroyed-ship bursts look good.",
+        "worst_thing": "I lost both battles. I could not tell why I was losing relay points early, momentum fans kept ships pointing the wrong way, and the AI wins on relay VP while I fight. The fire step is unclear: sometimes it is skipped and I never found a keyboard shortcut for it. The result banner is ambiguous, and Watch AI Clash is very slow.",
+        "axes": {
+          "fun": 5,
+          "look": 6,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 6
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

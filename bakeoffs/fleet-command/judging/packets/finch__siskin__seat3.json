@@ -1,0 +1,270 @@
+{
+  "pair": "finch__siskin",
+  "seat": 3,
+  "order": ["siskin", "finch"],
+  "orderSeed": "37035cadbe62515b:finch__siskin:3",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "siskin",
+      "shots": [
+        "evidence/siskin/shots/attract-10s.png",
+        "evidence/siskin/shots/attract-30s.png",
+        "evidence/siskin/shots/attract-60s.png",
+        "evidence/siskin/shots/mobile.png",
+        "evidence/siskin/shots/result.png",
+        "evidence/siskin/shots/title.png"
+      ],
+      "video": "evidence/siskin/attract.webm",
+      "frames": [
+        "judging/frames/siskin/frame-1.png",
+        "judging/frames/siskin/frame-2.png",
+        "judging/frames/siskin/frame-3.png",
+        "judging/frames/siskin/frame-4.png",
+        "judging/frames/siskin/frame-5.png",
+        "judging/frames/siskin/frame-6.png",
+        "judging/frames/siskin/frame-7.png",
+        "judging/frames/siskin/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/siskin/playtest/play-03.png",
+        "evidence/siskin/playtest/play-101.png",
+        "evidence/siskin/playtest/play-13.png",
+        "evidence/siskin/playtest/play-18.png",
+        "evidence/siskin/playtest/play-24.png",
+        "evidence/siskin/playtest/play-31.png",
+        "evidence/siskin/playtest/play-49.png",
+        "evidence/siskin/playtest/play-65.png",
+        "evidence/siskin/playtest/play-68.png",
+        "evidence/siskin/playtest/play-69.png",
+        "evidence/siskin/playtest/play-72.png"
+      ],
+      "playtest": {
+        "codename": "siskin",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [
+          "Defeat screen flavor text reads 'The shattered enemy fleet breaks off and runs' even though I lost (18% fleet vs 46%): wrong or mismatched copy.",
+          "Clicking an enemy that sits inside or near the blue move fan during the movement step is taken as a move command, not a target. Several times my ship moved instead of shooting, and a wasted move auto-ended the activation.",
+          "Activation silently ends after a move if nothing bears, with no confirm. Ordering Lock On then moving away from the target cost me a whole round once.",
+          "The how-to-play overlay stays open over the HUD when the battle begins from the title screen, and I had to dismiss it while the enemy moved.",
+          "Screenshots are saved as extensionless files (out/play-NN), not .png as described."
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-03.png",
+            "note": "Opening deployment with nebula, asteroids and a planet. Enemy raider shows 'FLANK SPEED' float text and a dotted exhaust trail."
+          },
+          {
+            "minute": 3,
+            "shot": "play-13.png",
+            "note": "First shot: Brightwater's turret fires on Spark. The dice tray shows 1 hit, 'SHIELDS ABSORB 1', NO DAMAGE."
+          },
+          {
+            "minute": 4,
+            "shot": "play-18.png",
+            "note": "Resolute's dorsal lance hits Flint for 2 hull damage. The dice tray and combat log both show it."
+          },
+          {
+            "minute": 5,
+            "shot": "play-24.png",
+            "note": "FLINT DESTROYED banner, with a '-1 HULL' float and a debris puff."
+          },
+          {
+            "minute": 6,
+            "shot": "play-31.png",
+            "note": "Resolute, with a Lock On re-roll, destroys Spark in the nebula: 4 hits, 1 on shields, plus lance."
+          },
+          {
+            "minute": 8,
+            "shot": "play-49.png",
+            "note": "Crit results 'FIRE ABOARD' and 'SHIELDS DOWN' on Ashen Vow, which drops to 4/8 hull."
+          },
+          {
+            "minute": 8,
+            "shot": "play-65.png",
+            "note": "Resolute kills Ashen Vow on a 47% shot; ASHEN VOW DESTROYED."
+          },
+          {
+            "minute": 8,
+            "shot": "play-68.png",
+            "note": "DEFEAT screen with a stats table (fleet strength 18% vs 46%) and Rematch / Swap Fleets / Title buttons."
+          },
+          {
+            "minute": 9,
+            "shot": "play-69.png",
+            "note": "Swapped fleets: I now command Ember Throne on a different map with a cyan nebula and an orange planet."
+          },
+          {
+            "minute": 10,
+            "shot": "play-72.png",
+            "note": "Kiln of Stars launches a bomber wing, and a dotted track runs across the map to the enemy battleship."
+          },
+          {
+            "minute": 12,
+            "shot": "play-101.png",
+            "note": "Bombers destroy the frigate Brightwater with a magazine hit and set Resolute on fire."
+          }
+        ],
+        "what_the_game_is": "Ironwake is a turn-based tabletop-style fleet battle in the browser. Fleets alternate activating one ship at a time over 8 rounds. You steer each ship through a movement fan, spend orders like Lock On, and fire broadside, lance and ordnance weapons whose dice odds are shown before you commit. You win by breaking the enemy fleet (75% hull lost) or by holding more fleet strength after round 8.",
+        "best_thing": "The tactical readouts. Hover odds with expected damage and kill %, a dice tray that shows every roll, crits like fire, engines out and magazine hit, and torpedo and bomber tracks that resolve at round end all make each shot feel like a real decision.",
+        "worst_thing": "The turn flow works against the player. A click near the movement fan moves the ship instead of firing. Ships with nothing in arc end their activation automatically, and you can't see arcs before committing to a move. The enemy turns also take a long time.",
+        "axes": {
+          "fun": 5,
+          "look": 5,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 6
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "finch",
+      "shots": [
+        "evidence/finch/shots/attract-10s.png",
+        "evidence/finch/shots/attract-30s.png",
+        "evidence/finch/shots/attract-60s.png",
+        "evidence/finch/shots/mobile.png",
+        "evidence/finch/shots/result.png",
+        "evidence/finch/shots/title.png"
+      ],
+      "video": "evidence/finch/attract.webm",
+      "frames": [
+        "judging/frames/finch/frame-1.png",
+        "judging/frames/finch/frame-2.png",
+        "judging/frames/finch/frame-3.png",
+        "judging/frames/finch/frame-4.png",
+        "judging/frames/finch/frame-5.png",
+        "judging/frames/finch/frame-6.png",
+        "judging/frames/finch/frame-7.png",
+        "judging/frames/finch/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/finch/playtest/play-02.png",
+        "evidence/finch/playtest/play-05b.png",
+        "evidence/finch/playtest/play-07c.png",
+        "evidence/finch/playtest/play-09b.png",
+        "evidence/finch/playtest/play-11b.png",
+        "evidence/finch/playtest/play-18.png",
+        "evidence/finch/playtest/play-19.png",
+        "evidence/finch/playtest/play-35.png",
+        "evidence/finch/playtest/play-36.png",
+        "evidence/finch/playtest/play-40.png",
+        "evidence/finch/playtest/play-44c.png",
+        "evidence/finch/playtest/play-63b.png"
+      ],
+      "playtest": {
+        "codename": "finch",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2,
+        "softlocks": [],
+        "bugs": [
+          "Sundog's HULL readout shows '0/9' with a full bar for the whole first part of every battle (looks like a text formatting bug); it only reads 6/9 once the ship is hit.",
+          "Results screen reports 'Ships remaining: 1' for the Meridian Line even when I had lost every ship (round-1 loss showed 0, later losses showed 1 vs 1). The count looks wrong or unexplained.",
+          "Dice forecast sometimes shows fewer dice than the weapon stats suggest (lance frigate showed 2d6 on a broadside), and the relay-signal count jumped to 3 for Cinder at battle end with no visible scoring round.",
+          "Ships stack on top of each other near the relay and their name labels overlap and become unreadable.",
+          "Clicking Starboard sometimes appeared to do nothing on the first click (the highlight stayed on Ahead) and worked on retry.",
+          "Replay battle runs at real speed and is very slow; there is no skip or fast-forward visible."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-02.png",
+            "note": "Opening battle plot: Sundog selected with arc ghosts, fire solution 87% and dice forecast."
+          },
+          {
+            "minute": 3,
+            "shot": "play-07c.png",
+            "note": "My lance frigate Needlewake destroyed on the enemy activation; 'Vessel lost' with 6 damage."
+          },
+          {
+            "minute": 1.5,
+            "shot": "play-05b.png",
+            "note": "Dice in flight: tumbling dice animation with the 4+ to-hit readout."
+          },
+          {
+            "minute": 2,
+            "shot": "play-09b.png",
+            "note": "Sundog broadside: '3 hits confirmed', fire streaks across the plot, dice marked as hit or miss."
+          },
+          {
+            "minute": 3,
+            "shot": "play-11b.png",
+            "note": "Fleet focus on Sundog's salvo: 8 dice, 'Vessel destroyed', enemy Redskein killed."
+          },
+          {
+            "minute": 4.5,
+            "shot": "play-18.png",
+            "note": "My last ship Sundog is destroyed by Kilnward. This ends my first battle in a loss."
+          },
+          {
+            "minute": 5,
+            "shot": "play-19.png",
+            "note": "After-action report 'Fleet withdrawn' with engagement record table."
+          },
+          {
+            "minute": 6,
+            "shot": "play-35.png",
+            "note": "Replay mode showing a lance beam firing along the plot."
+          },
+          {
+            "minute": 6.5,
+            "shot": "play-36.png",
+            "note": "Battle log modal listing each shot with dice faces and shield/hull split."
+          },
+          {
+            "minute": 7,
+            "shot": "play-40.png",
+            "note": "Choose operation screen: Cinder Relay vs Glasswake Drift."
+          },
+          {
+            "minute": 8,
+            "shot": "play-44c.png",
+            "note": "Kitefin destroyed in a glowing explosion on Glasswake Drift, with the drifting relay and a gas giant in the background."
+          },
+          {
+            "minute": 11,
+            "shot": "play-63b.png",
+            "note": "Sundog broadside: 5 hits confirmed, hull damage visible (6/9) for the first time."
+          }
+        ],
+        "what_the_game_is": "A browser tabletop space fleet game. You command three ships (a cruiser, a lance frigate and a torpedo cutter) against a three-ship AI fleet. You alternate ship activations, plot a course, pick a weapon target and roll dice (to-hit thresholds depend on range, arc and cover), and you win by holding a relay ring for three signals or by wiping out the enemy. There are two maps, a fixed relay and a drifting relay, plus a battle log and a replay.",
+        "best_thing": "The art direction and feedback: painted key art, detailed ship sprites, firing arcs, ghost move previews, tumbling dice, beam and explosion effects, and a battle log that shows every roll make the dice combat satisfying and readable.",
+        "worst_thing": "I lost all four battles I finished, and the loss felt more like the AI snowballing than my own mistakes. Enemies move first into the relay and take the early signal lead. Movement is only Port/Ahead/Starboard with short fixed ranges, so there is little way to catch up. Ship labels overlap, the hull readout looks wrong, and the replay can't be sped up.",
+        "axes": {
+          "fun": 4,
+          "look": 6,
+          "juice": 5,
+          "clarity": 5,
+          "ambition": 5
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

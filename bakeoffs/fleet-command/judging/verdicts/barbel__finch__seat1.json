@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__finch",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["barbel", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "A",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Finch has painted ships, a nebula battlefield, tumbling dice with hit/miss faces, lance beams, polished command deck, two operations, battle log and replay, and no softlocks. Its AI snowballs and ship labels overlap. Barbel has deeper hex facing/arc decisions and good hit-odds previews. But it shows simple vector ships, a side panel clipping the board, duplicated death logs, inflated end stats, a turn-8 draw softlock and an unplayable Meridian faction."
+}

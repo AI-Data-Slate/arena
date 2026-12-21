@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__siskin",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["siskin", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Ironwake (A) is far more cohesive: crisp star-chart layout, detailed ships, four battlefields, orders, ordnance tracks, crits, and a color-coded dice tray, with both fleets working cleanly. Ember Lanes (B) has nice beams, explosions, and target-odds cards, but its right sidebar covers a third of the hex board and Meridian's fleet, mobile buttons overlap, duplicate death logs inflate stats (10-12 lost of 6), and a turn-8 tie softlocks."
+}

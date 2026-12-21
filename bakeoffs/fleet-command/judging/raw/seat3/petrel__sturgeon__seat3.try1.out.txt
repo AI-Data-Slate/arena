@@ -1,0 +1,15 @@
+{
+  "pair": "petrel__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["sturgeon", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Petrel’s terrain, relay objectives, varied fleets and maps invite another battle. Its cohesive typography, distinct ships, weapon trails, explosions and explicit damage trays make combat more engaging. Target prompts and weapon availability improve clarity despite crowded overlays. Sturgeon offers readable arcs and order odds, but sparse battlefields, tiny text and subdued feedback feel less inviting. Assessment uses all attached images; local image-tool access failed."
+}

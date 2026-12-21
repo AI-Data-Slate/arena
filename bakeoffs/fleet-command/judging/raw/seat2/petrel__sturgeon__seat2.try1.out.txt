@@ -1,0 +1,15 @@
+{
+  "pair": "petrel__sturgeon",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["petrel", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Iron Eclipse (A) looks and feels far more complete: three star charts with a ringed planet, nebulae, asteroids, and VP relays, five-ship fleets, and a Fleet Dock, versus Void War Rebellion's (B) 3v3 duel on an empty grid. A delivers glowing beams, torpedo and bomber trails, explosions, floating damage callouts, hover arc/odds previews, and clear order descriptions, while B relies on dashed firing lines, unexplained orders and column-shift jargon, and a clipped sidebar."
+}

@@ -1,0 +1,15 @@
+{
+  "pair": "petrel__siskin",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["siskin", "petrel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "B",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Siskin's large ship tokens, fleet rosters with crit tags, detailed dice tray and clear destroyed banners make every activation easy to read and weigh up. Petrel's chart looks better, with a ringed planet, relay objectives, beam lances and explosion bursts, and it offers more: VP control, three maps and a fleet dock. But its ships and labels are tiny, relay VP losses are hard to follow and the result banners are ambiguous. Siskin is the one I'd keep playing."
+}

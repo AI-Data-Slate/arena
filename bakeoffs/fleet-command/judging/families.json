@@ -1,0 +1,14 @@
+{
+  "judges": {
+    "claude-opus-5-5": "anthropic",
+    "gemini-4-neon-high": "google",
+    "gpt-6-astra": "openai"
+  },
+  "entries": {
+    "fleet-astra": "openai",
+    "fleet-fable": "anthropic",
+    "fleet-neon": "google",
+    "fleet-opus": "anthropic",
+    "fleet-qwen": "qwen"
+  }
+}

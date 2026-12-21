@@ -1,0 +1,15 @@
+{
+  "pair": "petrel__siskin",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["siskin", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B’s relay objectives, movement previews, individual weapon controls and optional rerolls offer more reasons to keep playing. Its coordinated teal, pink and gold palette, ringed planet and cleaner menus make it more presentable. A delivers stronger destruction banners and readable fleet-wide damage tracking, but its crowded bottom panels clip information. B’s explicit movement and firing prompts help, although tiny battlefield labels and unclear skipped firing phases remain weaknesses."
+}

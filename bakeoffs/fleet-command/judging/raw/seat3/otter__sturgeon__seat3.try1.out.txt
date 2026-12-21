@@ -1,0 +1,15 @@
+{
+  "pair": "otter__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["sturgeon", "otter"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "B's varied ships, terrain, capture beacons, bright weapon effects and detailed volley summaries make its battles more inviting and tactically interesting. Its results screen encourages rematches and switching sides. A wins clarity with a stable battlefield, explicit movement requirements and persistent controls; B suffers overlapping panels and labels, plus the demonstrated stranded-ship activation. Despite that substantial flaw, B offers the stronger spectacle and broader game."
+}

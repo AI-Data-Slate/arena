@@ -1,0 +1,270 @@
+{
+  "pair": "finch__petrel",
+  "seat": 3,
+  "order": ["petrel", "finch"],
+  "orderSeed": "37035cadbe62515b:finch__petrel:3",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "petrel",
+      "shots": [
+        "evidence/petrel/shots/attract-10s.png",
+        "evidence/petrel/shots/attract-30s.png",
+        "evidence/petrel/shots/attract-60s.png",
+        "evidence/petrel/shots/mobile.png",
+        "evidence/petrel/shots/result.png",
+        "evidence/petrel/shots/title.png"
+      ],
+      "video": "evidence/petrel/attract.webm",
+      "frames": [
+        "judging/frames/petrel/frame-1.png",
+        "judging/frames/petrel/frame-2.png",
+        "judging/frames/petrel/frame-3.png",
+        "judging/frames/petrel/frame-4.png",
+        "judging/frames/petrel/frame-5.png",
+        "judging/frames/petrel/frame-6.png",
+        "judging/frames/petrel/frame-7.png",
+        "judging/frames/petrel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/petrel/playtest/play-01.png",
+        "evidence/petrel/playtest/play-03.png",
+        "evidence/petrel/playtest/play-136.png",
+        "evidence/petrel/playtest/play-146.png",
+        "evidence/petrel/playtest/play-149.png",
+        "evidence/petrel/playtest/play-17.png",
+        "evidence/petrel/playtest/play-32.png",
+        "evidence/petrel/playtest/play-47.png",
+        "evidence/petrel/playtest/play-67.png",
+        "evidence/petrel/playtest/play-83.png",
+        "evidence/petrel/playtest/play-93.png"
+      ],
+      "playtest": {
+        "codename": "petrel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "act.sh saved the first screenshot without a .png extension (out/play-00), unlike what the task described",
+          "Hard Turn and Ahead Full did not visibly change the movement fan much, so I could not tell what Hard Turn did when I needed to turn a ship around; ships such as Sovereign Oath kept a fan pointing away from the enemy with no way to reverse",
+          "Some of my ships' fire phase was skipped or auto-ended when I clicked a destination (e.g. turn 1 Aurelia Prime moved but I was never offered a fire step), so I could not tell if it was auto-fired or lost",
+          "Both losses show the same 'FLEET DEFEATED' banner. In battle 2 it was teal with 'Veylan Fleet Destroyed' while Solaris had 109 VP, so a win and a loss are hard to tell apart without reading the small text",
+          "Watch AI Clash advanced very slowly (about 1 turn in over 2 minutes) and had no visible speed control (the 1x button was gone)"
+        ],
+        "moments": [
+          {
+            "minute": 1,
+            "shot": "play-01.png",
+            "note": "Title screen: Iron Eclipse, faction, map and fleet choices"
+          },
+          {
+            "minute": 2,
+            "shot": "play-03.png",
+            "note": "Battle start on Eclipse Relay, my ship selected with firing fan and order buttons"
+          },
+          {
+            "minute": 4,
+            "shot": "play-17.png",
+            "note": "Valiant Spire autocannon rolls dice on the tray, -1 SHD on Rift Stalker, with a Reroll Misses option"
+          },
+          {
+            "minute": 5,
+            "shot": "play-32.png",
+            "note": "Velvet Fang destroys Valiant Spire, with -4 HULL DESTROYED on the dice tray"
+          },
+          {
+            "minute": 5,
+            "shot": "play-47.png",
+            "note": "Sovereign Oath obliterates Hollow Star with a crit"
+          },
+          {
+            "minute": 7,
+            "shot": "play-67.png",
+            "note": "Aurelia Prime destroyed, explosion debris; enemy at 92 of 120 VP"
+          },
+          {
+            "minute": 7,
+            "shot": "play-83.png",
+            "note": "After-action report: Fleet Defeated, Veylan 122 VP on turn 5"
+          },
+          {
+            "minute": 9,
+            "shot": "play-93.png",
+            "note": "Battle 2 as Veylan on The Shattered Belt, torpedo trails flying"
+          },
+          {
+            "minute": 10,
+            "shot": "play-136.png",
+            "note": "Nightveil crippled with a Thruster Rupture crit; Belt South contested"
+          },
+          {
+            "minute": 11,
+            "shot": "play-146.png",
+            "note": "Second after-action report: another defeat, my fleet wiped on turn 4"
+          },
+          {
+            "minute": 12,
+            "shot": "play-149.png",
+            "note": "Watch AI Clash mode: AI vs AI with Bombers Launched and Flak popups"
+          }
+        ],
+        "what_the_game_is": "Iron Eclipse is a turn-based tabletop space fleet battle where players alternate activating one ship at a time. Each ship plots a curved move inside a momentum fan, picks a command order, and fires arc-based weapons using visible d6 rolls. Victory comes from holding relay beacons for victory points, up to 120, or by wiping out the enemy fleet.",
+        "best_thing": "The dice tray with visible d6 rolls, crits, reroll option and damage popups makes every shot readable and tense, and the firing-fan and hit-odds hover previews make decisions meaningful. Torpedo and bomber trails and the destroyed-ship bursts look good.",
+        "worst_thing": "I lost both battles. I could not tell why I was losing relay points early, momentum fans kept ships pointing the wrong way, and the AI wins on relay VP while I fight. The fire step is unclear: sometimes it is skipped and I never found a keyboard shortcut for it. The result banner is ambiguous, and Watch AI Clash is very slow.",
+        "axes": {
+          "fun": 5,
+          "look": 6,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 6
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "finch",
+      "shots": [
+        "evidence/finch/shots/attract-10s.png",
+        "evidence/finch/shots/attract-30s.png",
+        "evidence/finch/shots/attract-60s.png",
+        "evidence/finch/shots/mobile.png",
+        "evidence/finch/shots/result.png",
+        "evidence/finch/shots/title.png"
+      ],
+      "video": "evidence/finch/attract.webm",
+      "frames": [
+        "judging/frames/finch/frame-1.png",
+        "judging/frames/finch/frame-2.png",
+        "judging/frames/finch/frame-3.png",
+        "judging/frames/finch/frame-4.png",
+        "judging/frames/finch/frame-5.png",
+        "judging/frames/finch/frame-6.png",
+        "judging/frames/finch/frame-7.png",
+        "judging/frames/finch/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/finch/playtest/play-02.png",
+        "evidence/finch/playtest/play-05b.png",
+        "evidence/finch/playtest/play-07c.png",
+        "evidence/finch/playtest/play-09b.png",
+        "evidence/finch/playtest/play-11b.png",
+        "evidence/finch/playtest/play-18.png",
+        "evidence/finch/playtest/play-19.png",
+        "evidence/finch/playtest/play-35.png",
+        "evidence/finch/playtest/play-36.png",
+        "evidence/finch/playtest/play-40.png",
+        "evidence/finch/playtest/play-44c.png",
+        "evidence/finch/playtest/play-63b.png"
+      ],
+      "playtest": {
+        "codename": "finch",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2,
+        "softlocks": [],
+        "bugs": [
+          "Sundog's HULL readout shows '0/9' with a full bar for the whole first part of every battle (looks like a text formatting bug); it only reads 6/9 once the ship is hit.",
+          "Results screen reports 'Ships remaining: 1' for the Meridian Line even when I had lost every ship (round-1 loss showed 0, later losses showed 1 vs 1). The count looks wrong or unexplained.",
+          "Dice forecast sometimes shows fewer dice than the weapon stats suggest (lance frigate showed 2d6 on a broadside), and the relay-signal count jumped to 3 for Cinder at battle end with no visible scoring round.",
+          "Ships stack on top of each other near the relay and their name labels overlap and become unreadable.",
+          "Clicking Starboard sometimes appeared to do nothing on the first click (the highlight stayed on Ahead) and worked on retry.",
+          "Replay battle runs at real speed and is very slow; there is no skip or fast-forward visible."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-02.png",
+            "note": "Opening battle plot: Sundog selected with arc ghosts, fire solution 87% and dice forecast."
+          },
+          {
+            "minute": 3,
+            "shot": "play-07c.png",
+            "note": "My lance frigate Needlewake destroyed on the enemy activation; 'Vessel lost' with 6 damage."
+          },
+          {
+            "minute": 1.5,
+            "shot": "play-05b.png",
+            "note": "Dice in flight: tumbling dice animation with the 4+ to-hit readout."
+          },
+          {
+            "minute": 2,
+            "shot": "play-09b.png",
+            "note": "Sundog broadside: '3 hits confirmed', fire streaks across the plot, dice marked as hit or miss."
+          },
+          {
+            "minute": 3,
+            "shot": "play-11b.png",
+            "note": "Fleet focus on Sundog's salvo: 8 dice, 'Vessel destroyed', enemy Redskein killed."
+          },
+          {
+            "minute": 4.5,
+            "shot": "play-18.png",
+            "note": "My last ship Sundog is destroyed by Kilnward. This ends my first battle in a loss."
+          },
+          {
+            "minute": 5,
+            "shot": "play-19.png",
+            "note": "After-action report 'Fleet withdrawn' with engagement record table."
+          },
+          {
+            "minute": 6,
+            "shot": "play-35.png",
+            "note": "Replay mode showing a lance beam firing along the plot."
+          },
+          {
+            "minute": 6.5,
+            "shot": "play-36.png",
+            "note": "Battle log modal listing each shot with dice faces and shield/hull split."
+          },
+          {
+            "minute": 7,
+            "shot": "play-40.png",
+            "note": "Choose operation screen: Cinder Relay vs Glasswake Drift."
+          },
+          {
+            "minute": 8,
+            "shot": "play-44c.png",
+            "note": "Kitefin destroyed in a glowing explosion on Glasswake Drift, with the drifting relay and a gas giant in the background."
+          },
+          {
+            "minute": 11,
+            "shot": "play-63b.png",
+            "note": "Sundog broadside: 5 hits confirmed, hull damage visible (6/9) for the first time."
+          }
+        ],
+        "what_the_game_is": "A browser tabletop space fleet game. You command three ships (a cruiser, a lance frigate and a torpedo cutter) against a three-ship AI fleet. You alternate ship activations, plot a course, pick a weapon target and roll dice (to-hit thresholds depend on range, arc and cover), and you win by holding a relay ring for three signals or by wiping out the enemy. There are two maps, a fixed relay and a drifting relay, plus a battle log and a replay.",
+        "best_thing": "The art direction and feedback: painted key art, detailed ship sprites, firing arcs, ghost move previews, tumbling dice, beam and explosion effects, and a battle log that shows every roll make the dice combat satisfying and readable.",
+        "worst_thing": "I lost all four battles I finished, and the loss felt more like the AI snowballing than my own mistakes. Enemies move first into the relay and take the early signal lead. Movement is only Port/Ahead/Starboard with short fixed ranges, so there is little way to catch up. Ship labels overlap, the hull readout looks wrong, and the replay can't be sped up.",
+        "axes": {
+          "fun": 4,
+          "look": 6,
+          "juice": 5,
+          "clarity": 5,
+          "ambition": 5
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

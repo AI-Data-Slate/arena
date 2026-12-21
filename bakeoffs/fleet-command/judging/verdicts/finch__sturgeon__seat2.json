@@ -1,0 +1,15 @@
+{
+  "pair": "finch__sturgeon",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["finch", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Finch (Wake Meridian) is far easier to enjoy and show off: painted key art, detailed ship sprites, asteroid terrain, and two scenarios (fixed and drifting relays) pair with ghost course previews, clear hit percentages, tumbling dice, beams, explosions, battle log, and replay. Sturgeon (Void War Rebellion) offers deeper multi-arc wargame rules and two playable factions, but plays on an empty grid with vector tokens, dashed firing lines, unexplained orders, and slow closing turns."
+}

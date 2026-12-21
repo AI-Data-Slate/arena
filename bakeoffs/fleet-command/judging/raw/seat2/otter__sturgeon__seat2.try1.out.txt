@@ -1,0 +1,15 @@
+{
+  "pair": "otter__sturgeon",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["otter", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Ironwake (A) feels far more complete on screen: five-ship fleets battle across planets, nebulae, asteroids, and beacons with lance beams, torpedo trails, floating callouts, and crisp dice trays. Its title rules, ghost chevrons, and described orders onboard newcomers well, despite minor panel overlap and a planet softlock. Void War Rebellion (B) has classy Gothic styling, clean wedges, and solid tabletop dice without softlocks, but uses an empty grid with dry dashed shots and unexplained orders."
+}
