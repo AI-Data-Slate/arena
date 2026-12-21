@@ -1,0 +1,15 @@
+{
+  "pair": "merlin__wigeon",
+  "judge": "judge-google",
+  "seat": 3,
+  "order": ["merlin", "wigeon"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

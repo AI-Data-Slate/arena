@@ -1,0 +1,15 @@
+{
+  "pair": "curlew__roach",
+  "judge": "judge-anthropic",
+  "seat": 1,
+  "order": ["roach", "curlew"],
+  "overall": "A",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

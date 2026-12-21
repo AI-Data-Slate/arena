@@ -1,0 +1,127 @@
+{
+  "pair": "marten__roach",
+  "seat": 2,
+  "order": ["roach", "marten"],
+  "orderSeed": "example:packets:marten__roach:2",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "roach",
+      "shots": [
+        "evidence/roach/shots/attract-10s.png",
+        "evidence/roach/shots/attract-30s.png",
+        "evidence/roach/shots/attract-60s.png",
+        "evidence/roach/shots/first-screen.png",
+        "evidence/roach/shots/mobile.png",
+        "evidence/roach/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/roach/playtest/play-01.png",
+        "evidence/roach/playtest/play-02.png",
+        "evidence/roach/playtest/play-03.png",
+        "evidence/roach/playtest/play-04.png",
+        "evidence/roach/playtest/play-05.png",
+        "evidence/roach/playtest/play-06.png",
+        "evidence/roach/playtest/play-07.png",
+        "evidence/roach/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "roach",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "marten",
+      "shots": [
+        "evidence/marten/shots/attract-10s.png",
+        "evidence/marten/shots/attract-30s.png",
+        "evidence/marten/shots/attract-60s.png",
+        "evidence/marten/shots/first-screen.png",
+        "evidence/marten/shots/mobile.png",
+        "evidence/marten/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/marten/playtest/play-01.png",
+        "evidence/marten/playtest/play-02.png",
+        "evidence/marten/playtest/play-03.png",
+        "evidence/marten/playtest/play-04.png",
+        "evidence/marten/playtest/play-05.png",
+        "evidence/marten/playtest/play-06.png",
+        "evidence/marten/playtest/play-07.png",
+        "evidence/marten/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "marten",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

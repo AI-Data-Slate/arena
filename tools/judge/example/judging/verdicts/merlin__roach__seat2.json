@@ -1,0 +1,15 @@
+{
+  "pair": "merlin__roach",
+  "judge": "judge-openai",
+  "seat": 2,
+  "order": ["merlin", "roach"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

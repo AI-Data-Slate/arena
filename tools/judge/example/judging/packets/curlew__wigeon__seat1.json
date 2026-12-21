@@ -1,0 +1,127 @@
+{
+  "pair": "curlew__wigeon",
+  "seat": 1,
+  "order": ["wigeon", "curlew"],
+  "orderSeed": "example:packets:curlew__wigeon:1",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "wigeon",
+      "shots": [
+        "evidence/wigeon/shots/attract-10s.png",
+        "evidence/wigeon/shots/attract-30s.png",
+        "evidence/wigeon/shots/attract-60s.png",
+        "evidence/wigeon/shots/first-screen.png",
+        "evidence/wigeon/shots/mobile.png",
+        "evidence/wigeon/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/wigeon/playtest/play-01.png",
+        "evidence/wigeon/playtest/play-02.png",
+        "evidence/wigeon/playtest/play-03.png",
+        "evidence/wigeon/playtest/play-04.png",
+        "evidence/wigeon/playtest/play-05.png",
+        "evidence/wigeon/playtest/play-06.png",
+        "evidence/wigeon/playtest/play-07.png",
+        "evidence/wigeon/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "wigeon",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    },
+    "B": {
+      "codename": "curlew",
+      "shots": [
+        "evidence/curlew/shots/attract-10s.png",
+        "evidence/curlew/shots/attract-30s.png",
+        "evidence/curlew/shots/attract-60s.png",
+        "evidence/curlew/shots/first-screen.png",
+        "evidence/curlew/shots/mobile.png",
+        "evidence/curlew/shots/result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/curlew/playtest/play-01.png",
+        "evidence/curlew/playtest/play-02.png",
+        "evidence/curlew/playtest/play-03.png",
+        "evidence/curlew/playtest/play-04.png",
+        "evidence/curlew/playtest/play-05.png",
+        "evidence/curlew/playtest/play-06.png",
+        "evidence/curlew/playtest/play-07.png",
+        "evidence/curlew/playtest/play-08.png"
+      ],
+      "playtest": {
+        "codename": "curlew",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 2.5,
+        "softlocks": [],
+        "bugs": [],
+        "moments": [
+          {
+            "minute": 6,
+            "shot": "play-06.png",
+            "note": "a ship fires and the shot lands"
+          }
+        ],
+        "what_the_game_is": "A synthetic fleet battle used to exercise the judging tool.",
+        "best_thing": "clear turns",
+        "worst_thing": "placeholder art",
+        "axes": {
+          "fun": 4,
+          "look": 4,
+          "juice": 4,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

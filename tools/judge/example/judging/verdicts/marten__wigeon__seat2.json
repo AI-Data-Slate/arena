@@ -1,0 +1,15 @@
+{
+  "pair": "marten__wigeon",
+  "judge": "judge-openai",
+  "seat": 2,
+  "order": ["marten", "wigeon"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}
