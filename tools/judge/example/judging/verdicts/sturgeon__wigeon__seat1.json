@@ -1,0 +1,15 @@
+{
+  "pair": "sturgeon__wigeon",
+  "judge": "judge-anthropic",
+  "seat": 1,
+  "order": ["sturgeon", "wigeon"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "tie",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

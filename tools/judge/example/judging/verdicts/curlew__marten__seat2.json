@@ -1,0 +1,15 @@
+{
+  "pair": "curlew__marten",
+  "judge": "judge-openai",
+  "seat": 2,
+  "order": ["curlew", "marten"],
+  "overall": "A",
+  "axes": {
+    "fun": "B",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

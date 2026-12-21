@@ -1,0 +1,16 @@
+{
+  "gates": {
+    "build": false,
+    "size": false,
+    "loads": false,
+    "hook": false,
+    "offline": false,
+    "clean": false,
+    "attract": false,
+    "seeded": false
+  },
+  "measurements": {
+    "fps": null,
+    "firstPaintMs": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pair": "roach__wigeon",
+  "judge": "judge-openai",
+  "seat": 2,
+  "order": ["roach", "wigeon"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}

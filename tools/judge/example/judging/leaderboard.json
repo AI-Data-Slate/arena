@@ -1,0 +1,1642 @@
+{
+  "version": 1,
+  "seed": "example",
+  "bootstrap": 1000,
+  "revealed": true,
+  "headline": {
+    "board": "agent",
+    "reason": "top place is the same with and without flagged verdicts"
+  },
+  "entries": {
+    "wigeon": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-0",
+      "model": "model-0",
+      "harness": "harness-0",
+      "family": "anthropic"
+    },
+    "merlin": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-1",
+      "model": "model-1",
+      "harness": "harness-1",
+      "family": "openai"
+    },
+    "roach": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-2",
+      "model": "model-2",
+      "harness": "harness-2",
+      "family": "google"
+    },
+    "curlew": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-3",
+      "model": "model-3",
+      "harness": "harness-3",
+      "family": "anthropic"
+    },
+    "finch": {
+      "role": "contestant",
+      "gates": {
+        "build": false,
+        "size": false,
+        "loads": false,
+        "hook": false,
+        "offline": false,
+        "clean": false,
+        "attract": false,
+        "seeded": false
+      },
+      "slug": "entry-4",
+      "model": "model-4",
+      "harness": "harness-4",
+      "family": "openai"
+    },
+    "ibis": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-5",
+      "model": "model-5",
+      "harness": "harness-5",
+      "family": "google"
+    },
+    "sturgeon": {
+      "role": "anchor",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-6",
+      "model": "model-6",
+      "harness": "harness-6",
+      "family": "anthropic"
+    },
+    "marten": {
+      "role": "broken",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "entry-7",
+      "model": "model-7",
+      "harness": "harness-7",
+      "family": "openai"
+    }
+  },
+  "boards": {
+    "agent": {
+      "id": "agent",
+      "comparisons": 84,
+      "overall": [
+        {
+          "codename": "wigeon",
+          "rank": 1,
+          "rating": 1461.3,
+          "low": 1325.6,
+          "high": 1871.5,
+          "notSeparatedWith": ["roach", "merlin"]
+        },
+        {
+          "codename": "roach",
+          "rank": 2,
+          "rating": 1268.1,
+          "low": 1053.1,
+          "high": 1578.3,
+          "notSeparatedWith": ["wigeon", "merlin", "curlew", "ibis"]
+        },
+        {
+          "codename": "merlin",
+          "rank": 3,
+          "rating": 1244.6,
+          "low": 1086.1,
+          "high": 1502.3,
+          "notSeparatedWith": ["wigeon", "roach", "curlew", "ibis"]
+        },
+        {
+          "codename": "curlew",
+          "rank": 4,
+          "rating": 1132.6,
+          "low": 983.1,
+          "high": 1301.1,
+          "notSeparatedWith": ["roach", "merlin", "ibis", "marten"]
+        },
+        {
+          "codename": "ibis",
+          "rank": 5,
+          "rating": 1022.2,
+          "low": 865.9,
+          "high": 1164.2,
+          "notSeparatedWith": ["roach", "merlin", "curlew", "marten", "sturgeon"]
+        },
+        {
+          "codename": "marten",
+          "rank": 6,
+          "rating": 853.2,
+          "low": 555,
+          "high": 1013.7,
+          "notSeparatedWith": ["curlew", "ibis", "sturgeon"]
+        },
+        {
+          "codename": "sturgeon",
+          "rank": 7,
+          "rating": 797.1,
+          "low": 486,
+          "high": 956.8,
+          "notSeparatedWith": ["ibis", "marten"]
+        },
+        {
+          "codename": "finch",
+          "rank": 8,
+          "rating": 221,
+          "low": -2.5,
+          "high": 338.8,
+          "notSeparatedWith": []
+        }
+      ],
+      "axes": {
+        "fun": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1559,
+            "low": 1364.6,
+            "high": 1978,
+            "notSeparatedWith": ["roach", "merlin", "curlew"]
+          },
+          {
+            "codename": "roach",
+            "rank": 2,
+            "rating": 1239.7,
+            "low": 1076.1,
+            "high": 1475.8,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "ibis"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 3,
+            "rating": 1192.3,
+            "low": 1042.4,
+            "high": 1415.3,
+            "notSeparatedWith": ["wigeon", "roach", "curlew", "ibis"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 4,
+            "rating": 1146.7,
+            "low": 928,
+            "high": 1438.5,
+            "notSeparatedWith": ["wigeon", "roach", "merlin", "ibis", "marten"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 1013.2,
+            "low": 816.6,
+            "high": 1184.2,
+            "notSeparatedWith": ["roach", "merlin", "curlew", "marten", "sturgeon"]
+          },
+          {
+            "codename": "marten",
+            "rank": 6,
+            "rating": 817.4,
+            "low": 412.2,
+            "high": 1005,
+            "notSeparatedWith": ["curlew", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 7,
+            "rating": 817.4,
+            "low": 562.5,
+            "high": 926,
+            "notSeparatedWith": ["ibis", "marten"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 214.4,
+            "low": -42.5,
+            "high": 323,
+            "notSeparatedWith": []
+          }
+        ],
+        "look": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1399.6,
+            "low": 1263.4,
+            "high": 1783,
+            "notSeparatedWith": ["merlin", "roach", "curlew"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 2,
+            "rating": 1322.1,
+            "low": 1149.6,
+            "high": 1595.9,
+            "notSeparatedWith": ["wigeon", "roach", "curlew", "ibis"]
+          },
+          {
+            "codename": "roach",
+            "rank": 3,
+            "rating": 1208.5,
+            "low": 1011.3,
+            "high": 1484.9,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "ibis"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 4,
+            "rating": 1165.3,
+            "low": 1004.7,
+            "high": 1348,
+            "notSeparatedWith": ["wigeon", "merlin", "roach", "ibis"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 1078.6,
+            "low": 885.4,
+            "high": 1260.2,
+            "notSeparatedWith": ["merlin", "roach", "curlew", "sturgeon", "marten"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 6,
+            "rating": 886.7,
+            "low": 676.9,
+            "high": 995.5,
+            "notSeparatedWith": ["ibis", "marten"]
+          },
+          {
+            "codename": "marten",
+            "rank": 7,
+            "rating": 733,
+            "low": 411.1,
+            "high": 915.8,
+            "notSeparatedWith": ["ibis", "sturgeon"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 206.2,
+            "low": -38.2,
+            "high": 322.2,
+            "notSeparatedWith": []
+          }
+        ],
+        "juice": [
+          {
+            "codename": "merlin",
+            "rank": 1,
+            "rating": 1361.4,
+            "low": 1226.1,
+            "high": 1644.9,
+            "notSeparatedWith": ["curlew", "roach", "wigeon"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 2,
+            "rating": 1312.1,
+            "low": 1163,
+            "high": 1551.4,
+            "notSeparatedWith": ["merlin", "roach", "wigeon"]
+          },
+          {
+            "codename": "roach",
+            "rank": 3,
+            "rating": 1312.1,
+            "low": 1159.1,
+            "high": 1553.1,
+            "notSeparatedWith": ["merlin", "curlew", "wigeon"]
+          },
+          {
+            "codename": "wigeon",
+            "rank": 4,
+            "rating": 1264.7,
+            "low": 1059.6,
+            "high": 1536.1,
+            "notSeparatedWith": ["merlin", "curlew", "roach", "ibis"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 951.6,
+            "low": 774.3,
+            "high": 1086.2,
+            "notSeparatedWith": ["wigeon", "marten", "sturgeon"]
+          },
+          {
+            "codename": "marten",
+            "rank": 6,
+            "rating": 814,
+            "low": 466.3,
+            "high": 1015.3,
+            "notSeparatedWith": ["ibis", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 7,
+            "rating": 783.7,
+            "low": 504.6,
+            "high": 936.9,
+            "notSeparatedWith": ["ibis", "marten"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 200.4,
+            "low": -33.4,
+            "high": 317,
+            "notSeparatedWith": []
+          }
+        ],
+        "clarity": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1403,
+            "low": 1233.2,
+            "high": 1742.6,
+            "notSeparatedWith": ["curlew", "roach", "merlin", "ibis"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 2,
+            "rating": 1302.5,
+            "low": 1150.2,
+            "high": 1568.5,
+            "notSeparatedWith": ["wigeon", "roach", "merlin", "ibis"]
+          },
+          {
+            "codename": "roach",
+            "rank": 3,
+            "rating": 1213.2,
+            "low": 1063.5,
+            "high": 1412.8,
+            "notSeparatedWith": ["wigeon", "curlew", "merlin", "ibis"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 4,
+            "rating": 1191.5,
+            "low": 989.9,
+            "high": 1438.6,
+            "notSeparatedWith": ["wigeon", "curlew", "roach", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 1104.7,
+            "low": 926.5,
+            "high": 1280.5,
+            "notSeparatedWith": ["wigeon", "curlew", "roach", "merlin", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 6,
+            "rating": 857.4,
+            "low": 578.3,
+            "high": 1023.8,
+            "notSeparatedWith": ["merlin", "ibis", "marten"]
+          },
+          {
+            "codename": "marten",
+            "rank": 7,
+            "rating": 728.4,
+            "low": 463.7,
+            "high": 859.4,
+            "notSeparatedWith": ["sturgeon"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 199.3,
+            "low": -15.8,
+            "high": 332.6,
+            "notSeparatedWith": []
+          }
+        ],
+        "ambition": [
+          {
+            "codename": "merlin",
+            "rank": 1,
+            "rating": 1374.8,
+            "low": 1233.4,
+            "high": 1659.5,
+            "notSeparatedWith": ["curlew", "wigeon", "roach"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 2,
+            "rating": 1348.5,
+            "low": 1221.3,
+            "high": 1582.9,
+            "notSeparatedWith": ["merlin", "wigeon", "roach"]
+          },
+          {
+            "codename": "wigeon",
+            "rank": 3,
+            "rating": 1274.9,
+            "low": 1096.4,
+            "high": 1552.5,
+            "notSeparatedWith": ["merlin", "curlew", "roach", "ibis"]
+          },
+          {
+            "codename": "roach",
+            "rank": 4,
+            "rating": 1160.4,
+            "low": 993.6,
+            "high": 1376,
+            "notSeparatedWith": ["merlin", "curlew", "wigeon", "ibis", "marten"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 977,
+            "low": 769.1,
+            "high": 1160.2,
+            "notSeparatedWith": ["wigeon", "roach", "marten", "sturgeon"]
+          },
+          {
+            "codename": "marten",
+            "rank": 6,
+            "rating": 823.1,
+            "low": 515.4,
+            "high": 1008.5,
+            "notSeparatedWith": ["roach", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 7,
+            "rating": 823.1,
+            "low": 553.9,
+            "high": 958.8,
+            "notSeparatedWith": ["ibis", "marten"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 218.3,
+            "low": 10.5,
+            "high": 335.8,
+            "notSeparatedWith": []
+          }
+        ]
+      },
+      "records": {
+        "curlew": {
+          "wins": 12,
+          "losses": 8,
+          "ties": 1
+        },
+        "finch": {
+          "wins": 0,
+          "losses": 21,
+          "ties": 0
+        },
+        "ibis": {
+          "wins": 9,
+          "losses": 10,
+          "ties": 2
+        },
+        "marten": {
+          "wins": 6,
+          "losses": 14,
+          "ties": 1
+        },
+        "merlin": {
+          "wins": 15,
+          "losses": 6,
+          "ties": 0
+        },
+        "roach": {
+          "wins": 15,
+          "losses": 5,
+          "ties": 1
+        },
+        "sturgeon": {
+          "wins": 5,
+          "losses": 15,
+          "ties": 1
+        },
+        "wigeon": {
+          "wins": 19,
+          "losses": 2,
+          "ties": 0
+        }
+      },
+      "pairMatrix": {
+        "curlew": {
+          "ibis": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "ibis": {
+          "curlew": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 1
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "marten": {
+          "curlew": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 1
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "merlin": {
+          "curlew": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "roach": {
+          "curlew": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "sturgeon": {
+          "curlew": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 1
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "wigeon": {
+          "curlew": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "finch": {
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "curlew": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "agent_unflagged": {
+      "id": "agent_unflagged",
+      "comparisons": 47,
+      "overall": [
+        {
+          "codename": "wigeon",
+          "rank": 1,
+          "rating": 1692.4,
+          "low": 1492.3,
+          "high": 1897.3,
+          "notSeparatedWith": ["merlin"]
+        },
+        {
+          "codename": "merlin",
+          "rank": 2,
+          "rating": 1235.4,
+          "low": 1001.4,
+          "high": 1591.7,
+          "notSeparatedWith": ["wigeon", "curlew", "roach", "ibis", "marten"]
+        },
+        {
+          "codename": "curlew",
+          "rank": 3,
+          "rating": 1155.2,
+          "low": 909.4,
+          "high": 1489,
+          "notSeparatedWith": ["merlin", "roach", "ibis", "marten"]
+        },
+        {
+          "codename": "roach",
+          "rank": 4,
+          "rating": 1078.1,
+          "low": 763,
+          "high": 1394.6,
+          "notSeparatedWith": ["merlin", "curlew", "ibis", "marten", "sturgeon"]
+        },
+        {
+          "codename": "ibis",
+          "rank": 5,
+          "rating": 1032.2,
+          "low": 814.1,
+          "high": 1242.6,
+          "notSeparatedWith": ["merlin", "curlew", "roach", "marten", "sturgeon"]
+        },
+        {
+          "codename": "marten",
+          "rank": 6,
+          "rating": 880.5,
+          "low": 625.2,
+          "high": 1132.6,
+          "notSeparatedWith": ["merlin", "curlew", "roach", "ibis", "sturgeon"]
+        },
+        {
+          "codename": "sturgeon",
+          "rank": 7,
+          "rating": 733.4,
+          "low": 537.7,
+          "high": 865.1,
+          "notSeparatedWith": ["roach", "ibis", "marten"]
+        },
+        {
+          "codename": "finch",
+          "rank": 8,
+          "rating": 192.8,
+          "low": 31.7,
+          "high": 304.6,
+          "notSeparatedWith": []
+        }
+      ],
+      "axes": {
+        "fun": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1400.4,
+            "low": 1099.1,
+            "high": 1875.7,
+            "notSeparatedWith": ["roach", "merlin", "curlew", "ibis", "marten"]
+          },
+          {
+            "codename": "roach",
+            "rank": 2,
+            "rating": 1263.4,
+            "low": 1058.9,
+            "high": 1640.6,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "ibis", "marten"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 3,
+            "rating": 1242.2,
+            "low": 954.3,
+            "high": 1742.4,
+            "notSeparatedWith": ["wigeon", "roach", "curlew", "ibis", "marten", "sturgeon"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 4,
+            "rating": 1110.5,
+            "low": 731.2,
+            "high": 1527.8,
+            "notSeparatedWith": ["wigeon", "roach", "merlin", "ibis", "marten", "sturgeon"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 5,
+            "rating": 1079,
+            "low": 780.2,
+            "high": 1394.9,
+            "notSeparatedWith": ["wigeon", "roach", "merlin", "curlew", "marten", "sturgeon"]
+          },
+          {
+            "codename": "marten",
+            "rank": 6,
+            "rating": 843.4,
+            "low": 479.2,
+            "high": 1109.5,
+            "notSeparatedWith": ["wigeon", "roach", "merlin", "curlew", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 7,
+            "rating": 827.5,
+            "low": 509.9,
+            "high": 998.6,
+            "notSeparatedWith": ["merlin", "curlew", "ibis", "marten"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 233.6,
+            "low": -13.5,
+            "high": 318.6,
+            "notSeparatedWith": []
+          }
+        ],
+        "look": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1792.4,
+            "low": 1412.6,
+            "high": 1940.2,
+            "notSeparatedWith": ["merlin", "ibis"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 2,
+            "rating": 1499.8,
+            "low": 1205.3,
+            "high": 1754.8,
+            "notSeparatedWith": ["wigeon", "ibis", "roach"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 3,
+            "rating": 1314,
+            "low": 1101.4,
+            "high": 1598.9,
+            "notSeparatedWith": ["wigeon", "merlin", "roach", "curlew"]
+          },
+          {
+            "codename": "roach",
+            "rank": 4,
+            "rating": 1054,
+            "low": 814.9,
+            "high": 1264,
+            "notSeparatedWith": ["merlin", "ibis", "curlew", "sturgeon", "marten"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 5,
+            "rating": 877.9,
+            "low": 686.5,
+            "high": 1118.2,
+            "notSeparatedWith": ["ibis", "roach", "sturgeon", "marten"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 6,
+            "rating": 704.4,
+            "low": 471.2,
+            "high": 978.8,
+            "notSeparatedWith": ["roach", "curlew", "marten"]
+          },
+          {
+            "codename": "marten",
+            "rank": 7,
+            "rating": 661.9,
+            "low": 448.8,
+            "high": 920.2,
+            "notSeparatedWith": ["roach", "curlew", "sturgeon"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 95.7,
+            "low": -38.1,
+            "high": 224.7,
+            "notSeparatedWith": []
+          }
+        ],
+        "juice": [
+          {
+            "codename": "merlin",
+            "rank": 1,
+            "rating": 1413.2,
+            "low": 1175.8,
+            "high": 1818.1,
+            "notSeparatedWith": ["roach", "wigeon", "curlew"]
+          },
+          {
+            "codename": "roach",
+            "rank": 2,
+            "rating": 1413.2,
+            "low": 1132.5,
+            "high": 1865.5,
+            "notSeparatedWith": ["merlin", "wigeon", "curlew"]
+          },
+          {
+            "codename": "wigeon",
+            "rank": 3,
+            "rating": 1308.8,
+            "low": 1037.5,
+            "high": 1783.2,
+            "notSeparatedWith": ["merlin", "roach", "curlew", "sturgeon", "ibis", "marten"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 4,
+            "rating": 1161.2,
+            "low": 901.9,
+            "high": 1472.5,
+            "notSeparatedWith": ["merlin", "roach", "wigeon", "sturgeon", "ibis", "marten"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 866,
+            "low": 550.7,
+            "high": 1086.7,
+            "notSeparatedWith": ["wigeon", "curlew", "ibis", "marten"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 6,
+            "rating": 820.4,
+            "low": 484.9,
+            "high": 1053.2,
+            "notSeparatedWith": ["wigeon", "curlew", "sturgeon", "marten"]
+          },
+          {
+            "codename": "marten",
+            "rank": 7,
+            "rating": 820.4,
+            "low": 518,
+            "high": 1045.6,
+            "notSeparatedWith": ["wigeon", "curlew", "sturgeon", "ibis"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 196.9,
+            "low": -10,
+            "high": 287.2,
+            "notSeparatedWith": []
+          }
+        ],
+        "clarity": [
+          {
+            "codename": "curlew",
+            "rank": 1,
+            "rating": 1661,
+            "low": 1328,
+            "high": 1952.8,
+            "notSeparatedWith": ["wigeon", "roach"]
+          },
+          {
+            "codename": "wigeon",
+            "rank": 2,
+            "rating": 1661,
+            "low": 1306.8,
+            "high": 1942.7,
+            "notSeparatedWith": ["curlew", "roach"]
+          },
+          {
+            "codename": "roach",
+            "rank": 3,
+            "rating": 1357.7,
+            "low": 1095.6,
+            "high": 1618.6,
+            "notSeparatedWith": ["curlew", "wigeon", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 4,
+            "rating": 1089.6,
+            "low": 824,
+            "high": 1269.1,
+            "notSeparatedWith": ["roach", "sturgeon", "merlin"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 936.3,
+            "low": 703.5,
+            "high": 1142,
+            "notSeparatedWith": ["roach", "ibis", "merlin", "marten"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 6,
+            "rating": 784.9,
+            "low": 591.6,
+            "high": 1060.3,
+            "notSeparatedWith": ["ibis", "sturgeon", "marten"]
+          },
+          {
+            "codename": "marten",
+            "rank": 7,
+            "rating": 489.3,
+            "low": 346.2,
+            "high": 774.5,
+            "notSeparatedWith": ["sturgeon", "merlin"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 20.2,
+            "low": -83.4,
+            "high": 219.4,
+            "notSeparatedWith": []
+          }
+        ],
+        "ambition": [
+          {
+            "codename": "wigeon",
+            "rank": 1,
+            "rating": 1299.8,
+            "low": 1018.8,
+            "high": 1804,
+            "notSeparatedWith": ["merlin", "curlew", "roach", "marten", "ibis"]
+          },
+          {
+            "codename": "merlin",
+            "rank": 2,
+            "rating": 1275.2,
+            "low": 1009.7,
+            "high": 1767.1,
+            "notSeparatedWith": ["wigeon", "curlew", "roach", "marten", "ibis"]
+          },
+          {
+            "codename": "curlew",
+            "rank": 3,
+            "rating": 1255.3,
+            "low": 1024.9,
+            "high": 1608.1,
+            "notSeparatedWith": ["wigeon", "merlin", "roach", "marten", "ibis"]
+          },
+          {
+            "codename": "roach",
+            "rank": 4,
+            "rating": 1123.5,
+            "low": 773.5,
+            "high": 1495.7,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "marten", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "marten",
+            "rank": 5,
+            "rating": 1100.1,
+            "low": 742.1,
+            "high": 1412.3,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "roach", "ibis", "sturgeon"]
+          },
+          {
+            "codename": "ibis",
+            "rank": 6,
+            "rating": 1080.6,
+            "low": 744.4,
+            "high": 1374.5,
+            "notSeparatedWith": ["wigeon", "merlin", "curlew", "roach", "marten", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 7,
+            "rating": 671.5,
+            "low": 471.4,
+            "high": 793,
+            "notSeparatedWith": ["roach", "marten", "ibis"]
+          },
+          {
+            "codename": "finch",
+            "rank": 8,
+            "rating": 194,
+            "low": 4.7,
+            "high": 320.1,
+            "notSeparatedWith": []
+          }
+        ]
+      },
+      "records": {
+        "curlew": {
+          "wins": 7,
+          "losses": 3,
+          "ties": 1
+        },
+        "finch": {
+          "wins": 0,
+          "losses": 21,
+          "ties": 0
+        },
+        "ibis": {
+          "wins": 5,
+          "losses": 3,
+          "ties": 2
+        },
+        "marten": {
+          "wins": 4,
+          "losses": 5,
+          "ties": 1
+        },
+        "merlin": {
+          "wins": 8,
+          "losses": 2,
+          "ties": 0
+        },
+        "roach": {
+          "wins": 6,
+          "losses": 3,
+          "ties": 1
+        },
+        "sturgeon": {
+          "wins": 3,
+          "losses": 7,
+          "ties": 1
+        },
+        "wigeon": {
+          "wins": 11,
+          "losses": 0,
+          "ties": 0
+        }
+      },
+      "pairMatrix": {
+        "curlew": {
+          "ibis": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "ibis": {
+          "curlew": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 1
+          },
+          "sturgeon": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "marten": {
+          "curlew": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 1
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "merlin": {
+          "curlew": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "roach": {
+          "curlew": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 1
+          },
+          "marten": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "sturgeon": {
+          "curlew": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 1
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "wigeon": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "wigeon": {
+          "curlew": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "finch": {
+          "wigeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "merlin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "roach": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "curlew": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "ibis": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "marten": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          }
+        }
+      }
+    }
+  },
+  "floor": {
+    "passed": true,
+    "floor": ["sturgeon", "marten"],
+    "bottom": ["sturgeon", "marten"],
+    "message": "floor entries hold the bottom places"
+  },
+  "published": true,
+  "flaggedVerdicts": 37
+}

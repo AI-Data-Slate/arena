@@ -1,0 +1,15 @@
+{
+  "pair": "sturgeon__wigeon",
+  "judge": "judge-google",
+  "seat": 3,
+  "order": ["wigeon", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Synthetic verdict drawn from the generator; no model was called."
+}
