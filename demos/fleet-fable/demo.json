@@ -17,5 +17,15 @@
     "nudges": []
   },
   "scores": {},
-  "tags": ["bakeoff:fleet-command"]
+  "tags": ["bakeoff:fleet-command"],
+  "gates": {
+    "build": true,
+    "size": true,
+    "loads": true,
+    "hook": true,
+    "offline": true,
+    "clean": true,
+    "attract": true,
+    "seeded": true
+  }
 }

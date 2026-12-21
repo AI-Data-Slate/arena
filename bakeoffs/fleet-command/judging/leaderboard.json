@@ -1,0 +1,1382 @@
+{
+  "version": 1,
+  "seed": "arena",
+  "bootstrap": 1000,
+  "revealed": true,
+  "headline": null,
+  "entries": {
+    "finch": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "fleet-astra",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex CLI 0.177.4",
+      "family": "openai",
+      "receipts": {
+        "wallSeconds": 3456,
+        "tokens": 14466654,
+        "costUsd": 0
+      }
+    },
+    "siskin": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "fleet-fable",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code CLI 2.1.352",
+      "family": "anthropic",
+      "receipts": {
+        "wallSeconds": 2808,
+        "tokens": 9026425,
+        "costUsd": 12.62
+      }
+    },
+    "petrel": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "fleet-neon",
+      "model": "Gemini 4 Neon",
+      "harness": "Antigravity CLI (agy) 1.6.1",
+      "family": "google",
+      "receipts": {
+        "wallSeconds": 1782,
+        "tokens": 8700710,
+        "costUsd": 0
+      }
+    },
+    "otter": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "fleet-opus",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code CLI 2.1.352",
+      "family": "anthropic",
+      "receipts": {
+        "wallSeconds": 2424,
+        "tokens": 15511511,
+        "costUsd": 8.06
+      }
+    },
+    "barbel": {
+      "role": "contestant",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      },
+      "slug": "fleet-qwen",
+      "model": "Qwen4-35B (local)",
+      "harness": "Hermes Agent 1.0.8 (headless)",
+      "family": "qwen",
+      "receipts": {
+        "wallSeconds": 2490,
+        "tokens": 2966784,
+        "costUsd": 0
+      }
+    },
+    "sturgeon": {
+      "role": "anchor",
+      "gates": {},
+      "slug": "legacy"
+    },
+    "bream": {
+      "role": "broken",
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": false,
+        "hook": null,
+        "offline": true,
+        "clean": true,
+        "attract": null,
+        "seeded": null
+      },
+      "slug": "fixture-broken"
+    }
+  },
+  "boards": {
+    "agent": {
+      "id": "agent",
+      "comparisons": 62,
+      "overall": [
+        {
+          "codename": "finch",
+          "rank": 1,
+          "rating": 1570.5,
+          "low": 1334.7,
+          "high": 1945.9,
+          "notSeparatedWith": ["siskin", "petrel"]
+        },
+        {
+          "codename": "siskin",
+          "rank": 2,
+          "rating": 1570.5,
+          "low": 1380.6,
+          "high": 1942.5,
+          "notSeparatedWith": ["finch", "petrel"]
+        },
+        {
+          "codename": "petrel",
+          "rank": 3,
+          "rating": 1569.6,
+          "low": 1324.1,
+          "high": 1849.9,
+          "notSeparatedWith": ["finch", "siskin"]
+        },
+        {
+          "codename": "otter",
+          "rank": 4,
+          "rating": 1079.1,
+          "low": 931.8,
+          "high": 1169.4,
+          "notSeparatedWith": []
+        },
+        {
+          "codename": "sturgeon",
+          "rank": 5,
+          "rating": 782.6,
+          "low": 629,
+          "high": 921.1,
+          "notSeparatedWith": []
+        },
+        {
+          "codename": "barbel",
+          "rank": 6,
+          "rating": 438,
+          "low": 267.7,
+          "high": 626.5,
+          "notSeparatedWith": ["bream"]
+        },
+        {
+          "codename": "bream",
+          "rank": 7,
+          "rating": -10.1,
+          "low": -142.2,
+          "high": 299.6,
+          "notSeparatedWith": ["barbel"]
+        }
+      ],
+      "axes": {
+        "fun": [
+          {
+            "codename": "siskin",
+            "rank": 1,
+            "rating": 1702.1,
+            "low": 1503,
+            "high": 2056.7,
+            "notSeparatedWith": ["petrel"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 2,
+            "rating": 1598.8,
+            "low": 1436.4,
+            "high": 1918.4,
+            "notSeparatedWith": ["siskin"]
+          },
+          {
+            "codename": "finch",
+            "rank": 3,
+            "rating": 1068.1,
+            "low": 823,
+            "high": 1344.9,
+            "notSeparatedWith": ["otter", "sturgeon", "barbel"]
+          },
+          {
+            "codename": "otter",
+            "rank": 4,
+            "rating": 1068.1,
+            "low": 918.3,
+            "high": 1283.8,
+            "notSeparatedWith": ["finch", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 794.3,
+            "low": 593.1,
+            "high": 927.7,
+            "notSeparatedWith": ["finch", "otter", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 637.6,
+            "low": 304.3,
+            "high": 878,
+            "notSeparatedWith": ["finch", "sturgeon"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 131,
+            "low": -141.1,
+            "high": 292.3,
+            "notSeparatedWith": []
+          }
+        ],
+        "look": [
+          {
+            "codename": "finch",
+            "rank": 1,
+            "rating": 1967,
+            "low": 1792.2,
+            "high": 2129.9,
+            "notSeparatedWith": []
+          },
+          {
+            "codename": "petrel",
+            "rank": 2,
+            "rating": 1440.1,
+            "low": 1242.9,
+            "high": 1682.5,
+            "notSeparatedWith": ["siskin", "otter"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 3,
+            "rating": 1280,
+            "low": 1039.5,
+            "high": 1536.7,
+            "notSeparatedWith": ["petrel", "otter"]
+          },
+          {
+            "codename": "otter",
+            "rank": 4,
+            "rating": 1127.6,
+            "low": 929.9,
+            "high": 1294.4,
+            "notSeparatedWith": ["petrel", "siskin"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 774,
+            "low": 610,
+            "high": 889.4,
+            "notSeparatedWith": ["barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 429.7,
+            "low": 243.9,
+            "high": 615.6,
+            "notSeparatedWith": ["sturgeon", "bream"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": -18.4,
+            "low": -170,
+            "high": 303,
+            "notSeparatedWith": ["barbel"]
+          }
+        ],
+        "juice": [
+          {
+            "codename": "otter",
+            "rank": 1,
+            "rating": 1556.2,
+            "low": 1383.2,
+            "high": 1958.3,
+            "notSeparatedWith": ["finch", "petrel", "siskin"]
+          },
+          {
+            "codename": "finch",
+            "rank": 2,
+            "rating": 1397.3,
+            "low": 1215.7,
+            "high": 1661.5,
+            "notSeparatedWith": ["otter", "petrel", "siskin"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 3,
+            "rating": 1367.2,
+            "low": 1137.7,
+            "high": 1631.3,
+            "notSeparatedWith": ["otter", "finch", "siskin"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 4,
+            "rating": 1278.6,
+            "low": 1065.1,
+            "high": 1425.1,
+            "notSeparatedWith": ["otter", "finch", "petrel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 5,
+            "rating": 842.6,
+            "low": 674.7,
+            "high": 932.4,
+            "notSeparatedWith": ["sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 6,
+            "rating": 503.3,
+            "low": 328.9,
+            "high": 678.4,
+            "notSeparatedWith": ["barbel", "bream"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 54.7,
+            "low": -93.4,
+            "high": 354.8,
+            "notSeparatedWith": ["sturgeon"]
+          }
+        ],
+        "clarity": [
+          {
+            "codename": "finch",
+            "rank": 1,
+            "rating": 1836.9,
+            "low": 1718.2,
+            "high": 2032,
+            "notSeparatedWith": []
+          },
+          {
+            "codename": "siskin",
+            "rank": 2,
+            "rating": 1300.2,
+            "low": 1141.5,
+            "high": 1565.7,
+            "notSeparatedWith": ["petrel"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 3,
+            "rating": 1216.2,
+            "low": 1003.1,
+            "high": 1470.5,
+            "notSeparatedWith": ["siskin", "sturgeon", "otter"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 4,
+            "rating": 917.3,
+            "low": 729.4,
+            "high": 1093.2,
+            "notSeparatedWith": ["petrel", "otter", "barbel"]
+          },
+          {
+            "codename": "otter",
+            "rank": 5,
+            "rating": 907.8,
+            "low": 711.1,
+            "high": 1055.7,
+            "notSeparatedWith": ["petrel", "sturgeon", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 662.2,
+            "low": 410,
+            "high": 801,
+            "notSeparatedWith": ["sturgeon", "otter"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 159.4,
+            "low": -48.3,
+            "high": 311.8,
+            "notSeparatedWith": []
+          }
+        ],
+        "ambition": [
+          {
+            "codename": "petrel",
+            "rank": 1,
+            "rating": 2060.1,
+            "low": 1771.3,
+            "high": 2162.1,
+            "notSeparatedWith": ["siskin"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 2,
+            "rating": 1615.7,
+            "low": 1425.1,
+            "high": 1781.7,
+            "notSeparatedWith": ["petrel"]
+          },
+          {
+            "codename": "otter",
+            "rank": 3,
+            "rating": 1274.1,
+            "low": 1136.8,
+            "high": 1418,
+            "notSeparatedWith": []
+          },
+          {
+            "codename": "finch",
+            "rank": 4,
+            "rating": 945.7,
+            "low": 826.3,
+            "high": 1102.8,
+            "notSeparatedWith": ["sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 769,
+            "low": 615.2,
+            "high": 902.1,
+            "notSeparatedWith": ["finch"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 391.4,
+            "low": 251.8,
+            "high": 560.3,
+            "notSeparatedWith": []
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": -56.1,
+            "low": -174.8,
+            "high": 251.3,
+            "notSeparatedWith": []
+          }
+        ]
+      },
+      "records": {
+        "barbel": {
+          "wins": 3,
+          "losses": 15,
+          "ties": 0
+        },
+        "bream": {
+          "wins": 0,
+          "losses": 18,
+          "ties": 0
+        },
+        "finch": {
+          "wins": 15,
+          "losses": 3,
+          "ties": 0
+        },
+        "otter": {
+          "wins": 9,
+          "losses": 9,
+          "ties": 0
+        },
+        "petrel": {
+          "wins": 14,
+          "losses": 3,
+          "ties": 0
+        },
+        "siskin": {
+          "wins": 15,
+          "losses": 3,
+          "ties": 0
+        },
+        "sturgeon": {
+          "wins": 6,
+          "losses": 11,
+          "ties": 0
+        }
+      },
+      "pairMatrix": {
+        "barbel": {
+          "finch": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "finch": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "otter": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "petrel": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "siskin": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "sturgeon": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "bream": {
+          "finch": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "barbel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "agent_unflagged": {
+      "id": "agent_unflagged",
+      "comparisons": 43,
+      "overall": [
+        {
+          "codename": "petrel",
+          "rank": 1,
+          "rating": 1812.4,
+          "low": 1258.5,
+          "high": 1942.5,
+          "notSeparatedWith": ["finch", "siskin", "otter"]
+        },
+        {
+          "codename": "finch",
+          "rank": 2,
+          "rating": 1514,
+          "low": 1179.4,
+          "high": 1803.6,
+          "notSeparatedWith": ["petrel", "siskin", "otter"]
+        },
+        {
+          "codename": "siskin",
+          "rank": 3,
+          "rating": 1323.9,
+          "low": 1126.1,
+          "high": 1587.8,
+          "notSeparatedWith": ["petrel", "finch", "otter"]
+        },
+        {
+          "codename": "otter",
+          "rank": 4,
+          "rating": 1057.8,
+          "low": 876,
+          "high": 1295.3,
+          "notSeparatedWith": ["petrel", "finch", "siskin", "sturgeon"]
+        },
+        {
+          "codename": "sturgeon",
+          "rank": 5,
+          "rating": 811.5,
+          "low": 676.6,
+          "high": 1008.3,
+          "notSeparatedWith": ["otter", "barbel"]
+        },
+        {
+          "codename": "barbel",
+          "rank": 6,
+          "rating": 465.4,
+          "low": 348.2,
+          "high": 678.5,
+          "notSeparatedWith": ["sturgeon"]
+        },
+        {
+          "codename": "bream",
+          "rank": 7,
+          "rating": 15,
+          "low": -92.2,
+          "high": 244.7,
+          "notSeparatedWith": []
+        }
+      ],
+      "axes": {
+        "fun": [
+          {
+            "codename": "petrel",
+            "rank": 1,
+            "rating": 1709.4,
+            "low": 1328,
+            "high": 1929.8,
+            "notSeparatedWith": ["siskin", "finch"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 2,
+            "rating": 1443.4,
+            "low": 1273.2,
+            "high": 1752.8,
+            "notSeparatedWith": ["petrel", "finch", "otter"]
+          },
+          {
+            "codename": "finch",
+            "rank": 3,
+            "rating": 1065.7,
+            "low": 738.4,
+            "high": 1468.7,
+            "notSeparatedWith": ["petrel", "siskin", "otter", "sturgeon", "barbel"]
+          },
+          {
+            "codename": "otter",
+            "rank": 4,
+            "rating": 1053,
+            "low": 876.8,
+            "high": 1327.2,
+            "notSeparatedWith": ["siskin", "finch", "sturgeon", "barbel"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 855,
+            "low": 623.9,
+            "high": 1054.1,
+            "notSeparatedWith": ["finch", "otter", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 695,
+            "low": 375.1,
+            "high": 943.6,
+            "notSeparatedWith": ["finch", "otter", "sturgeon"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 178.4,
+            "low": -60.3,
+            "high": 313.8,
+            "notSeparatedWith": []
+          }
+        ],
+        "look": [
+          {
+            "codename": "finch",
+            "rank": 1,
+            "rating": 1811.8,
+            "low": 1326.5,
+            "high": 1944.7,
+            "notSeparatedWith": ["petrel", "siskin"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 2,
+            "rating": 1505.8,
+            "low": 1091.4,
+            "high": 1768,
+            "notSeparatedWith": ["finch", "siskin", "otter"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 3,
+            "rating": 1322.5,
+            "low": 1108.8,
+            "high": 1644.5,
+            "notSeparatedWith": ["finch", "petrel", "otter"]
+          },
+          {
+            "codename": "otter",
+            "rank": 4,
+            "rating": 1058.3,
+            "low": 869.4,
+            "high": 1297.7,
+            "notSeparatedWith": ["petrel", "siskin", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 815.4,
+            "low": 657.3,
+            "high": 1005.2,
+            "notSeparatedWith": ["otter", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 468.3,
+            "low": 284.8,
+            "high": 694.9,
+            "notSeparatedWith": ["sturgeon", "bream"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 17.9,
+            "low": -77.7,
+            "high": 315.7,
+            "notSeparatedWith": ["barbel"]
+          }
+        ],
+        "juice": [
+          {
+            "codename": "otter",
+            "rank": 1,
+            "rating": 1487.9,
+            "low": 1217.2,
+            "high": 1889.9,
+            "notSeparatedWith": ["finch", "petrel", "siskin"]
+          },
+          {
+            "codename": "finch",
+            "rank": 2,
+            "rating": 1449.6,
+            "low": 1034.1,
+            "high": 1924.8,
+            "notSeparatedWith": ["otter", "petrel", "siskin"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 3,
+            "rating": 1286.2,
+            "low": 933.1,
+            "high": 1802.9,
+            "notSeparatedWith": ["otter", "finch", "siskin", "barbel"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 4,
+            "rating": 1257.3,
+            "low": 995.7,
+            "high": 1538.4,
+            "notSeparatedWith": ["otter", "finch", "petrel", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 5,
+            "rating": 882.3,
+            "low": 668.3,
+            "high": 1001.3,
+            "notSeparatedWith": ["petrel", "siskin", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 6,
+            "rating": 543.9,
+            "low": 354.2,
+            "high": 703,
+            "notSeparatedWith": ["barbel"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 92.8,
+            "low": -67.2,
+            "high": 329,
+            "notSeparatedWith": []
+          }
+        ],
+        "clarity": [
+          {
+            "codename": "finch",
+            "rank": 1,
+            "rating": 1690.5,
+            "low": 1362.2,
+            "high": 1902.1,
+            "notSeparatedWith": ["petrel", "siskin"]
+          },
+          {
+            "codename": "petrel",
+            "rank": 2,
+            "rating": 1297,
+            "low": 939.4,
+            "high": 1711.6,
+            "notSeparatedWith": ["finch", "siskin", "sturgeon", "otter"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 3,
+            "rating": 1260.7,
+            "low": 1086.1,
+            "high": 1586.9,
+            "notSeparatedWith": ["finch", "petrel", "sturgeon", "otter"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 4,
+            "rating": 966.1,
+            "low": 774.9,
+            "high": 1181.9,
+            "notSeparatedWith": ["petrel", "siskin", "otter", "barbel"]
+          },
+          {
+            "codename": "otter",
+            "rank": 5,
+            "rating": 953.3,
+            "low": 744,
+            "high": 1173.2,
+            "notSeparatedWith": ["petrel", "siskin", "sturgeon", "barbel"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 659.7,
+            "low": 411.5,
+            "high": 860.2,
+            "notSeparatedWith": ["sturgeon", "otter"]
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 172.7,
+            "low": -48.7,
+            "high": 333.2,
+            "notSeparatedWith": []
+          }
+        ],
+        "ambition": [
+          {
+            "codename": "petrel",
+            "rank": 1,
+            "rating": 1803.1,
+            "low": 1302.8,
+            "high": 1945.1,
+            "notSeparatedWith": ["siskin", "otter"]
+          },
+          {
+            "codename": "siskin",
+            "rank": 2,
+            "rating": 1537.8,
+            "low": 1279.4,
+            "high": 1794.4,
+            "notSeparatedWith": ["petrel", "otter"]
+          },
+          {
+            "codename": "otter",
+            "rank": 3,
+            "rating": 1234.8,
+            "low": 985.5,
+            "high": 1461.2,
+            "notSeparatedWith": ["petrel", "siskin", "finch", "sturgeon"]
+          },
+          {
+            "codename": "finch",
+            "rank": 4,
+            "rating": 1005.6,
+            "low": 861.2,
+            "high": 1229.7,
+            "notSeparatedWith": ["otter", "sturgeon"]
+          },
+          {
+            "codename": "sturgeon",
+            "rank": 5,
+            "rating": 877.2,
+            "low": 744.7,
+            "high": 1051.8,
+            "notSeparatedWith": ["otter", "finch"]
+          },
+          {
+            "codename": "barbel",
+            "rank": 6,
+            "rating": 496.4,
+            "low": 354.9,
+            "high": 661.3,
+            "notSeparatedWith": []
+          },
+          {
+            "codename": "bream",
+            "rank": 7,
+            "rating": 45.1,
+            "low": -59.5,
+            "high": 323.4,
+            "notSeparatedWith": []
+          }
+        ]
+      },
+      "records": {
+        "barbel": {
+          "wins": 3,
+          "losses": 11,
+          "ties": 0
+        },
+        "bream": {
+          "wins": 0,
+          "losses": 18,
+          "ties": 0
+        },
+        "finch": {
+          "wins": 9,
+          "losses": 1,
+          "ties": 0
+        },
+        "otter": {
+          "wins": 7,
+          "losses": 4,
+          "ties": 0
+        },
+        "petrel": {
+          "wins": 9,
+          "losses": 0,
+          "ties": 0
+        },
+        "siskin": {
+          "wins": 9,
+          "losses": 2,
+          "ties": 0
+        },
+        "sturgeon": {
+          "wins": 6,
+          "losses": 7,
+          "ties": 0
+        }
+      },
+      "pairMatrix": {
+        "barbel": {
+          "finch": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "finch": {
+          "barbel": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "otter": {
+          "barbel": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "petrel": {
+          "barbel": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "siskin": {
+          "barbel": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "sturgeon": {
+          "barbel": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "finch": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "bream": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          }
+        },
+        "bream": {
+          "finch": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "siskin": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "petrel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "otter": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "barbel": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "sturgeon": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          }
+        }
+      }
+    }
+  },
+  "floor": {
+    "passed": false,
+    "floor": ["sturgeon"],
+    "bottom": ["barbel"],
+    "message": "floor entries (sturgeon) are not all at the bottom; the bottom 1 are barbel"
+  },
+  "published": false,
+  "flaggedVerdicts": 19
+}

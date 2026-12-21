@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__otter",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["barbel", "otter"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B's distinct ship silhouettes, planetary battlefield, firing arcs, movement previews and explicit dice breakdowns make combat more inviting and legible. Command orders and persistent critical damage offer richer decisions, while beams, torpedoes and fires give volleys impact. A has useful targeting odds, but its sidebar obscures ships and objectives, repeated destruction messages muddy events, and impossible result totals undermine feedback. Both have reported softlocks; B still offers the stronger battle experience."
+}

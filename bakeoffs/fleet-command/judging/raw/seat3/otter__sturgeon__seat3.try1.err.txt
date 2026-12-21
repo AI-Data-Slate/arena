@@ -1,0 +1,36 @@
+ codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/evidence/otter/playtest/play-25.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174704) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:24:36.278125Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/evidence/otter/playtest/play-44.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174702) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:24:36.278132Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/judging/frames/otter/frame-4.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174695) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:24:36.278310Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/evidence/otter/shots/attract-10s.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174700) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:24:36.278363Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/evidence/otter/playtest/play-139.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174699) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:24:36.278512Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-e558bK/judging/frames/otter/frame-1.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1174705) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+codex
+{
+  "pair": "otter__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["sturgeon", "otter"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "B"
+  },
+  "reason": "B's varied ships, terrain, capture beacons, bright weapon effects and detailed volley summaries make its battles more inviting and tactically interesting. Its results screen encourages rematches and switching sides. A wins clarity with a stable battlefield, explicit movement requirements and persistent controls; B suffers overlapping panels and labels, plus the demonstrated stranded-ship activation. Despite that substantial flaw, B offers the stronger spectacle and broader game."
+}
+tokens used
+66,936

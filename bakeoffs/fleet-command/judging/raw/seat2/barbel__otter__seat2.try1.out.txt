@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__otter",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["otter", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Ironwake (A) feels like a rich tabletop fleet battle: detailed ships, ringed planets, visible firing arcs, ghost move chevrons, command orders, subsystem crits, and a crisp dice tray with punchy beams and torpedoes. Despite a softlock and slight bottom bar overlap, it beats Ember Lanes (B), whose right panel obscures a third of the board and Meridian's fleet, while duplicate death logs, inflated end stats, tofu glyphs, and missing facing previews undermine its helpful targeting odds."
+}

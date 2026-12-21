@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__petrel",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["barbel", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B (Iron Eclipse) wins every axis. Its orbital star chart, ringed planet, distinct ship art, firing arcs, ordnance trails, and bottom d6 dice tray with reroll seals and modifier readouts feel like a finished tabletop wargame, with three maps and a Fleet Dock. A (Ember Lanes) shows clear targeting odds, but its sidebar covers a third of the board (blocking Meridian), alongside duplicate death logs, inflated stats, and a turn-8 softlock."
+}

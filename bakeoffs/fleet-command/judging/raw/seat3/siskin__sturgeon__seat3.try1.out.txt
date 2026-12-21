@@ -1,0 +1,15 @@
+{
+  "pair": "siskin__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["siskin", "sturgeon"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "A",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "A's detailed ships, varied terrain, ordnance trails, explosions and explicit damage summaries make battles more inviting and satisfying. Larger fleets, bomber and torpedo options, battlefield selection and rematch controls promise more replay value. B offers useful advance arc previews and deliberate movement controls, but tiny text, subdued damage feedback and scrolling panels hinder readability. A also has overlapping labels and cramped ship details, yet its fleet rosters and dice breakdowns communicate battle outcomes better."
+}

@@ -208,7 +208,9 @@ export function renderBakeoff(id: string, arena: Arena, base: string, root: HTML
       info.fixture
         ? el('p', {
             class: 'banner',
-            text: 'Sample data: invented entries and numbers that show the layout.',
+            text: info.docs.Results
+              ? "Sample data: invented entries and numbers that show the layout. None of it is from the real run; the real run's published result is in Results."
+              : 'Sample data: invented entries and numbers that show the layout.',
           })
         : null,
       boardHost,

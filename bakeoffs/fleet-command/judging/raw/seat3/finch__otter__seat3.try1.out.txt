@@ -1,0 +1,15 @@
+{
+  "pair": "finch__otter",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["otter", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "A"
+  },
+  "reason": "Finch’s detailed ships, cohesive typography, orderly command deck, dice forecasts and readable battle log make it easier to enjoy and show off. Its two operations provide another reason to return. Otter offers richer maneuvering, asymmetric fleets and more dramatic critical-damage feedback, but overlapping controls and labels undermine that depth. The documented no-move softlock especially weakens its replay appeal. Finch’s simpler decisions feel more consistently accessible, despite balance and reporting issues."
+}

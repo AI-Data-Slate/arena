@@ -1,0 +1,15 @@
+{
+  "pair": "otter__siskin",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["otter", "siskin"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B's fleet rosters, distinct ship silhouettes, organized combat readouts and polished mobile menu make it easier to follow and share. Bomber tracks, flak and damage recovery add tactical depth. A delivers more spectacular lance beams and torpedo volleys, plus appealing beacon objectives, but overlapping controls and labels undermine readability, and the documented movement softlock hurts replayability. Judged from all attached images; local image-tool access failed."
+}

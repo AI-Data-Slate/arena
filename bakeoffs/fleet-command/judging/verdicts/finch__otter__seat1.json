@@ -1,0 +1,15 @@
+{
+  "pair": "finch__otter",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["otter", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "A",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "A"
+  },
+  "reason": "Otter offers more game: two distinct 5-ship factions, orders, momentum chevrons, crits, fires and floating damage text. But it softlocked on a ship with no legal move, its labels pile up and the camera drifts. Finch looks far better, with painted ships, a nebula battlefield, a clean command deck, tumbling dice and a battle log, and it plays with no softlock. Its 3v3 fights with Port/Ahead/Starboard moves are thinner, but it is the one to show a friend."
+}

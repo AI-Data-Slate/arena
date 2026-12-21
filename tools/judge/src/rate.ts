@@ -182,6 +182,8 @@ export function buildLeaderboard(input: RateInput): Leaderboard {
     boards.agent.overall.filter((r) => !input.didNotFinish?.includes(r.codename)),
     floorCodes,
   );
+  // A failed floor check vacates every board: no headline is named (JUDGING.md: no ranking is published).
+  if (!floor.passed) headline = null;
 
   const ent: Leaderboard['entries'] = {};
   for (const e of entries) {

@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__sturgeon",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["sturgeon", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Sturgeon offers a complete, visible battlefield, distinctive gothic styling, tactical firing arcs, risky orders, and consequential ship damage. Its sparse effects and small explanations need improvement, but both factions support sustained play. Barbel wins on beams, explosions, and targeting previews, yet its sidebar obscures ships and movement areas. The reported stalled draw and visibly duplicated destruction counts undermine its otherwise appealing objective-based battles."
+}

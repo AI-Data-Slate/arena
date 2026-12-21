@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "fleet-astra",
+    "model": "GPT-6.2 Astra",
+    "harness": "Codex CLI 0.177.4",
+    "family": "openai",
+    "role": "contestant",
+    "status": "ok",
+    "receipts": { "wallSeconds": 3456, "tokens": 14466654, "costUsd": 0 }
+  },
+  {
+    "slug": "fleet-fable",
+    "model": "Claude Fable 5.2",
+    "harness": "Claude Code CLI 2.1.352",
+    "family": "anthropic",
+    "role": "contestant",
+    "status": "ok",
+    "receipts": { "wallSeconds": 2808, "tokens": 9026425, "costUsd": 12.62 }
+  },
+  {
+    "slug": "fleet-neon",
+    "model": "Gemini 4 Neon",
+    "harness": "Antigravity CLI (agy) 1.6.1",
+    "family": "google",
+    "role": "contestant",
+    "status": "ok",
+    "receipts": { "wallSeconds": 1782, "tokens": 8700710, "costUsd": 0 }
+  },
+  {
+    "slug": "fleet-opus",
+    "model": "Claude Opus 5.5",
+    "harness": "Claude Code CLI 2.1.352",
+    "family": "anthropic",
+    "role": "contestant",
+    "status": "ok",
+    "receipts": { "wallSeconds": 2424, "tokens": 15511511, "costUsd": 8.06 }
+  },
+  {
+    "slug": "fleet-qwen",
+    "model": "Qwen4-35B (local)",
+    "harness": "Hermes Agent 1.0.8 (headless)",
+    "family": "qwen",
+    "role": "contestant",
+    "status": "ok",
+    "receipts": { "wallSeconds": 2490, "tokens": 2966784, "costUsd": 0 }
+  },
+  {
+    "slug": "legacy",
+    "role": "anchor",
+    "status": "ok"
+  },
+  {
+    "slug": "fixture-broken",
+    "role": "broken",
+    "status": "ok"
+  }
+]

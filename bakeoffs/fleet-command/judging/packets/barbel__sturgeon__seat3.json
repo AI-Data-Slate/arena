@@ -1,0 +1,259 @@
+{
+  "pair": "barbel__sturgeon",
+  "seat": 3,
+  "order": ["sturgeon", "barbel"],
+  "orderSeed": "37035cadbe62515b:barbel__sturgeon:3",
+  "question": "Which would you rather keep playing and show to a friend?",
+  "sides": {
+    "A": {
+      "codename": "sturgeon",
+      "shots": [
+        "evidence/sturgeon/shots/imperial-1-select.png",
+        "evidence/sturgeon/shots/imperial-2-battle-start.png",
+        "evidence/sturgeon/shots/imperial-3-mid-game.png",
+        "evidence/sturgeon/shots/imperial-4-result.png",
+        "evidence/sturgeon/shots/mobile.png",
+        "evidence/sturgeon/shots/traitor-1-select.png",
+        "evidence/sturgeon/shots/traitor-2-battle-start.png",
+        "evidence/sturgeon/shots/traitor-3-mid-game.png",
+        "evidence/sturgeon/shots/traitor-4-result.png"
+      ],
+      "video": null,
+      "frames": [],
+      "playtestShots": [
+        "evidence/sturgeon/playtest/play-01.png",
+        "evidence/sturgeon/playtest/play-02.png",
+        "evidence/sturgeon/playtest/play-05.png",
+        "evidence/sturgeon/playtest/play-113.png",
+        "evidence/sturgeon/playtest/play-124.png",
+        "evidence/sturgeon/playtest/play-139.png",
+        "evidence/sturgeon/playtest/play-14.png",
+        "evidence/sturgeon/playtest/play-20.png",
+        "evidence/sturgeon/playtest/play-32.png",
+        "evidence/sturgeon/playtest/play-55.png",
+        "evidence/sturgeon/playtest/play-59.png",
+        "evidence/sturgeon/playtest/play-94.png"
+      ],
+      "playtest": {
+        "codename": "sturgeon",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [],
+        "bugs": [
+          "Screenshots in out/ are saved without a .png extension (act.sh output), so they had to be opened by bare name.",
+          "Reloading/restarting reuses the same seed (1bnimm5), so the enemy opening and dice repeat exactly; fine for a replay, but there is no way to pick a new seed.",
+          "Clicking a ship while the enemy is activating does nothing and gives no hint, and my queued clicks silently missed.",
+          "A raider/frigate click on 'DONE' or just-moved ships sometimes selected nothing; the selection ring overlaps when ships stack (cruiser and battleship drawn on top of each other), making targets hard to click.",
+          "Firing with no weapon in arc just disables Fire with small orange text; the 'turn limit reached' and arc explanations are easy to miss, and the Traitor flagship has no prow weapon so 'enemy directly ahead' is a dead end."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-01.png",
+            "note": "Battle starts: turn 1 of 6, initiative dice rolling, 3 ships per side on a starfield grid."
+          },
+          {
+            "minute": 1,
+            "shot": "play-02.png",
+            "note": "Imperial battleship selected: firing arc and range shown as coloured wedge, move dots, stats panel with hits/shields/armour."
+          },
+          {
+            "minute": 2,
+            "shot": "play-05.png",
+            "note": "Enemy targeted with dashed red line, but 'No unfired weapon has the target in arc and range' - out of range."
+          },
+          {
+            "minute": 4,
+            "shot": "play-14.png",
+            "note": "First weapon fired: Dorsal Battery rolls 5 dice, 1 success; dice shown with hits highlighted green and a green beam to the target."
+          },
+          {
+            "minute": 5,
+            "shot": "play-20.png",
+            "note": "Enemy cruiser Oathbreaker's prow battery rolls 0 successes against my battleship; the enemy turn is shown with a red banner."
+          },
+          {
+            "minute": 6,
+            "shot": "play-32.png",
+            "note": "Midgame: my frigate squadron was wiped out and the cruiser is CRIPPLED; wreck markers appear."
+          },
+          {
+            "minute": 8,
+            "shot": "play-55.png",
+            "note": "Flagship crippled at 3/12 hits, shields down, burning ('FIRE x1'); next shot ended the battle."
+          },
+          {
+            "minute": 9,
+            "shot": "play-59.png",
+            "note": "DEFEAT modal: flagship destroyed, victory points 30 vs 630, Restart button."
+          },
+          {
+            "minute": 11,
+            "shot": "play-94.png",
+            "note": "Playing Traitor: cruiser prow battery hit the enemy battleship, 1 success; broadside arcs drawn as teal wedges."
+          },
+          {
+            "minute": 13,
+            "shot": "play-113.png",
+            "note": "Second DEFEAT as Traitor after Imperial flagship's 12-dice starboard broadside and a critical hit."
+          },
+          {
+            "minute": 14,
+            "shot": "play-124.png",
+            "note": "Second Imperial game: Lock On order re-rolled 3 misses; fleet still intact."
+          },
+          {
+            "minute": 14,
+            "shot": "play-139.png",
+            "note": "Cruiser port broadside scored 2 successes on enemy raiders; critical hit on enemy battleship earlier (play-135)."
+          }
+        ],
+        "what_the_game_is": "Void War Rebellion is a turn-based tabletop-style space fleet battle in the browser. Each side has a battleship, a cruiser and a small squadron, and you alternate activating ships over six turns. You move in straight segments, turn within limits, pick orders on a 2d6-vs-Leadership roll, and fire weapon batteries that roll visible dice against armour and shields, and the other fleet is run by an AI.",
+        "best_thing": "The tabletop feel: every die roll is shown, firing arcs and ranges are drawn on the map as soon as you select a ship, and orders such as Lock On have clear, risky odds shown on the buttons.",
+        "worst_thing": "Not enough guidance for a first-timer: Lock On and Brace are never explained, the tip text only says 'move 3 more before firing', and it is easy to end a move out of arc. I lost both battles and never won, with little warning that fire and crippling were killing my flagship. Effects are thin too: there is little visible animation on hits, and I heard no sound.",
+        "axes": {
+          "fun": 4,
+          "look": 5,
+          "juice": 3,
+          "clarity": 4,
+          "ambition": 5
+        }
+      },
+      "gates": {}
+    },
+    "B": {
+      "codename": "barbel",
+      "shots": [
+        "evidence/barbel/shots/attract-10s.png",
+        "evidence/barbel/shots/attract-30s.png",
+        "evidence/barbel/shots/attract-60s.png",
+        "evidence/barbel/shots/mobile.png",
+        "evidence/barbel/shots/result.png",
+        "evidence/barbel/shots/title.png"
+      ],
+      "video": "evidence/barbel/attract.webm",
+      "frames": [
+        "judging/frames/barbel/frame-1.png",
+        "judging/frames/barbel/frame-2.png",
+        "judging/frames/barbel/frame-3.png",
+        "judging/frames/barbel/frame-4.png",
+        "judging/frames/barbel/frame-5.png",
+        "judging/frames/barbel/frame-6.png",
+        "judging/frames/barbel/frame-7.png",
+        "judging/frames/barbel/frame-8.png"
+      ],
+      "playtestShots": [
+        "evidence/barbel/playtest/play-01.png",
+        "evidence/barbel/playtest/play-03.png",
+        "evidence/barbel/playtest/play-07.png",
+        "evidence/barbel/playtest/play-107.png",
+        "evidence/barbel/playtest/play-128.png",
+        "evidence/barbel/playtest/play-14.png",
+        "evidence/barbel/playtest/play-22.png",
+        "evidence/barbel/playtest/play-27.png",
+        "evidence/barbel/playtest/play-32.png",
+        "evidence/barbel/playtest/play-49.png",
+        "evidence/barbel/playtest/play-74.png"
+      ],
+      "playtest": {
+        "codename": "barbel",
+        "minutes_played": 15,
+        "reached_battle": true,
+        "finished_a_battle": true,
+        "understood_controls_after_minutes": 3,
+        "softlocks": [
+          "First battle (as Verdance): ended turn 8 with 0 spires each and only Kestrel alive vs. Iron Meridian. The bottom bar stayed on 'The enemy admiral is moving...' for 25+ seconds with no result screen. Space, click and Esc did nothing. The only way out was the MENU button, which dumped me back to the title with no outcome. This looks like an unhandled draw/tie at the end of turn 8."
+        ],
+        "bugs": [
+          "As Meridian, my fleet starts on the right side of the board under the translucent ORDERS side panel. Hex highlights for them are hidden and clicks on that area don't give orders, so I effectively couldn't move or aim my own ships. I could only cycle with N and end turns.",
+          "The board is wider than the viewport. The right third of the map, including the far spires and the enemy deployment, is clipped by the side panel.",
+          "Ship-death log lines repeat 3-6 times ('LSV Thornhall breaks up and burns!' x5). The end-screen stats are inflated by the same duplicates: 'Ships lost 9/9' and 'Ships destroyed 12' in a 6-ship fleet game, and 'Turns fought: 9' for an 8-turn game.",
+          "The Meridian doctrine says 'no screens', but the Iron Meridian dreadnought shows SCREEN 4/4.",
+          "'Rematch' after playing Meridian keeps you on Meridian. Clicking at 846,405 on the title screen picked a faction but gave no obvious selection state.",
+          "A second ship named Sable Wing, Thornhall, etc. appears as an enemy in the Meridian game: the AI fleet uses the same names as mine, so the log is confusing.",
+          "Some glyphs render as tofu boxes: the SOUND ON icon and the 'course' arrow on orders rows.",
+          "Setting a course for a ship doesn't show where its facing ends up. Several times my ships had 'no guns bear' because they ended pointing the wrong way, with no preview of that."
+        ],
+        "moments": [
+          {
+            "minute": 0.5,
+            "shot": "play-01.png",
+            "note": "Title screen: EMBER LANES, two factions with doctrine blurbs, Begin / How to play."
+          },
+          {
+            "minute": 1,
+            "shot": "play-03.png",
+            "note": "Battle starts. Dreadship Lodestone selected with blue movement hexes, weapon list with arcs and dice in the right panel."
+          },
+          {
+            "minute": 1.5,
+            "shot": "play-07.png",
+            "note": "All six ships have ghost course markers; Kestrel selected with its torpedo and gun info."
+          },
+          {
+            "minute": 2,
+            "shot": "play-14.png",
+            "note": "Enemy phase: a lance beam streaks across the map, a CRIT dice popup on Emberfast, debris where Sable Wing broke up."
+          },
+          {
+            "minute": 3.5,
+            "shot": "play-22.png",
+            "note": "Targeting preview: clicking an enemy shows its hull/screen and each weapon's hit chance (67%, close +1) before committing."
+          },
+          {
+            "minute": 4,
+            "shot": "play-27.png",
+            "note": "My volleys killed Grey Sweep (debris burst), after Thornhall was nearly dead from two enemy crits."
+          },
+          {
+            "minute": 4.5,
+            "shot": "play-32.png",
+            "note": "Lodestone takes a CRIT with explosion; dice shown over the ship."
+          },
+          {
+            "minute": 4,
+            "shot": "play-49.png",
+            "note": "Softlock: turn 8 ended and the bar is stuck on 'The enemy admiral is moving...' with no result screen."
+          },
+          {
+            "minute": 8.5,
+            "shot": "play-74.png",
+            "note": "As Meridian, I couldn't command my hidden fleet and got a DEFEAT screen with obviously inflated stats (12 ships destroyed)."
+          },
+          {
+            "minute": 10,
+            "shot": "play-107.png",
+            "note": "A real win as Verdance: Iron Meridian dead, 1 spire to 0. The result screen offers Rematch, Same seed and Menu."
+          },
+          {
+            "minute": 12.5,
+            "shot": "play-128.png",
+            "note": "Third battle: I lost 0-1 on spires; Defeat screen."
+          }
+        ],
+        "what_the_game_is": "Ember Lanes is a turn-based hex-grid fleet duel against an AI admiral, played in the browser. You give each ship a movement course (turns cost movement) and assign fire lanes with visible hit odds, then both sides resolve at once. After 8 turns the side holding more relay spires wins, and you also lose if your fleet is wiped out.",
+        "best_thing": "The targeting preview. Clicking an enemy shows its hull and screen and the per-weapon hit chance with range modifiers before you commit. Crits, dice, beams and explosions make the resolution phase readable and exciting. Facing and arcs add real positional decisions.",
+        "worst_thing": "The UI breaks the game in places. The side panel covers a third of the board, which made the Meridian faction effectively unplayable for me. A 0-0 spire tie at turn 8 hung the game with no result. Events are logged and counted in duplicate.",
+        "axes": {
+          "fun": 4,
+          "look": 5,
+          "juice": 5,
+          "clarity": 4,
+          "ambition": 4
+        }
+      },
+      "gates": {
+        "build": true,
+        "size": true,
+        "loads": true,
+        "hook": true,
+        "offline": true,
+        "clean": true,
+        "attract": true,
+        "seeded": true
+      }
+    }
+  }
+}

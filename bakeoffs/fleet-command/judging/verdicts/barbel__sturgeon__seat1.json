@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__sturgeon",
+  "judge": "claude-opus-5-5",
+  "seat": 1,
+  "order": ["barbel", "sturgeon"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "A",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "Barbel has the better juice: beams, CRIT dice popups and debris bursts. But its side panel covers a third of the board, so Meridian can't be played. A tie hangs at turn 8, death log lines repeat, and a DEFEAT banner sits over 'Verdance prevails' with stats of 12/12. Sturgeon has gothic typography, drawn firing arcs, visible dice and clear stat panels. Both factions finish cleanly, though its hit effects are thin."
+}

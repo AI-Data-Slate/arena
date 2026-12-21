@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__sturgeon",
+  "judge": "gemini-4-neon-high",
+  "seat": 2,
+  "order": ["sturgeon", "barbel"],
+  "overall": "A",
+  "axes": {
+    "fun": "A",
+    "look": "A",
+    "juice": "B",
+    "clarity": "A",
+    "ambition": "A"
+  },
+  "reason": "Sturgeon is the cleaner, more complete game: its framed battlefield, firing-arc wedges, dice tray, and deep tabletop rules (inertia, orders, shields, criticals) fit desktop and mobile cleanly, though hit effects are minimal. Barbel has far better juice (beams, explosions, debris, on-map crit dice, hit-odds previews), but its right panel covers a third of the board, duplicate death logs inflate 6-ship stats to 12, and a 0-0 draw softlocks."
+}

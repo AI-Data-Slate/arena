@@ -1,0 +1,15 @@
+{
+  "pair": "barbel__finch",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["barbel", "finch"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B’s detailed ships, cohesive typography, movement previews, prominent dice results and illustrated battle log make combat inviting and readable. Its two operations, defensive orders and fleet focus encourage another battle. A offers promising positional tactics, but its panel obscures ships, destruction messages repeat, and results visibly overcount losses and turns. B feels more finished. Assessment uses all supplied attachments; local image-tool access failed."
+}

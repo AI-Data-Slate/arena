@@ -139,7 +139,11 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
     }
     const realBoard = path.join(dir, 'judging', 'leaderboard.json');
     const fixtureDir = path.join(root, 'site', 'fixtures', id);
-    const real = (await readJson(realBoard)) !== null;
+    // The judge tool's leaderboard.json is not yet the shape the site renders (boards.agent.entries,
+    // trust). Until a site adapter exists, only a site-shaped board counts as real data; otherwise
+    // the sample fixtures keep rendering and RESULTS.md carries the published result.
+    const realData = await readJson<{ boards?: { agent?: { entries?: unknown } } }>(realBoard);
+    const real = Array.isArray(realData?.boards?.agent?.entries);
     const source = real ? dir : fixtureDir;
     const board = await readJson(path.join(source, 'judging', 'leaderboard.json'));
     if (!real && board) {
@@ -170,6 +174,7 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
         Brief: `${BLOB}/${id}/BRIEF.md`,
         Harness: `${BLOB}/${id}/HARNESS.md`,
         Judging: `${BLOB}/${id}/JUDGING.md`,
+        ...(realData ? { Results: `${BLOB}/${id}/RESULTS.md` } : {}),
       },
       fixture: !real,
     });

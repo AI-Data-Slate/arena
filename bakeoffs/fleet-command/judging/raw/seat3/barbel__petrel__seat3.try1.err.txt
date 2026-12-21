@@ -1,0 +1,36 @@
+e::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/evidence/barbel/playtest/play-01.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162120) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:20:15.810755Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/evidence/petrel/playtest/play-17.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162123) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:20:15.811177Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/evidence/petrel/playtest/play-149.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162122) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:20:15.811955Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/judging/frames/petrel/frame-5.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162103) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:20:15.813993Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/evidence/petrel/shots/attract-60s.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162127) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T19:20:15.815212Z ERROR codex_core::tools::router: error=unable to locate image at `/home/ilintner/.hermes/profiles/coder/cache/scratch/judge-reMiGE/evidence/petrel/playtest/play-47.png`: fs sandbox helper failed with status exit status: 101: thread 'main' (1162125) panicked at linux-sandbox/src/launcher.rs:51:13:
+bubblewrap is unavailable: no system bwrap was found on PATH and no bundled codex-resources/bwrap binary was found next to the Codex executable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+codex
+{
+  "pair": "barbel__petrel",
+  "judge": "gpt-6-astra",
+  "seat": 3,
+  "order": ["barbel", "petrel"],
+  "overall": "B",
+  "axes": {
+    "fun": "B",
+    "look": "B",
+    "juice": "B",
+    "clarity": "B",
+    "ambition": "B"
+  },
+  "reason": "B’s distinct ship silhouettes, planetary terrain, firing arcs, dice trays and damage feedback make battles more inviting and readable. Orders, rerolls and multiple charts promise more replay value. A’s sidebar obscures ships and objectives; repeated destruction logs and impossible casualty totals undermine its otherwise useful targeting previews. B has crowded labels, but presents the stronger finished experience. Assessment uses all attached images; local image-tool access failed."
+}
+tokens used
+64,857
