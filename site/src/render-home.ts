@@ -136,7 +136,10 @@ export function renderHome(arena: Arena, base: string, root: HTMLElement): void 
     ? el(
         'p',
         { class: 'banner wrap', 'data-testid': 'fixture-banner' },
-        'Sample data: invented entries and numbers that show the layout. Real results replace them when judging is published.',
+        'Sample data: invented entries and numbers that show the layout. Real results replace them when judging is published.' +
+          (current.docs.Results
+            ? " The real run's published result is in Results on the bake-off page."
+            : ''),
       )
     : null;
   root.replaceChildren(

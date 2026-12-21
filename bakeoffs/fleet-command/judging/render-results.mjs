@@ -161,7 +161,7 @@ w(
 );
 w();
 w(
-  'The pairwise data is below for anyone who wants to read it; the fitted boards (headline, family-unflagged, five axes) are in `judging/leaderboard.json` and are not reproduced here as a ranking.',
+  'The pairwise data is below for anyone who wants to read it; the fitted boards (agent, family-unflagged, five axes) are in `judging/leaderboard.json` as diagnostics only: `published` is false and `headline` is null because the floor check failed, so no board, including the family-unflagged one, is a ranking and none is reproduced here as one.',
 );
 w();
 w('## Entries');

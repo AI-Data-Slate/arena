@@ -174,6 +174,7 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
         Brief: `${BLOB}/${id}/BRIEF.md`,
         Harness: `${BLOB}/${id}/HARNESS.md`,
         Judging: `${BLOB}/${id}/JUDGING.md`,
+        ...(realData ? { Results: `${BLOB}/${id}/RESULTS.md` } : {}),
       },
       fixture: !real,
     });

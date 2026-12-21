@@ -53,7 +53,7 @@ Head to head, `legacy` (sturgeon) against the Qwen4-35B entry (barbel), the thre
 
 The `legacy` anchor beat barbel on the head-to-head, so the board the tool fitted puts the anchor above a contestant. The floor rule treats that as a sign the judging cannot be trusted to place the bottom, so the run publishes no ranking. Whether the old v1 game really is better than the small-model entry, or the judges are being swayed by something such as `legacy` being the only entry with no attract video, this run cannot say.
 
-The pairwise data is below for anyone who wants to read it; the fitted boards (headline, family-unflagged, five axes) are in `judging/leaderboard.json` and are not reproduced here as a ranking.
+The pairwise data is below for anyone who wants to read it; the fitted boards (agent, family-unflagged, five axes) are in `judging/leaderboard.json` as diagnostics only: `published` is false and `headline` is null because the floor check failed, so no board, including the family-unflagged one, is a ranking and none is reproduced here as one.
 
 ## Entries
 
