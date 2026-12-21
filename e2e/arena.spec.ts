@@ -115,7 +115,7 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
   await expect(page.getByTestId('no-ranking')).not.toContainText(codenames);
   await expect(page.getByTestId('trust-report')).not.toContainText(codenames);
   await expect(page.getByTestId('board-note')).toContainText(
-    /\d+ judged verdicts from three agent judges, \d+ automatic losses for the entry that did not finish/,
+    '44 judged verdicts from three agent judges, 18 automatic losses for the entry that did not finish, 1 verdict missing.',
   );
   const rows = page.getByTestId('record-row');
   await expect(rows).toHaveCount((await fleet(page)).length);
@@ -142,10 +142,10 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
   await page.setViewportSize({ width: 1440, height: 900 });
   // Every records column is visible: the table does not scroll sideways.
   const records = await page.getByTestId('records-table').evaluate((table) => ({
-    table: table.getBoundingClientRect().width,
+    content: table.parentElement?.scrollWidth ?? Infinity,
     host: table.parentElement?.clientWidth ?? 0,
   }));
-  expect(records.table, 'records table is clipped at 1440px').toBeLessThanOrEqual(records.host);
+  expect(records.content, 'records table is clipped at 1440px').toBeLessThanOrEqual(records.host);
   const wrapped = await page.evaluate(
     () =>
       Array.from(

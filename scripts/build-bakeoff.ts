@@ -5,8 +5,12 @@
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { DemoManifest } from '../site/src/data.js';
-import type { Axis, Board, Cell, Leaderboard, Trust } from '../site/src/leaderboard.js';
+import type { Axis, Board, Cell, Leaderboard, Tally, Trust } from '../site/src/leaderboard.js';
 import { AXES } from '../site/src/leaderboard.js';
+import { isDidNotFinish, loadCodenames, loadEntries } from '../tools/judge/src/entries.js';
+import { autoLosses, runIngest } from '../tools/judge/src/ingest.js';
+import { SEATS } from '../tools/judge/src/types.js';
+import { paths } from '../tools/judge/src/util.js';
 
 export interface BakeoffInfo {
   id: string;
@@ -286,19 +290,13 @@ export async function publishEvidence(
       // The judge tool's output is published verbatim next to the adapted board the site renders.
       await cp(board, path.join(out, 'judging.json'));
       const trust = await readJson<RawTrust>(path.join(source, 'judging', 'trust.json'));
-      const verdictDir = path.join(source, 'judging', 'verdicts');
-      const verdictFiles: RawVerdict[] = [];
-      for (const name of (await listDir(verdictDir)).filter((f) => f.endsWith('.json'))) {
-        const verdict = await readJson<RawVerdict>(path.join(verdictDir, name));
-        if (verdict) verdictFiles.push(verdict);
-      }
       const adapted = adaptLeaderboard(
         info.id,
         rawBoard,
         trust,
         manifests.filter((m) => m.bakeoff === info.id),
         build.codenames,
-        verdictFiles,
+        judgeTally(source),
       );
       await writeFile(path.join(out, 'leaderboard.json'), `${JSON.stringify(adapted, null, 2)}\n`);
     } else if (info.leaderboard) await cp(board, path.join(out, 'leaderboard.json'));
@@ -405,11 +403,6 @@ export interface RawFloor {
   bottom?: string[];
 }
 
-/** One judge verdict file, as far as the tally reads it. */
-export interface RawVerdict {
-  seat?: number;
-}
-
 export interface RawTrust {
   floor?: RawFloor;
   agreement?: { share?: number };
@@ -424,13 +417,38 @@ function gateTotals(manifest: DemoManifest | undefined): { passed: number; total
   return { passed: gates.filter(Boolean).length, total: gates.length };
 }
 
+/**
+ * Where a bake-off's comparisons came from, counted by the judge tool's own rules: rejected
+ * verdict files do not count. Null when the judging inputs cannot be read.
+ */
+export function judgeTally(source: string): Tally | null {
+  try {
+    const p = paths(source);
+    const codenames = loadCodenames(p);
+    const entries = loadEntries(p).filter((e) => codenames[e.slug]);
+    const agent = runIngest(p).comparisons.filter((c) => c.source === 'agent');
+    const automatic = autoLosses(p).length;
+    const pairs = (entries.length * (entries.length - 1)) / 2;
+    return {
+      judged: agent.length,
+      automatic,
+      missing: pairs * SEATS - agent.length - automatic,
+      judges: new Set(agent.map((c) => c.judge)).size,
+      dnf: entries.filter((e) => isDidNotFinish(p, e, codenames[e.slug] ?? '')).length,
+    };
+  } catch {
+    return null;
+  }
+}
+
+const ROLE_NAME = { anchor: 'the v1 anchor', broken: 'the broken fixture' } as const;
+
 /** An entry as a reader knows it: its title, plus its role when it is not a contestant. */
 function entryName(codename: string, byCodename: Map<string, DemoManifest>): string {
   const m = byCodename.get(codename);
   if (!m) return codename;
   if (!m.role) return m.title;
-  const role = m.role === 'anchor' ? 'the v1 anchor' : 'the broken fixture';
-  return `${m.title.replace(/\s*\([^)]*\)$/, '')} (${role})`;
+  return `${m.title.replace(/\s*\([^)]*\)$/, '')} (${ROLE_NAME[m.role]})`;
 }
 
 /** The judge tool's floor message names codenames; restate it with entry titles. */
@@ -440,6 +458,8 @@ function floorDetail(floor: RawFloor, byCodename: Map<string, DemoManifest>): st
   const names = (list: string[]): string => list.map((c) => entryName(c, byCodename)).join(' and ');
   const expected = floor.floor.filter((c) => !floor.bottom?.includes(c));
   const instead = floor.bottom.filter((c) => !floor.floor?.includes(c));
+  if (!expected.length || !instead.length)
+    return 'the expected entries are not at the bottom of the board';
   return `${names(expected)} should be at the bottom of the board; ${names(instead)} finished below it`;
 }
 
@@ -481,7 +501,7 @@ export function adaptLeaderboard(
   trust: RawTrust | null,
   manifests: DemoManifest[],
   codenames: Map<string, string>,
-  verdictFiles: RawVerdict[] = [],
+  counts: Tally | null = null,
 ): Leaderboard {
   const published = raw.published === true;
   const boardKey = published && raw.headline && raw.boards?.[raw.headline] ? raw.headline : 'agent';
@@ -525,17 +545,13 @@ export function adaptLeaderboard(
         : {}),
     };
   });
-  const judges = new Set(verdictFiles.map((v) => v.seat)).size;
-  const n = byCodename.size;
+  // Stated only when it accounts for exactly the comparisons on the board.
   const tally =
-    verdictFiles.length > 0
-      ? {
-          judged: verdictFiles.length,
-          automatic: verdicts - verdictFiles.length,
-          missing: ((n * (n - 1)) / 2) * judges - verdicts,
-          judges,
-          dnf: rows.filter((r) => r.dnf).length,
-        }
+    counts &&
+    counts.judged > 0 &&
+    counts.missing >= 0 &&
+    counts.judged + counts.automatic === verdicts
+      ? counts
       : undefined;
   if (!published) {
     return {
