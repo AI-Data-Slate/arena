@@ -1,129 +1,121 @@
-# AI Data Slate Arena — PLAN
+# AI Data Slate Arena — PLAN v2 ("Fleet Command")
 
-Status: approved 2026-12-05. MVP in progress. Nothing below is built yet unless the README says so.
+Status: drafted 2026-12-20, replaces the v1 plan. v1 (Void War Rebellion) is kept in the repo as
+a legacy bake-off and as the floor anchor for v2 judging.
 
-## What this is
-A public static site that shows TypeScript UI demos built by our AI agents. Every demo is tagged
-with the model and harness that built it, plus receipts (wall time, tokens/cost where known, the
-prompt used). It works like World of AI or LMArena, except it only holds our own demos.
+## Why v1 stalled
 
-The MVP is a **bake-off**: one fixed prompt and spec, built independently by 3 model/harness
-contestants, shown side by side with a scorecard.
+v1 shipped everything it planned and still produced nothing worth showing. The causes are in the
+design, not in the contestants.
 
-First demo: **Void War Rebellion**. It's a turn-based fleet battle in the style of tabletop
-spaceship games: the Imperial fleet against the Traitor fleet, d6 dice, top-down 2D space.
+1. **The task had no ceiling.** `RULES.md`, `fleets.json` and `CONTRACT.md` fixed the rules, the
+   stats, the fleets (3 units a side), the board (empty, no terrain), the game length (6 turns)
+   and even the controls. All three contestants built the same small game. An older or smaller
+   model could have passed it too, so the bake-off could not show what a frontier model adds.
+2. **The contract dictated bad UX.** It required one `<button>` per action (`cmd-forward` moves
+   one unit per click, `cmd-turn-port`, ...). Every build is therefore a board with a panel of
+   disabled web buttons. Contestants were not allowed to design the interaction.
+3. **The rubric paid for compliance.** Acceptance 30 + fidelity 20 + code 10 = 60 points for
+   following the spec. Visual was 10, feel 15. Nothing measured whether the game was fun.
+4. **The scores did not discriminate.** Results were 94.3 / 95.8 / 97.8. One LLM judge read the
+   source and awarded near-full marks everywhere. A scale on which everything scores 9.5 is not
+   measuring.
+5. **Teaching to the test.** The acceptance suite was in the repo and contestants read it before
+   writing code (see `transcripts/claude-code.md`, step 7).
+6. **Contestants were not comparable.** Three different harnesses, one of them on a routed model
+   alias, one with no receipts. It compared setups, not models.
+7. **The site hid the work.** A CRT-styled grid of small iframes. The playtest screenshots were
+   all taken in an idle state (no ship selected, every button disabled) and were never published.
 
-## Rules source
-- Battlefleet Gothic: Games Workshop copyright and trademarks. The free PDFs come with no reuse
-  license, so we use nothing from them: no text, names or stat lines.
-- Full Thrust (Cross Dimensions / Remixed): CC BY-NC-ND. "No Derivatives" rules out adapting it.
-- No permissively licensed fleet ruleset fits, so we write our own **Void War Rules v0.1**
-  (CC BY 4.0) from genre-standard mechanics. Game mechanics can't be copyrighted; text and names can.
-- Naming stays generic: Imperial and Traitor are fine. Never use Imperium, Chaos, Gothic, Warp,
-  Astartes, Lunar or any other Games Workshop term.
+## What the outside benches do
 
-## Void War Rules v0.1 (sketch; card 2 finalizes it in `rules/RULES.md`)
-- Map: 2D starfield of about 60x40 units. Optional planets and asteroid fields block line of sight;
-  asteroids cost a hazard roll to enter.
-- Ship classes: Escort squadron (x3), Cruiser, Battleship. Each ship has Hits, Speed, Turn
-  (45°/90°), Shields, Armour (prow/flank/aft), weapon batteries (firepower, range, arcs) and lances.
-- Turn order: initiative roll, then alternating ship activation:
-  Move (at least half speed, turn within arc) → Shoot → End phase (fires burn, repair rolls).
-- Special orders use a Leadership test (2d6 ≤ Ld): All Ahead Full, Come to New Heading, Lock On,
-  Brace for Impact.
-- Batteries roll firepower d6, adjusted for target aspect and range. A die hits when it rolls at
-  least the facing armour. Shields soak the first hits and leave blast markers. Lances hit on 4+
-  and ignore armour.
-- A 6 on a hit also causes a critical: engines, weapons, bridge or fire. A ship at half Hits is
-  crippled. A ship at 0 Hits becomes a drifting hulk or explodes (roll).
-- Victory: destroy the enemy flagship, or hold more points after 6 turns.
-- Factions: Imperial ships have armoured prows, heavy broadsides and a prow nova lance. Traitor
-  ships are faster, with longer-range batteries, more lances and weaker prows.
-- The player picks a side and the AI opponent plays the other. All dice come from a seeded RNG,
-  so every battle can be replayed.
+- **single-html-game-bench** (chojondocho): one short, open, ambitious prompt ("3D horror game
+  ... Game of the Year quality"), zero-shot, single HTML file, 23 model/client entries hosted as
+  playable pages, ranked by one person's hands-on play. The lesson: an open brief with a very
+  high ceiling separates models widely, and playable links are the whole product.
+- **WebDev Arena** (LMArena): user prompt, two anonymous models build an app, the user plays both
+  and votes; ranking by Bradley-Terry over pairwise votes. Game development is about 12% of its
+  prompts. The lesson: blind pairwise preference is the measure, not a rubric total.
+- **Design Arena**: the same pairwise/Elo idea with a dedicated games category and separate
+  boards for models, builder tools and agents. The lesson: label model and harness separately.
 
-## Architecture
-- Repo: `AI-Data-Slate/arena` (public), served from GitHub Pages via actions/deploy-pages,
-  with `VITE_BASE` defaulting to `/` locally and `/arena/` on Pages.
-- `site/`: the arena shell (Vite + TS). It has a gallery, filters by model/harness/demo family,
-  a demo page (iframe plus metadata and receipts panel) and a bake-off compare page.
-- `demos/<slug>/`: each demo is a self-contained Vite TS app built into `dist/demos/<slug>/`.
-- `demos/<slug>/demo.json`: title, family, model, harness, route, date, prompt ref, receipts
-  (wall time, tokens, cost, transcript ref) and scores. CI validates it against
-  `schema/demo.schema.json`.
-- `bakeoffs/void-war/`: PROMPT.md (identical for every contestant), ACCEPTANCE.md, a black-box
-  Playwright acceptance suite that uses a required `data-testid` contract, RUBRIC.md and RESULTS.md.
-- `rules/`: RULES.md (CC BY 4.0) plus `fleets.json` (ship stats and preset fleets) shared by all
-  contestants.
+None of them tests a game with a DOM contract or scores code quality. They constrain packaging and
+judge the result by playing it.
 
-## Bake-off contestants (MVP)
-| id | Harness | Model | Billing |
-|---|---|---|---|
-| `hermes` | Hermes kanban coder worker | `smart-frontier-v2` route (DeepSeek V4 Pro → Sonnet) | switchyard |
-| `claude-code` | Claude Code CLI, headless | Claude Opus latest | Anthropic sub/credits |
-| `antigravity` | Antigravity CLI (`agy`), headless | Gemini (top tier) | Google AI Ultra sub |
+## v2 in one paragraph
 
-Fairness rules:
-- Every contestant gets the same PROMPT.md, rules and fleets data, a fresh empty `demos/void-war-<id>/`
-  directory and one session with up to 2 follow-up nudges, all of which are logged.
-- The card worker only runs the harness and records receipts. It never fixes contestant code by hand.
-- Results are scored with the same acceptance suite plus a real-input playtest rubric.
+Give every contestant the same open creative brief — *build the best tabletop space fleet battle
+game you can in the time box* — with rules, art, controls and scope left to the contestant.
+Constrain only the packaging and one tiny runtime hook. Capture the same evidence from every
+entry automatically, have an agent play each one blind, then rank entries by **blind pairwise
+preference** (a multi-family judge panel plus human votes) with a Bradley-Terry rating and
+confidence intervals. Present it on a showcase site that leads with video and a play button.
 
-## MVP must-haves
-1. Arena shell, manifest schema and validator, Pages deploy, Playwright subpath smoke test.
-2. Spec pack: rules, fleets, prompt, data-testid contract, acceptance suite, rubric.
-3. Gallery and side-by-side bake-off compare page with receipts.
-4. Three contestant builds of Void War Rebellion. Each one has faction pick, a playable battle
-   with visible dice rolls, an AI opponent and a win/lose screen, and works on mobile and desktop.
-5. Judged RESULTS.md and scores written into each demo.json.
+## Design rules
 
-## Non-goals (MVP)
-Multiplayer, fleet builder, campaigns, ordnance/fighters/boarding, accounts, backend, voting.
+| v1 | v2 |
+| --- | --- |
+| Fixed rules, stats, fleets | Contestant designs the game; brief gives pillars and a depth ladder |
+| `data-testid` contract with ~25 hooks | One hook: `window.__arena.getState()` plus `?attract=1` and `?seed=` |
+| Acceptance suite in the repo | Gates only (builds, loads, no errors, no network, attract finishes) |
+| 100-point rubric, one judge | Blind pairwise, 3 judge families + humans, Bradley-Terry with CI |
+| Source reading as fidelity check | Judges never see source or model names |
+| 2 nudges, no time limit | Hard wall-clock box, no nudges (one build-error nudge, logged) |
+| Mixed harnesses, routed alias | Each model in its vendor's own harness at top effort, both labelled |
+| iframes in a grid | Video-first showcase, leaderboard, blind vote mode |
 
-## Visual direction (arena shell)
-The look is a grimdark cogitator pict-display: phosphor-green on near-black CRT glass, scanlines,
-riveted brass/gunmetal frame chrome. It matches the AI Data Slate look. Contestant demos may
-choose their own art, but PROMPT.md asks for a grimdark sci-fi tabletop feel.
+The **attract mode** requirement does three jobs: the gallery shows a live battle on every card,
+the capture tool can record any entry without knowing its UI, and a game that can play itself to
+a result has a working rules engine and AI.
 
-Tokens: `--bg #07090a`, `--glass #0c1410`, `--phosphor #39ff88`, `--phosphor-dim #1f8a4c`,
-`--amber #ffb000`, `--alert #ff3b30`, `--brass #b08d57`, `--gunmetal #2a2f33`.
-Fonts: "Share Tech Mono" for UI, "Cinzel" for titles (both are OFL Google Fonts, self-hosted).
+## Files (all under the repo root)
+
+- `bakeoffs/fleet-command/BRIEF.md` — the contestant prompt, given unchanged.
+- `bakeoffs/fleet-command/HARNESS.md` — packaging and runtime contract.
+- `bakeoffs/fleet-command/JUDGING.md` — gates, evidence, playtest, pairwise, rating.
+- `demos/fleet-<id>/` — one entry per contestant (own `package.json`, built to `dist/`).
+- `tools/capture/` — gates + evidence capture (Playwright).
+- `tools/judge/` — pair packets, verdict ingest, Bradley-Terry, leaderboard.
+- `bakeoffs/fleet-command/evidence/<slug>/` — gates.json, poster, attract video, shots, playtest.
+- `bakeoffs/fleet-command/judging/` — pairs, verdicts, ballots, `leaderboard.json`.
+- `site/` — showcase shell (redesigned).
+
+## Roster, wave 1
+
+Subscription or local routes only, so no metered API spend. One run each.
+
+| id | Model | Harness | Why |
+| --- | --- | --- | --- |
+| `fable` | Claude Fable 5.2 | Claude Code | headline frontier |
+| `opus` | Claude Opus 5.5 | Claude Code | same harness, previous tier |
+| `astra` | GPT-6.2 Astra | Codex CLI | other frontier family |
+| `neon` | Gemini 4 Neon | Antigravity CLI | other frontier family |
+| `qwen` | Qwen4-35B (local) | Hermes worker | small-model anchor |
+| `legacy` | v1 `void-war-claude-code` | — | floor anchor, not re-run |
+
+Time box: 60 minutes wall clock per contestant, enforced by the runner. Wave 2 (after wave 1 is
+judged): a second seed per model, plus Sonnet, DeepSeek and a second local model.
+
+## Does the judging work? (the check before trusting any ranking)
+
+The pipeline must place `legacy` and a deliberately broken fixture at the bottom, and its judges
+must agree with each other more often than chance. If the frontier entries cannot be separated
+from `legacy`, the brief or the judging is wrong and the result is published as "no separation",
+not as a ranking.
 
 ## Cards
-| # | Title | Depends | Assignee | Route |
-|---|---|---|---|---|
-| 1 | Scaffold: workspace, Vite/TS, lint, vitest, Playwright, CI + Pages, theme tokens, demo.json schema/validator, demo build discovery | - | coder-claude | smart-v2 |
-| 2 | Void War spec pack: RULES.md, fleets.json, PROMPT.md, testid contract, acceptance suite, RUBRIC.md | 1 | planner-claude | smart-planner |
-| 3 | Arena gallery + demo page + bake-off compare view | 1 | coder-claude | smart-v2 |
-| 4a | Contestant build: hermes | 2 | coder-claude | smart-frontier-v2 (the contestant) |
-| 4b | Contestant build: claude-code (worker runs `claude -p`) | 2 | coder-claude | smart-v2 |
-| 4c | Contestant build: antigravity (worker runs `agy`) | 2 | coder-claude | smart-v2 |
-| 5 | Judge + playtest QA: acceptance suite, real-input screenshots, RESULTS.md, scores | 3, 4a-c | coder-claude | smart-frontier-v2 |
-| 6 | MVP integration, README, Pages live check | 5 | coder-claude | smart-v2 |
 
-## Later
-- More contestants (Codex, OpenCode, local inkling/qwen on Squig).
-- Visitor voting.
-- A Field Slate Short of the bake-off results.
-- More demo families.
-- Post-MVP consolidation and an ARCHITECTURE.md lock before feature waves start.
+| # | Card | Owns | Depends |
+| --- | --- | --- | --- |
+| 1 | Land v2 plan + spec pack | `PLAN.md`, `README.md`, `bakeoffs/fleet-command/*.md` | — |
+| 2 | Capture + gates tool, reference entry, broken fixture | `tools/capture/**`, `demos/fleet-reference/**` | 1 |
+| 3 | Judge tool: packets, verdict ingest, Bradley-Terry | `tools/judge/**` | 1 |
+| 4 | Showcase site redesign | `site/**`, `schema/**`, `scripts/**`, `e2e/**` | 1 |
+| 5a–e | Contestant runs (fable, opus, astra, neon, qwen) | `demos/fleet-<id>/**` | 1, 2 |
+| 6 | Evidence capture + blind agent playtest for all entries | `bakeoffs/fleet-command/evidence/**` | 5a–e |
+| 7 | Judge panel run, leaderboard, RESULTS.md | `bakeoffs/fleet-command/judging/**` | 3, 6 |
+| 8 | Publish, live check, human vote open | — | 4, 7 |
 
-### Post-MVP integration follow-ups (2026-12-06)
-- **Receipts gaps:** `void-war-hermes` reports `wall_minutes: 0` and zero tokens; both other
-  contestants have complete receipts. Recover the Hermes wall time/token counts from its transcript
-  and re-score receipts honestly, or document why they are unavailable. Antigravity has a
-  subscription (no per-token cost) — make that explicit in the receipts panel.
-- **Acceptance flake:** antigravity failed AC4 in 1 of 3 playtest runs (`RESULTS.md`). Investigate
-  the race and harden the contestant or the suite before adding more bake-offs.
-- **Live smoke coverage:** `e2e/live/` checks each demo's select screen and a click into battle.
-  Extend it to play a full seeded game and assert the win/lose screen on the deployed site.
-- **CI parity:** `npm run check` includes `acceptance:stub`, but CI runs only its first five steps.
-  Either run the stub acceptance in CI or document why the fixture is local-only.
-- **Deploy verification:** GitHub Pages redeploys on every push to `main`; the deploy is not
-  instantaneous after a merge. `npm run e2e:live` is a post-merge check, but CI does not gate on it.
-  Consider a live-status badge or a manual run after each judge merge.
-- **Screenshots unused:** playtest PNGs live under `bakeoffs/void-war/shots/`, but no `demo.json`
-  has a `shot:` tag and the build does not copy them into `dist/`, so the compare page shows live
-  iframes only. Either publish a curated shot with a `shot:` tag and copy it into `dist/`, or move
-  the PNGs out of the repo to keep it small.
+## Non-goals
 
+Multiplayer, accounts, a backend, server-side vote storage, scoring code quality.
