@@ -12,6 +12,11 @@ async function fleet(page: Page): Promise<DemoManifest[]> {
   return (await manifests(page)).filter((d) => d.bakeoff === 'fleet-command');
 }
 
+/** Entries that are on the judged leaderboard (they carry a codename); real unjudged entries are not. */
+async function ranked(page: Page): Promise<DemoManifest[]> {
+  return (await fleet(page)).filter((d) => d.codename);
+}
+
 test('home renders hero and a tile per entry from the index, without iframes', async ({ page }) => {
   const entries = await fleet(page);
   expect(entries.length).toBeGreaterThanOrEqual(2);
@@ -61,7 +66,7 @@ test('leaderboard renders ratings, intervals, markers, toggle, matrix and trust 
 }) => {
   await page.goto('bakeoff/fleet-command/');
   const rows = page.getByTestId('board-row');
-  await expect(rows).toHaveCount((await fleet(page)).length);
+  await expect(rows).toHaveCount((await ranked(page)).length);
   const first = rows.first();
   await expect(first).toContainText('1112');
   await expect(first).toContainText('1031–1197');
@@ -85,7 +90,7 @@ test('leaderboard renders ratings, intervals, markers, toggle, matrix and trust 
 test('entry page: large frame, attract by default, switch to play, fullscreen button', async ({
   page,
 }) => {
-  const entry = (await fleet(page)).find((d) => d.status !== 'dnf');
+  const entry = (await ranked(page)).find((d) => d.status !== 'dnf');
   expect(entry).toBeDefined();
   await page.goto(`entry/${entry?.slug}/`);
   const frame = page.getByTestId('game-frame');
@@ -178,7 +183,7 @@ async function leaksOn(page: Page, secrets: string[]): Promise<string[]> {
 }
 
 test('vote mode never exposes a model or harness string', async ({ page }) => {
-  const all = await fleet(page);
+  const all = await ranked(page);
   const secrets = secretsOf(all);
   expect(secrets.length).toBeGreaterThan(4);
 
@@ -205,7 +210,7 @@ test('vote mode never exposes a model or harness string', async ({ page }) => {
 });
 
 test('entry game frame is sandboxed without same-origin access', async ({ page }) => {
-  const entry = (await fleet(page)).find((d) => d.status !== 'dnf');
+  const entry = (await ranked(page)).find((d) => d.status !== 'dnf');
   await page.goto(`entry/${entry?.slug}/`);
   const sandbox = await page.getByTestId('game-frame').getAttribute('sandbox');
   expect(sandbox).toContain('allow-scripts');
