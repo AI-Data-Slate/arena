@@ -10,7 +10,7 @@
 - **Where it ran**: this machine (`agy` is not installed on lane-box), in a clean room containing only package manifests (root `site` workspace removed), tsconfigs, `tools/capture`, `BRIEF.md`, `HARNESS.md` and an empty `demos/fleet-neon/`. `npm ci` (install scripts blocked by npm 11, esbuild still resolved) and the Playwright Chromium install ran before the clock started.
 - **Nudges**: none. The session ended just under 30 minutes in, and the entry's `npm run build` passes (re-checked by the runner), so the build-failure nudge did not apply.
 - **Receipts** (as the harness reports them): 1 turn; input tokens 280,245 plus 8,255,004 cache-read tokens (tokens_in in `demo.json` is the sum, 8,535,249, the same convention as the opus run); output tokens 165,461 (28,943 of them thinking). The harness reports no cost, so `cost_usd` is 0 because nothing was reported.
-- **Contestant edits by runner**: none. Only `demo.json` was authored; `node_modules`, `dist` and `shots` were left out of the copy. The copied entry is identical to the room's final commit apart from `demo.json`.
+- **Contestant edits by runner**: none. Only `demo.json` was authored; `node_modules`, `dist` and `shots` were left out of the copy. The copied entry is identical to the room's final commit apart from `demo.json`. The room was a scratch directory that has since been pruned, so this is the runner's record and cannot be re-verified from the PR; `demo.json` sits in the entry directory per the repository convention (same as fleet-fable and fleet-opus).
 
 ## Session step log
 
