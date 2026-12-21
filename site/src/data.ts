@@ -1,4 +1,5 @@
 /** Arena data helpers. Pure functions here are shared by the site and unit tests. */
+import type { BoardEntry, Leaderboard } from './leaderboard.js';
 export interface DemoReceipts {
   wall_minutes: number;
   tokens_in: number;
@@ -20,6 +21,25 @@ export interface DemoManifest {
   receipts: DemoReceipts;
   scores: Record<string, number>;
   tags: string[];
+  /** Optional v2 fields (see schema/demo.schema.json). v1 manifests omit all of them. */
+  id?: string;
+  tagline?: string;
+  controls?: string;
+  bakeoff?: string;
+  effort?: string | Record<string, string | number | boolean>;
+  evidence?: DemoEvidence;
+  gates?: Record<string, boolean>;
+  /** Build-time additions to demos.json. */
+  codename?: string;
+  status?: 'ok' | 'dnf';
+  dnf_reason?: string;
+}
+
+export interface DemoEvidence {
+  poster?: string;
+  video?: string;
+  shots?: string[];
+  playtest?: string;
 }
 
 export interface DemoFilters {
@@ -82,4 +102,59 @@ export function formatDate(iso: string): string {
 /** Optional mobile screenshot tag: shot:<relative path>. */
 export function shotFor(demo: DemoManifest): string | null {
   return demo.tags.find((t) => t.startsWith('shot:'))?.slice(5) ?? null;
+}
+
+export interface BakeoffInfo {
+  id: string;
+  title: string;
+  question: string;
+  status: 'current' | 'legacy';
+  leaderboard: string | null;
+  docs: Record<string, string>;
+  fixture: boolean;
+}
+
+export interface Arena {
+  demos: DemoManifest[];
+  bakeoffs: BakeoffInfo[];
+  boards: Record<string, Leaderboard>;
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return (await response.json()) as T;
+}
+
+/** Everything the pages need: manifests, bake-off index and any published leaderboards. */
+export async function loadArena(base: string): Promise<Arena> {
+  const prefix = base.endsWith('/') ? base : `${base}/`;
+  const [demos, index] = await Promise.all([
+    loadDemos(base),
+    getJson<{ bakeoffs: BakeoffInfo[] }>(`${prefix}arena.json`).catch(() => ({ bakeoffs: [] })),
+  ]);
+  const boards: Record<string, Leaderboard> = {};
+  await Promise.all(
+    index.bakeoffs.map(async (b) => {
+      if (b.leaderboard) boards[b.id] = await getJson<Leaderboard>(`${prefix}${b.leaderboard}`);
+    }),
+  );
+  return { demos, bakeoffs: index.bakeoffs, boards };
+}
+
+/** Entries of one bake-off in board order (ranked first, then unranked ones by title). */
+export function entriesOf(arena: Arena, bakeoffId: string): DemoManifest[] {
+  const board = arena.boards[bakeoffId];
+  const order = board?.boards[board.headline]?.entries.map((e) => e.id) ?? [];
+  const mine = arena.demos.filter((d) => d.bakeoff === bakeoffId);
+  const rank = (d: DemoManifest): number => {
+    const at = order.indexOf(d.id ?? '');
+    return at === -1 ? order.length : at;
+  };
+  return mine.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+}
+
+export function boardEntry(arena: Arena, demo: DemoManifest): BoardEntry | undefined {
+  const board = demo.bakeoff ? arena.boards[demo.bakeoff] : undefined;
+  return board?.boards[board.headline]?.entries.find((e) => e.id === demo.id);
 }

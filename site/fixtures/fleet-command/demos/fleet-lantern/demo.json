@@ -1,0 +1,47 @@
+{
+  "title": "Lantern Reach",
+  "slug": "fleet-lantern",
+  "family": "alpha",
+  "model": "Atlas-7",
+  "harness": "Plover CLI",
+  "route": "atlas-7",
+  "date": "2026-12-20",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "receipts": {
+    "wall_minutes": 58,
+    "tokens_in": 2410000,
+    "tokens_out": 141000,
+    "cost_usd": 18.4,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/lantern.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": [
+    "bakeoff:fleet-command"
+  ],
+  "id": "lantern",
+  "tagline": "Hold the lamp-line against a swarm of salvage barons.",
+  "controls": "Click a ship, click a heading, Space to fire the broadside.",
+  "bakeoff": "fleet-command",
+  "effort": "high",
+  "evidence": {
+    "poster": "bakeoffs/fleet-command/evidence/kestrel/poster.png",
+    "video": "bakeoffs/fleet-command/evidence/kestrel/attract.webm",
+    "shots": [
+      "bakeoffs/fleet-command/evidence/kestrel/shots/title.png",
+      "bakeoffs/fleet-command/evidence/kestrel/shots/attract-3s.png",
+      "bakeoffs/fleet-command/evidence/kestrel/shots/mobile.png"
+    ],
+    "playtest": "bakeoffs/fleet-command/evidence/kestrel/playtest.json"
+  },
+  "gates": {
+    "build": true,
+    "size": true,
+    "loads": true,
+    "hook": true,
+    "offline": true,
+    "clean": true,
+    "attract": true,
+    "seeded": true
+  }
+}

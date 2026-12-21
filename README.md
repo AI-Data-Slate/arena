@@ -20,15 +20,17 @@ archived at [docs/PLAN-v1.md](docs/PLAN-v1.md) and the judged scores are in
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The arena shell (Vite + TS): gallery, demo page and bake-off compare view. |
+| `site/` | The arena showcase (Vite + TS): home, bake-off leaderboard, entry page, vote mode and the legacy v1 view. `site/fixtures/` holds invented sample data used only while no real judging output exists. |
 | `demos/<slug>/` | One self-contained Vite TS demo app. `demos/void-war-*` are the three contestant builds. |
 | `demos/<slug>/demo.json` | Manifest: metadata, receipts, scores and tags. Validated against `schema/demo.schema.json`. |
 | `bakeoffs/void-war/` | Shared PROMPT.md, testid CONTRACT.md, acceptance suite, RUBRIC.md and RESULTS.md. |
 | `rules/` | Void War Rules v0.1 (CC BY 4.0) and the shared `fleets.json` stats. |
 | `e2e/`, `tests/` | Shell e2e (local preview) and unit tests; `e2e/live/` smokes the deployed Pages site. |
 
-The shell has a grimdark cogitator look (phosphor green on near-black, brass/gunmetal chrome).
-Contestant demos choose their own art. Fonts are self-hosted OFL files in `site/src/fonts/`.
+The site is a dark editorial showcase that leads with the games (Inter for text, Cinzel for display,
+brass and ice-blue accents). Contestant demos choose their own art. Fonts are self-hosted OFL files in
+`site/src/fonts/`. `npm run fixtures` regenerates the sample data; `npm run screenshots -- --docs`
+writes full-page shots of the built site to `shots/site/` and `docs/site-shots/`.
 
 ## Development
 

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__TITLE__</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05060a;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #title {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        gap: 12px;
+        text-align: center;
+        color: #f2eee6;
+        background: rgb(5 6 10 / 55%);
+      }
+      #title h1 {
+        margin: 0;
+        font-size: clamp(28px, 6vw, 64px);
+        letter-spacing: 0.04em;
+      }
+      #title button {
+        font: inherit;
+        font-size: 18px;
+        padding: 10px 28px;
+        border: 0;
+        border-radius: 999px;
+        background: hsl(var(--hue) 70% 62%);
+        color: #10131a;
+        cursor: pointer;
+      }
+      #hud {
+        position: fixed;
+        left: 12px;
+        top: 10px;
+        color: #d8d4cb;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body style="--hue: __HUE__">
+    <canvas id="c"></canvas>
+    <div id="hud"></div>
+    <div id="title">
+      <h1>__TITLE__</h1>
+      <button id="go" type="button">Start battle</button>
+    </div>
+    <script>
+      // Sample game used only for the showcase fixtures: two procedural fleets trade fire.
+      const params = new URLSearchParams(location.search);
+      const attract = params.get('attract') === '1';
+      const hue = __HUE__;
+      let s = [...(params.get('seed') || 'show')].reduce(
+        (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
+        7,
+      );
+      const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+      const cv = document.getElementById('c');
+      const g = cv.getContext('2d');
+      let w = 0;
+      let h = 0;
+      const resize = () => {
+        w = cv.width = innerWidth;
+        h = cv.height = innerHeight;
+      };
+      addEventListener('resize', resize);
+      resize();
+      const stars = Array.from({ length: 140 }, () => [rnd(), rnd(), rnd() * 1.6 + 0.3]);
+      const mk = (side, i) => ({
+        side,
+        x: side ? 0.78 : 0.22,
+        y: 0.25 + i * 0.25,
+        a: side ? Math.PI : 0,
+        hp: 100,
+        t: rnd() * 6,
+      });
+      let ships = [0, 1, 2].flatMap((i) => [mk(0, i), mk(1, i)]);
+      let beams = [];
+      let turn = 0;
+      let over = false;
+      let winner = null;
+      let clock = 0;
+      window.__arena = {
+        version: 1,
+        title: document.title,
+        getState: () => ({
+          screen: over ? 'result' : started ? 'battle' : 'title',
+          turn: started ? turn : 0,
+          over,
+          winner,
+        }),
+      };
+      let started = attract;
+      if (attract) document.getElementById('title').style.display = 'none';
+      document.getElementById('go').onclick = () => {
+        started = true;
+        document.getElementById('title').style.display = 'none';
+      };
+      function fire() {
+        const live = ships.filter((x) => x.hp > 0);
+        const a = live[Math.floor(rnd() * live.length)];
+        const foes = live.filter((x) => x.side !== a.side);
+        if (!foes.length) return;
+        const b = foes[Math.floor(rnd() * foes.length)];
+        beams.push({ a, b, life: 1 });
+        b.hp -= 10 + Math.floor(rnd() * 22);
+        turn += 1;
+        const left = [0, 1].map((k) => ships.some((x) => x.side === k && x.hp > 0));
+        if (!left[0] || !left[1]) {
+          over = true;
+          winner = left[0] ? 'amber' : 'azure';
+          setTimeout(() => {
+            ships = [0, 1, 2].flatMap((i) => [mk(0, i), mk(1, i)]);
+            over = false;
+            winner = null;
+            turn = 0;
+          }, 5000);
+        }
+      }
+      let last = 0;
+      function frame(t) {
+        const dt = Math.min(0.05, (t - last) / 1000 || 0);
+        last = t;
+        clock += dt;
+        g.fillStyle = '#05060a';
+        g.fillRect(0, 0, w, h);
+        const neb = g.createRadialGradient(w * 0.5, h * 0.55, 0, w * 0.5, h * 0.55, w * 0.6);
+        neb.addColorStop(0, `hsl(${hue} 60% 22% / 0.55)`);
+        neb.addColorStop(1, 'transparent');
+        g.fillStyle = neb;
+        g.fillRect(0, 0, w, h);
+        for (const [x, y, r] of stars) {
+          g.fillStyle = '#cfd6e6';
+          g.globalAlpha = 0.35 + 0.4 * Math.sin(clock * r + x * 9);
+          g.fillRect(x * w, y * h, r, r);
+        }
+        g.globalAlpha = 1;
+        const u = Math.min(w, h * 1.6) / 22;
+        for (const sh of ships) {
+          if (sh.hp <= 0) continue;
+          const bob = Math.sin(clock * 0.8 + sh.t) * 0.04;
+          g.save();
+          g.translate(sh.x * w, (sh.y + bob) * h);
+          g.rotate(sh.a + Math.sin(clock * 0.5 + sh.t) * 0.08);
+          g.fillStyle = sh.side ? `hsl(${(hue + 180) % 360} 55% 62%)` : `hsl(${hue} 75% 62%)`;
+          g.beginPath();
+          g.moveTo(u * 1.6, 0);
+          g.lineTo(-u, u * 0.8);
+          g.lineTo(-u * 0.6, 0);
+          g.lineTo(-u, -u * 0.8);
+          g.closePath();
+          g.fill();
+          g.fillStyle = '#10131a';
+          g.fillRect(-u * 0.3, -u * 0.12, u * 0.7, u * 0.24);
+          g.restore();
+          g.fillStyle = '#10131a';
+          g.fillRect(sh.x * w - u, (sh.y + bob) * h + u, u * 2, 5);
+          g.fillStyle = '#e8e3d8';
+          g.fillRect(sh.x * w - u, (sh.y + bob) * h + u, (u * 2 * sh.hp) / 100, 5);
+        }
+        for (const b of beams) {
+          g.strokeStyle = `hsl(${b.a.side ? (hue + 180) % 360 : hue} 90% 72% / ${b.life})`;
+          g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(b.a.x * w, b.a.y * h);
+          g.lineTo(b.b.x * w, b.b.y * h);
+          g.stroke();
+          b.life -= dt * 2.4;
+        }
+        beams = beams.filter((b) => b.life > 0);
+        if (
+          started &&
+          !over &&
+          attract &&
+          Math.floor(clock * 1.2) !== Math.floor((clock - dt) * 1.2)
+        )
+          fire();
+        document.getElementById('hud').textContent = started
+          ? over
+            ? `${winner} fleet wins`
+            : `Turn ${turn}`
+          : '';
+        requestAnimationFrame(frame);
+      }
+      cv.addEventListener('click', () => {
+        if (started && !over && !attract) fire();
+      });
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

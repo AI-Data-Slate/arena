@@ -1,0 +1,29 @@
+{
+  "codename": "heron",
+  "gates": {
+    "build": {
+      "passed": true
+    },
+    "size": {
+      "passed": true
+    },
+    "loads": {
+      "passed": true
+    },
+    "hook": {
+      "passed": true
+    },
+    "offline": {
+      "passed": true
+    },
+    "clean": {
+      "passed": true
+    },
+    "attract": {
+      "passed": true
+    },
+    "seeded": {
+      "passed": true
+    }
+  }
+}

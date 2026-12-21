@@ -1,7 +1,15 @@
 import { spawn } from 'node:child_process';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { DemoManifest } from './validate-demos.js';
+import type { DemoManifest } from '../site/src/data.js';
+import {
+  isDnf,
+  publishEvidence,
+  readJson,
+  resolveBakeoffs,
+  writeVoteIndex,
+} from './build-bakeoff.js';
+import { ENTRIES, renderFixtureGame } from './fixtures-data.js';
 
 const root = process.cwd();
 const base = process.env.VITE_BASE ?? '/';
@@ -60,6 +68,27 @@ async function exists(file: string): Promise<boolean> {
   }
 }
 
+/** Build a Fleet Command entry with its own `npm run build` and copy its dist/. */
+async function buildFleetEntry(
+  demoDir: string,
+  target: string,
+  base: string,
+): Promise<string | null> {
+  try {
+    await run('npm', ['run', 'build'], demoDir, { ...process.env, VITE_BASE: base });
+    const out = path.join(demoDir, 'dist');
+    if (!(await exists(path.join(out, 'index.html')))) return 'dist/index.html missing';
+    await cp(out, target, { recursive: true });
+    return null;
+  } catch (error) {
+    return (error as Error).message;
+  }
+}
+
+function withSlash(value: string): string {
+  return value.endsWith('/') ? value : `${value}/`;
+}
+
 export async function buildAll(): Promise<void> {
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
@@ -70,8 +99,10 @@ export async function buildAll(): Promise<void> {
     VITE_BASE: base,
   });
 
+  const bakeoffData = await resolveBakeoffs(root);
   const demosRoot = path.join(root, 'demos');
   const index: DemoManifest[] = [];
+  let finished = 0;
   for (const name of await dirs(demosRoot)) {
     const demoDir = path.join(demosRoot, name);
     if (!(await exists(path.join(demoDir, 'package.json')))) continue;
@@ -80,19 +111,83 @@ export async function buildAll(): Promise<void> {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as DemoManifest;
     const target = path.join(dist, 'demos', manifest.slug);
     await mkdir(target, { recursive: true });
-    await run('npx', ['vite', 'build', '--outDir', target], demoDir, {
-      ...process.env,
-      VITE_BASE: `${base.endsWith('/') ? base : `${base}/`}demos/${manifest.slug}/`,
-    });
+    const entryJson = await readJson<Partial<DemoManifest>>(path.join(demoDir, 'entry.json'));
+    if (entryJson) {
+      // Fleet Command entries are the contestant's own app: build it their way, tolerate failure.
+      Object.assign(manifest, { tagline: entryJson.tagline, controls: entryJson.controls });
+      manifest.id ??= entryJson.id;
+      manifest.title = entryJson.title || manifest.title;
+      manifest.bakeoff ??= manifest.tags.map(bakeoffId).find(Boolean) ?? 'fleet-command';
+      const failure = await buildFleetEntry(demoDir, target, './');
+      manifest.status = failure ? 'dnf' : 'ok';
+      if (failure) {
+        manifest.dnf_reason = failure;
+        console.warn(`Entry ${manifest.slug} did not finish: ${failure}`);
+      } else finished += 1;
+    } else {
+      await run('npx', ['vite', 'build', '--outDir', target], demoDir, {
+        ...process.env,
+        VITE_BASE: `${withSlash(base)}demos/${manifest.slug}/`,
+      });
+      finished += 1;
+    }
     index.push(manifest);
   }
 
+  // Sample entries appear only when the real judging output is absent.
+  for (const { dir, manifest } of bakeoffData.fixtureDemos) {
+    const target = path.join(dist, 'demos', manifest.slug);
+    const entry = await readJson<{ id: string; title: string; tagline: string; controls: string }>(
+      path.join(dir, 'entry.json'),
+    );
+    manifest.tagline = entry?.tagline;
+    manifest.controls = entry?.controls;
+    if (manifest.gates?.build === false) {
+      manifest.status = 'dnf';
+      manifest.dnf_reason = 'Sample entry: the build failed.';
+    } else {
+      manifest.status = 'ok';
+      await mkdir(target, { recursive: true });
+      await writeFile(
+        path.join(target, 'index.html'),
+        await renderFixtureGame(
+          ENTRIES.find((e) => `fleet-${e.id}` === manifest.slug) ?? ENTRIES[0],
+        ),
+      );
+    }
+    index.push(manifest);
+  }
+
+  for (const manifest of index) {
+    const codename = bakeoffData.codenames.get(manifest.slug);
+    if (codename) manifest.codename = codename;
+  }
+  await publishEvidence(root, dist, bakeoffData, index);
+  for (const manifest of index) {
+    if (manifest.bakeoff && manifest.status !== 'dnf' && isDnf(manifest)) manifest.status = 'dnf';
+    // Vote mode plays each entry from a codename path so no slug (and no model) is in the URL.
+    if (manifest.codename && manifest.status !== 'dnf') {
+      await cp(
+        path.join(dist, 'demos', manifest.slug),
+        path.join(dist, 'play', manifest.codename),
+        {
+          recursive: true,
+        },
+      );
+    }
+  }
+  await writeVoteIndex(dist, bakeoffData, index);
+
   await writeFile(path.join(dist, 'demos.json'), `${JSON.stringify(index, null, 2)}\n`);
+  await writeFile(
+    path.join(dist, 'arena.json'),
+    `${JSON.stringify({ bakeoffs: bakeoffData.bakeoffs }, null, 2)}\n`,
+  );
 
   // Static route stubs: Pages and vite preview serve these directory indexes directly,
   // so deep links work without a rewrite rule.
   const indexHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
-  const bakeoffIds = new Set<string>(['void-war']);
+  const bakeoffIds = new Set<string>(['void-war', ...bakeoffData.bakeoffs.map((b) => b.id)]);
   for (const manifest of index) {
     for (const tag of manifest.tags) {
       const id = bakeoffId(tag);
@@ -101,17 +196,25 @@ export async function buildAll(): Promise<void> {
   }
   const stubs = [
     stubInDist(dist, 'demo', 'index.html'),
+    stubInDist(dist, 'vote', 'index.html'),
     ...[...bakeoffIds].map((id) => {
       if (!SLUG_PATTERN.test(id)) throw new Error(`Invalid bake-off id: ${id}`);
       return stubInDist(dist, 'bakeoff', id, 'index.html');
     }),
-    ...index.map((manifest) => stubInDist(dist, 'demo', manifest.slug, 'index.html')),
+    ...index.flatMap((manifest) => [
+      stubInDist(dist, 'demo', manifest.slug, 'index.html'),
+      stubInDist(dist, 'entry', manifest.slug, 'index.html'),
+    ]),
   ];
   for (const stub of stubs) {
     await mkdir(path.dirname(stub), { recursive: true });
     await writeFile(stub, indexHtml);
   }
-  console.log(`Built site and ${index.length} demo(s) into dist/ (base ${base}).`);
+  const dnf = index.filter((m) => m.status === 'dnf').length;
+  console.log(
+    `Built site and ${finished} demo(s) into dist/ (base ${base}); ${dnf} did not finish; ` +
+      `${bakeoffData.bakeoffs.some((b) => b.fixture) ? 'sample' : 'real'} bake-off data.`,
+  );
 }
 
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {

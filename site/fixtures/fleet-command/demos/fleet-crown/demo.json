@@ -1,0 +1,40 @@
+{
+  "title": "Hollow Crown",
+  "slug": "fleet-crown",
+  "family": "epsilon",
+  "model": "Echo-9",
+  "harness": "Rook Runner",
+  "route": "echo-9",
+  "date": "2026-12-20",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "receipts": {
+    "wall_minutes": 60,
+    "tokens_in": 600000,
+    "tokens_out": 39000,
+    "cost_usd": 1.3,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/crown.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": [
+    "bakeoff:fleet-command"
+  ],
+  "id": "crown",
+  "tagline": "A throne-world siege that never finished loading.",
+  "controls": "Not available: the build did not produce a playable page.",
+  "bakeoff": "fleet-command",
+  "effort": "high",
+  "evidence": {
+    "shots": []
+  },
+  "gates": {
+    "build": false,
+    "size": false,
+    "loads": false,
+    "hook": false,
+    "offline": false,
+    "clean": false,
+    "attract": false,
+    "seeded": false
+  }
+}

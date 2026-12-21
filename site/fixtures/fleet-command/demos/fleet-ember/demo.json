@@ -1,0 +1,47 @@
+{
+  "title": "Ember Tide",
+  "slug": "fleet-ember",
+  "family": "beta",
+  "model": "Borealis-3",
+  "harness": "Quill Agent",
+  "route": "borealis-3",
+  "date": "2026-12-20",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "receipts": {
+    "wall_minutes": 60,
+    "tokens_in": 3050000,
+    "tokens_out": 188000,
+    "cost_usd": 9.7,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/ember.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": [
+    "bakeoff:fleet-command"
+  ],
+  "id": "ember",
+  "tagline": "Two fleets, one dying star, and a tide of burning wreckage.",
+  "controls": "Drag to plot a course. Dice are rolled when you press Engage.",
+  "bakeoff": "fleet-command",
+  "effort": "high",
+  "evidence": {
+    "poster": "bakeoffs/fleet-command/evidence/marlin/poster.png",
+    "video": "bakeoffs/fleet-command/evidence/marlin/attract.webm",
+    "shots": [
+      "bakeoffs/fleet-command/evidence/marlin/shots/title.png",
+      "bakeoffs/fleet-command/evidence/marlin/shots/attract-3s.png",
+      "bakeoffs/fleet-command/evidence/marlin/shots/mobile.png"
+    ],
+    "playtest": "bakeoffs/fleet-command/evidence/marlin/playtest.json"
+  },
+  "gates": {
+    "build": true,
+    "size": true,
+    "loads": true,
+    "hook": true,
+    "offline": true,
+    "clean": true,
+    "attract": true,
+    "seeded": true
+  }
+}

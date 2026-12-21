@@ -18,13 +18,34 @@
     "tags"
   ],
   "properties": {
-    "title": { "type": "string", "minLength": 1 },
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-    "family": { "type": "string", "minLength": 1 },
-    "model": { "type": "string", "minLength": 1 },
-    "harness": { "type": "string", "minLength": 1 },
-    "route": { "type": "string", "minLength": 1 },
-    "date": { "type": "string", "format": "date" },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "harness": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
     "prompt_ref": {
       "type": "string",
       "pattern": "^(?:https:\\/\\/[^\\s#]+(?:#[A-Za-z0-9._-]+)?|[A-Za-z0-9._~-]+(?:\\/[A-Za-z0-9._~-]+)*(?:#[A-Za-z0-9._-]+)?)$"
@@ -41,28 +62,117 @@
         "nudges"
       ],
       "properties": {
-        "wall_minutes": { "type": "number", "minimum": 0 },
-        "tokens_in": { "type": "integer", "minimum": 0 },
-        "tokens_out": { "type": "integer", "minimum": 0 },
-        "cost_usd": { "type": "number", "minimum": 0 },
-        "transcript_ref": { "type": "string", "minLength": 1 },
-        "nudges": { "type": "array", "items": { "type": "string" } }
+        "wall_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tokens_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "transcript_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nudges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "scores": {
       "type": "object",
-      "additionalProperties": { "type": "number" }
+      "additionalProperties": {
+        "type": "number"
+      }
     },
     "tags": {
       "type": "array",
       "items": {
         "type": "string",
         "anyOf": [
-          { "pattern": "^[A-Za-z0-9._~-]+$" },
-          { "pattern": "^bakeoff:[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          { "pattern": "^(?!bakeoff:)[A-Za-z0-9._~-]+:[A-Za-z0-9._~/-]+$" }
+          {
+            "pattern": "^[A-Za-z0-9._~-]+$"
+          },
+          {
+            "pattern": "^bakeoff:[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          {
+            "pattern": "^(?!bakeoff:)[A-Za-z0-9._~-]+:[A-Za-z0-9._~/-]+$"
+          }
         ]
       }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "controls": {
+      "type": "string"
+    },
+    "bakeoff": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "effort": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean"]
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "poster": {
+          "$ref": "#/definitions/relpath"
+        },
+        "video": {
+          "$ref": "#/definitions/relpath"
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/relpath"
+          }
+        },
+        "playtest": {
+          "$ref": "#/definitions/relpath"
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "definitions": {
+    "relpath": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$"
     }
   }
 }

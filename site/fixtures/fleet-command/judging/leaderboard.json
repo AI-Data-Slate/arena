@@ -1,0 +1,590 @@
+{
+  "bakeoff": "fleet-command",
+  "generated": "2026-12-20",
+  "headline": "agent",
+  "boards": {
+    "agent": {
+      "verdicts": 30,
+      "entries": [
+        {
+          "id": "lantern",
+          "codename": "kestrel",
+          "rating": 1112,
+          "lo": 1031,
+          "hi": 1197,
+          "wins": 11,
+          "losses": 1,
+          "ties": 0,
+          "axes": {
+            "fun": 1120,
+            "look": 1090,
+            "juice": 1135,
+            "clarity": 1060,
+            "ambition": 1155
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 58,
+            "tokens_in": 2410000,
+            "tokens_out": 141000,
+            "cost_usd": 18.4
+          }
+        },
+        {
+          "id": "ember",
+          "codename": "marlin",
+          "rating": 1066,
+          "lo": 986,
+          "hi": 1148,
+          "wins": 9,
+          "losses": 3,
+          "ties": 0,
+          "axes": {
+            "fun": 1050,
+            "look": 1110,
+            "juice": 1075,
+            "clarity": 1100,
+            "ambition": 1010
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 3050000,
+            "tokens_out": 188000,
+            "cost_usd": 9.7
+          }
+        },
+        {
+          "id": "meridian",
+          "codename": "osprey",
+          "rating": 1010,
+          "lo": 931,
+          "hi": 1090,
+          "wins": 6,
+          "losses": 5,
+          "ties": 1,
+          "axes": {
+            "fun": 1005,
+            "look": 1020,
+            "juice": 960,
+            "clarity": 1070,
+            "ambition": 985
+          },
+          "gates": {
+            "passed": 7,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 1220000,
+            "tokens_out": 96000,
+            "cost_usd": 4.1
+          }
+        },
+        {
+          "id": "gate",
+          "codename": "heron",
+          "rating": 952,
+          "lo": 880,
+          "hi": 1030,
+          "wins": 3,
+          "losses": 8,
+          "ties": 1,
+          "axes": {
+            "fun": 940,
+            "look": 930,
+            "juice": 990,
+            "clarity": 915,
+            "ambition": 950
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 47,
+            "tokens_in": 880000,
+            "tokens_out": 61000,
+            "cost_usd": 2.2
+          }
+        },
+        {
+          "id": "crown",
+          "codename": "tern",
+          "rating": 860,
+          "lo": 760,
+          "hi": 960,
+          "wins": 0,
+          "losses": 12,
+          "ties": 0,
+          "axes": {
+            "fun": 840,
+            "look": 870,
+            "juice": 850,
+            "clarity": 860,
+            "ambition": 880
+          },
+          "gates": {
+            "passed": 0,
+            "total": 8
+          },
+          "dnf": true,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 600000,
+            "tokens_out": 39000,
+            "cost_usd": 1.3
+          }
+        }
+      ],
+      "matrix": {
+        "ids": [
+          "lantern",
+          "ember",
+          "meridian",
+          "gate",
+          "crown"
+        ],
+        "cells": [
+          [
+            null,
+            {
+              "w": 2,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 1,
+              "l": 2,
+              "t": 0
+            },
+            null,
+            {
+              "w": 2,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 2,
+              "t": 0
+            },
+            null,
+            {
+              "w": 2,
+              "l": 0,
+              "t": 1
+            },
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 2,
+              "t": 1
+            },
+            null,
+            {
+              "w": 3,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 3,
+              "t": 0
+            },
+            null
+          ]
+        ]
+      }
+    },
+    "human": {
+      "verdicts": 15,
+      "entries": [
+        {
+          "id": "ember",
+          "codename": "marlin",
+          "rating": 1090,
+          "lo": 980,
+          "hi": 1190,
+          "wins": 3,
+          "losses": 1,
+          "ties": 0,
+          "axes": {
+            "fun": 1050,
+            "look": 1110,
+            "juice": 1075,
+            "clarity": 1100,
+            "ambition": 1010
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 3050000,
+            "tokens_out": 188000,
+            "cost_usd": 9.7
+          }
+        },
+        {
+          "id": "lantern",
+          "codename": "kestrel",
+          "rating": 1060,
+          "lo": 950,
+          "hi": 1170,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "axes": {
+            "fun": 1120,
+            "look": 1090,
+            "juice": 1135,
+            "clarity": 1060,
+            "ambition": 1155
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 58,
+            "tokens_in": 2410000,
+            "tokens_out": 141000,
+            "cost_usd": 18.4
+          }
+        },
+        {
+          "id": "meridian",
+          "codename": "osprey",
+          "rating": 1020,
+          "lo": 900,
+          "hi": 1130,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "axes": {
+            "fun": 1005,
+            "look": 1020,
+            "juice": 960,
+            "clarity": 1070,
+            "ambition": 985
+          },
+          "gates": {
+            "passed": 7,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 1220000,
+            "tokens_out": 96000,
+            "cost_usd": 4.1
+          }
+        },
+        {
+          "id": "gate",
+          "codename": "heron",
+          "rating": 940,
+          "lo": 820,
+          "hi": 1050,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "axes": {
+            "fun": 940,
+            "look": 930,
+            "juice": 990,
+            "clarity": 915,
+            "ambition": 950
+          },
+          "gates": {
+            "passed": 8,
+            "total": 8
+          },
+          "dnf": false,
+          "receipts": {
+            "wall_minutes": 47,
+            "tokens_in": 880000,
+            "tokens_out": 61000,
+            "cost_usd": 2.2
+          }
+        },
+        {
+          "id": "crown",
+          "codename": "tern",
+          "rating": 890,
+          "lo": 760,
+          "hi": 1000,
+          "wins": 0,
+          "losses": 4,
+          "ties": 0,
+          "axes": {
+            "fun": 840,
+            "look": 870,
+            "juice": 850,
+            "clarity": 860,
+            "ambition": 880
+          },
+          "gates": {
+            "passed": 0,
+            "total": 8
+          },
+          "dnf": true,
+          "receipts": {
+            "wall_minutes": 60,
+            "tokens_in": 600000,
+            "tokens_out": 39000,
+            "cost_usd": 1.3
+          }
+        }
+      ],
+      "matrix": {
+        "ids": [
+          "lantern",
+          "ember",
+          "meridian",
+          "gate",
+          "crown"
+        ],
+        "cells": [
+          [
+            null,
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            null,
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            null,
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            },
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            null,
+            {
+              "w": 1,
+              "l": 0,
+              "t": 0
+            }
+          ],
+          [
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            {
+              "w": 0,
+              "l": 1,
+              "t": 0
+            },
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "trust": {
+    "floor_check": {
+      "passed": true,
+      "detail": "The did-not-finish entry ranks last on both boards."
+    },
+    "judge_agreement": 0.63,
+    "family_agreement": [
+      {
+        "pair": "alpha / beta",
+        "rate": 0.74
+      },
+      {
+        "pair": "alpha / gamma",
+        "rate": 0.69
+      },
+      {
+        "pair": "beta / gamma",
+        "rate": 0.71
+      }
+    ],
+    "order_effect": 0.53,
+    "self_preference": [
+      {
+        "family": "alpha",
+        "own": 0.67,
+        "others": 0.61
+      },
+      {
+        "family": "beta",
+        "own": 0.58,
+        "others": 0.6
+      },
+      {
+        "family": "gamma",
+        "own": 0.5,
+        "others": 0.49
+      }
+    ],
+    "human_agreement": 0.7,
+    "flagged_changes_top": false
+  }
+}
