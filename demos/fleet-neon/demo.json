@@ -1,0 +1,21 @@
+{
+  "title": "Iron Eclipse",
+  "slug": "fleet-neon",
+  "family": "fleet-command",
+  "model": "Gemini 4 Neon",
+  "harness": "Antigravity CLI (agy) 1.6.1",
+  "route": "antigravity/gemini-4-neon-xhigh",
+  "date": "2026-12-21",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "effort": "xhigh",
+  "receipts": {
+    "wall_minutes": 29.7,
+    "tokens_in": 8535249,
+    "tokens_out": 165461,
+    "cost_usd": 0,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/neon.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:fleet-command"]
+}
