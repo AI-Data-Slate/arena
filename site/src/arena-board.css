@@ -209,8 +209,13 @@ tbody tr:last-child > * {
 
 .board-records th,
 .board-records td {
-  padding: 12px 10px;
+  padding: 12px 8px;
   white-space: nowrap;
+}
+
+/* The rank board's wide fifth column would push Cost off screen at 1440px. */
+.board.board-records td:nth-child(5) {
+  min-width: 0;
 }
 
 .board-records .cell-entry {
@@ -219,7 +224,7 @@ tbody tr:last-child > * {
 }
 
 .board-records .row-thumb {
-  width: 56px;
+  width: 44px;
 }
 
 .not-separated {

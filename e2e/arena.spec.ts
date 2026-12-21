@@ -121,6 +121,14 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
       }).length,
   );
   expect(wrapped).toBe(0);
+  // Every records column, Cost included, is on screen at 1440px without sideways scroll.
+  const records = await page.evaluate(() => {
+    const scroll = document.querySelector('[data-testid="records-table"]')?.parentElement;
+    return { scrollWidth: scroll?.scrollWidth ?? -1, clientWidth: scroll?.clientWidth ?? -2 };
+  });
+  expect(records.scrollWidth, 'records table scrolls sideways at 1440px').toBeLessThanOrEqual(
+    records.clientWidth,
+  );
   // The pair matrix fits the page at 1440px: no sideways scroll, column headings and row names
   // stay within the container.
   const matrix = await page.evaluate(() => {
