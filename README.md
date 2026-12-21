@@ -5,11 +5,16 @@ that showcases TypeScript UI demos built by AI Data Slate's agents. Every demo s
 the model and harness that built it, wall time, tokens and cost where known, the prompt, and the
 transcript. It works like a model leaderboard, except every entry is one of our own builds.
 
-The MVP is a **bake-off**: a fixed prompt and spec built independently by three model/harness
-contestants, shown side by side with a scorecard and judged results. The first bake-off is
-**Void War Rebellion**, a turn-based Imperial-vs-Traitor fleet battle with d6 dice. See
-[PLAN.md](PLAN.md) for the full build plan and [bakeoffs/void-war/RESULTS.md](bakeoffs/void-war/RESULTS.md)
-for the judged scores.
+The arena runs **bake-offs**. v2 is the **Fleet Command** bake-off: every contestant gets the same
+open brief (build the best tabletop space fleet battle game you can in 60 minutes, writing your own
+rules), must meet a thin harness contract so the entry can be built, hosted and recorded, passes
+automated gates, and is then judged by blind pairwise comparison ("which would you rather keep
+playing and show to a friend?"). See [PLAN.md](PLAN.md) for the v2 plan.
+
+**Void War Rebellion** is the legacy v1 bake-off: a fixed spec built by three model/harness
+contestants and scored against a rubric. It stays in the repo and on the site; the v1 plan is
+archived at [docs/PLAN-v1.md](docs/PLAN-v1.md) and the judged scores are in
+[bakeoffs/void-war/RESULTS.md](bakeoffs/void-war/RESULTS.md).
 
 ## What's here
 
@@ -62,7 +67,25 @@ Demo apps may import the shared theme from `site/src/theme.css` and use the self
 
 ## Run a bake-off
 
-The Void War bake-off is the reference:
+### v2: Fleet Command
+
+The Fleet Command spec pack lives in `bakeoffs/fleet-command/`:
+
+- [BRIEF.md](bakeoffs/fleet-command/BRIEF.md): the open brief given unchanged to every contestant.
+  It names the genre pillars and leaves rules, art and structure to the contestant.
+- [HARNESS.md](bakeoffs/fleet-command/HARNESS.md): the harness contract. Packaging under
+  `demos/fleet-<id>/`, the `attract=1` and `seed=` URL parameters, the read-only `window.__arena`
+  hook, and the automated gates (`npm run gates -- fleet-<id>`).
+- [JUDGING.md](bakeoffs/fleet-command/JUDGING.md): codenames, captured evidence, blind playtests,
+  blind pairwise judging, human votes, rating and the trustworthiness check.
+
+In short: contestants build from the open brief, entries must pass the gates, and judging is blind
+and pairwise. Some of the tooling described there (gates, capture, runner) is landed by later
+cards and may not exist in the repo yet; see [PLAN.md](PLAN.md) for the card list.
+
+### v1 (legacy): Void War
+
+The Void War bake-off is the legacy reference:
 
 1. Put the fixed spec in `bakeoffs/<id>/PROMPT.md` and the required DOM hooks in `CONTRACT.md`.
    Every contestant gets the same prompt, `rules/RULES.md` and `rules/fleets.json`, a fresh demo
@@ -89,7 +112,8 @@ deterministic.
 
 - Code: MIT (see [LICENSE](LICENSE)).
 - Void War Rules text (`rules/`): CC BY 4.0, with attribution to "Void War Rules v0.1, AI Data Slate".
-- `bakeoffs/void-war/PROMPT.md`, RUBRIC.md and RESULTS.md document our own bake-off process.
+- `bakeoffs/void-war/PROMPT.md`, RUBRIC.md and RESULTS.md document our own v1 bake-off process;
+  `PLAN.md` and `bakeoffs/fleet-command/` document the v2 process.
 - Fonts: SIL Open Font License (see `site/src/fonts/README.md`).
 - Void War Rebellion is an original game. It is not affiliated with or endorsed by Games Workshop
   and uses none of its rules text, names or assets.
