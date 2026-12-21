@@ -1,0 +1,21 @@
+{
+  "title": "Wake Meridian",
+  "slug": "fleet-astra",
+  "family": "fleet-command",
+  "model": "GPT-6.2 Astra",
+  "harness": "Codex CLI 0.177.4",
+  "route": "chatgpt-subscription/gpt-6.2-astra",
+  "date": "2026-12-21",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "effort": "max",
+  "receipts": {
+    "wall_minutes": 57.6,
+    "tokens_in": 14330144,
+    "tokens_out": 136510,
+    "cost_usd": 0,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/astra.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:fleet-command"]
+}
