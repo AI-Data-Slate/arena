@@ -1,0 +1,11 @@
+{
+  "name": "@arena/demo-fleet-reference",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "shot": "node ../../tools/capture/bin/shot.mjs"
+  }
+}

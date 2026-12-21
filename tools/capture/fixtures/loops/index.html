@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fixture: loops</title>
+    <style>
+      body {
+        margin: 0;
+        background: #101828;
+        color: #e8eef9;
+        font-family: system-ui, sans-serif;
+      }
+      .block {
+        width: 240px;
+        height: 120px;
+        margin: 24px;
+        background: #3da0e8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixture: loops</h1>
+    <div class="block"></div>
+    <script>
+      // Contract-compliant looping attract: a short battle, a short result window, then again.
+      // The result is deterministic per seed, and `over` is only true during the result window.
+      const query = new URLSearchParams(location.search);
+      const seed = query.get('seed') || 'x';
+      let sum = 0;
+      for (const ch of seed) sum += ch.charCodeAt(0);
+      let state = { screen: 'title', turn: 0, over: false, winner: null };
+      window.__arena = { version: 1, title: 'Fixture', getState: () => ({ ...state }) };
+
+      if (query.get('attract') === '1') {
+        const BATTLE_TICKS = 5;
+        const RESULT_MS = 600;
+        const start = () => {
+          state = { screen: 'battle', turn: 0, over: false, winner: null };
+          const timer = setInterval(() => {
+            state.turn += 1;
+            if (state.turn >= BATTLE_TICKS) {
+              clearInterval(timer);
+              state = {
+                screen: 'result',
+                turn: BATTLE_TICKS + (sum % 3),
+                over: true,
+                winner: sum % 2 ? 'Red' : 'Blue',
+              };
+              setTimeout(start, RESULT_MS);
+            }
+          }, 200);
+        };
+        // start late enough that a host poll can easily miss a short window
+        start();
+      }
+    </script>
+  </body>
+</html>

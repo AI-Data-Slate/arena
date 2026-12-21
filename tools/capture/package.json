@@ -1,0 +1,14 @@
+{
+  "name": "@arena/capture",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Harness gates, evidence capture and contestant self-check for Fleet Command entries.",
+  "scripts": {
+    "gates": "tsx src/gates-cli.ts",
+    "capture": "tsx src/capture-cli.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}

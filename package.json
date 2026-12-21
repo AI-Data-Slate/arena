@@ -17,6 +17,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc -b tsconfig.json && tsc -p tsconfig.scripts.json --noEmit",
     "test": "vitest run",
+    "gates": "tsx tools/capture/src/gates-cli.ts",
+    "capture": "tsx tools/capture/src/capture-cli.ts",
     "validate": "tsx scripts/validate-demos.ts",
     "fixtures": "tsx scripts/make-fixtures.ts",
     "screenshots": "tsx scripts/screenshots.ts",
