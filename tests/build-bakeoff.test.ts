@@ -33,7 +33,10 @@ describe('resolveBakeoffs with real bake-off data', () => {
     const root = await mkdtemp(path.join(process.env.TMPDIR ?? os.tmpdir(), 'arena-bakeoff-'));
     const dir = path.join(root, 'bakeoffs', 'demo-off');
     await write(path.join(dir, 'BRIEF.md'), '# Demo Off — brief\n\n**"Which is better?"**\n');
-    await write(path.join(dir, 'judging', 'leaderboard.json'), '{"rows":[]}');
+    await write(
+      path.join(dir, 'judging', 'leaderboard.json'),
+      '{"boards":{"agent":{"entries":[]}}}',
+    );
     await write(
       path.join(dir, 'judging', 'codenames.json'),
       JSON.stringify({ 'Entry Kestrel': 'fleet-a', 'fleet-b': 'Marlin' }),
