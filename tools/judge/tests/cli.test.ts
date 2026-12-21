@@ -39,6 +39,22 @@ describe('cli', () => {
     expect(err.join('\n')).toContain('unknown command "bogus"');
   });
 
+  it('--codenames keeps the codename map at another path, and reuses it', () => {
+    const root = tempDir();
+    writeSyntheticBakeoff(root, { n: 4, seed: 'cli-cn', floorCount: 1 });
+    const elsewhere = `${tempDir()}/private/codenames.json`;
+    writeJson(elsewhere, { 'not-an-entry': 'zzz' });
+    expect(run(['codenames', '--bakeoff', root, '--codenames', elsewhere])).toBe(0);
+    const map = readJson<Record<string, string>>(elsewhere);
+    expect(map['not-an-entry']).toBe('zzz');
+    expect(Object.keys(map).length).toBe(5);
+    expect(readJson<Record<string, string>>(paths(root).codenames)).not.toHaveProperty(
+      'not-an-entry',
+    );
+    expect(run(['codenames', '--bakeoff', root, '--codenames'])).toBe(1);
+    expect(err.join('\n')).toContain('--codenames needs a file path');
+  });
+
   it('exits 1 with a clear message on a stray argument', () => {
     expect(run(['rate', 'oops'])).toBe(1);
     expect(err.join('\n')).toContain('unexpected argument "oops"');

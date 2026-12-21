@@ -9,13 +9,15 @@ import { paths } from './util';
 const USAGE = `usage: judge <command> [--bakeoff <dir>] [options]
 
 commands:
-  codenames            assign codenames to entries (judging/codenames.json), idempotent
+  codenames            assign codenames to entries (judging/codenames.json, or --codenames), idempotent
   packets              write blind pair packets (--seed S, --force, --no-frames)
   ingest               validate verdicts and ballots, print what was accepted or rejected
   rate                 fit Bradley-Terry boards, write judging/leaderboard.json
                        (--seed S, --bootstrap N, --reveal, --allow-rejected)
   trust                trust report (judging/trust.json, trust.md); exits 1 if the floor check fails
 
+--codenames <file>   read and write the codename map at this path instead of
+                    judging/codenames.json (keep it out of the public repo until the reveal)
 --bakeoff defaults to bakeoffs/fleet-command, resolved from the directory you ran npm in.`;
 
 function parse(argv: string[]): { cmd: string; flags: Map<string, string | true> } {
@@ -51,6 +53,11 @@ export function main(argv: string[] = process.argv.slice(2)): number {
   const base = process.env.INIT_CWD ?? process.cwd();
   const dir = flags.get('bakeoff');
   const p = paths(resolve(base, typeof dir === 'string' ? dir : 'bakeoffs/fleet-command'));
+  const cn = flags.get('codenames');
+  if (cn !== undefined) {
+    if (typeof cn !== 'string') throw new Error('--codenames needs a file path');
+    p.codenames = resolve(base, cn);
+  }
   const str = (k: string): string | undefined => {
     const v = flags.get(k);
     return typeof v === 'string' ? v : undefined;

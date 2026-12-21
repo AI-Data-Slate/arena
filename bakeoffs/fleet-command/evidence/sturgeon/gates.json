@@ -1,0 +1,7 @@
+{
+  "entry": "sturgeon",
+  "anchor": true,
+  "passed": null,
+  "gates": [],
+  "note": "Anchor entry from the previous round. It has no attract mode and no automation hook, so the gates do not apply. Evidence is its stored screenshots."
+}
