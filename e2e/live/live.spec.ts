@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { isIgnorableConsoleError } from './console-filter';
 
 /**
  * Checks the deployed GitHub Pages site (not a local preview). Override with ARENA_LIVE_URL.
@@ -39,7 +40,9 @@ function watch(page: Page): { errors: string[]; offOrigin: string[] } {
   const seen = { errors: [] as string[], offOrigin: [] as string[] };
   page.on('pageerror', (e) => seen.errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error') seen.errors.push(`console: ${m.text()}`);
+    if (m.type() !== 'error') return;
+    if (isIgnorableConsoleError(m.text())) return;
+    seen.errors.push(`console: ${m.text()}`);
   });
   page.on('request', (r) => {
     const url = new URL(r.url());

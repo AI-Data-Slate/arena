@@ -249,6 +249,16 @@ tbody tr:last-child > * {
   white-space: nowrap;
 }
 
+/* Column headings wrap (row names stay on one line), so all seven columns fit the 1440px page
+   without a sideways scroll. */
+.matrix thead th.matrix-col {
+  white-space: normal;
+  min-width: 96px;
+  max-width: 128px;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
 .matrix tbody th {
   text-align: left;
   position: sticky;
