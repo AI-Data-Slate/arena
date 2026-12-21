@@ -1,0 +1,65 @@
+{
+  "entry": "bream",
+  "passed": false,
+  "gates": [
+    {
+      "name": "build",
+      "status": "pass",
+      "detail": "static directory, no build step"
+    },
+    {
+      "name": "size",
+      "status": "pass",
+      "detail": "dist is 0.00 MB (limit 15 MB)"
+    },
+    {
+      "name": "loads",
+      "status": "fail",
+      "detail": "still a blank page after 5000 ms"
+    },
+    {
+      "name": "hook",
+      "status": "skip",
+      "detail": "first screen did not load"
+    },
+    {
+      "name": "offline",
+      "status": "pass",
+      "detail": "no request left the page origin"
+    },
+    {
+      "name": "clean",
+      "status": "pass",
+      "detail": "no errors in 180 s of attract"
+    },
+    {
+      "name": "attract",
+      "status": "skip",
+      "detail": "hook gate did not pass"
+    },
+    {
+      "name": "seeded",
+      "status": "skip",
+      "detail": "hook gate did not pass"
+    }
+  ],
+  "measurements": {
+    "attractFps": 60.2,
+    "timeToFirstPaintMs": null,
+    "horizontalScroll390": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0
+    },
+    "sound": {
+      "audioContextCreated": false,
+      "soundStarted": false
+    }
+  },
+  "limits": {
+    "maxDistBytes": 15728640,
+    "loadTimeoutMs": 5000,
+    "cleanMs": 180000,
+    "attractTimeoutMs": 600000
+  }
+}

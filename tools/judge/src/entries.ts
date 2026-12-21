@@ -138,16 +138,35 @@ export function runCodenames(p: Paths): Record<string, string> {
   return map;
 }
 
+/**
+ * The gate list of a gates.json: the runner (`npm run gates`) writes an array of
+ * `{ name, status, detail }`; an object map `{ name: bool | { pass } }` is accepted too.
+ */
+export function gateEntries(gates: unknown): [string, unknown][] {
+  if (Array.isArray(gates)) {
+    return gates
+      .filter(
+        (g): g is { name: string } => !!g && typeof (g as { name?: unknown }).name === 'string',
+      )
+      .map((g) => [g.name, g]);
+  }
+  if (gates && typeof gates === 'object') return Object.entries(gates);
+  return [];
+}
+
 /** Gates summary from evidence/<codename>/gates.json: gate name -> passed. */
 export function readGates(p: Paths, codename: string): Record<string, boolean | null> {
-  const raw = readJsonIfExists<{ gates?: Record<string, unknown> }>(
-    join(p.evidence, codename, 'gates.json'),
-  );
+  const raw = readJsonIfExists<{ gates?: unknown }>(join(p.evidence, codename, 'gates.json'));
   const out: Record<string, boolean | null> = {};
-  for (const [name, v] of Object.entries(raw?.gates ?? {})) {
+  for (const [name, v] of gateEntries(raw?.gates)) {
     if (typeof v === 'boolean') out[name] = v;
-    else if (v && typeof v === 'object' && typeof (v as { pass?: unknown }).pass === 'boolean') {
-      out[name] = (v as { pass: boolean }).pass;
+    else if (v && typeof v === 'object') {
+      const o = v as { pass?: unknown; passed?: unknown; status?: unknown };
+      const flag = o.pass ?? o.passed;
+      if (typeof flag === 'boolean') out[name] = flag;
+      else if (o.status === 'pass') out[name] = true;
+      else if (o.status === 'fail') out[name] = false;
+      else out[name] = null; // skipped or unknown
     } else out[name] = null;
   }
   return out;

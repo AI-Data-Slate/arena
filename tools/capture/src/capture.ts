@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { copyFile, mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -168,24 +169,65 @@ export async function waitForOver(page: Page, timeoutMs: number): Promise<boolea
   return false;
 }
 
-/** Playwright's default bitrate is normally well under the cap; re-encode with ffmpeg if not. */
-async function ensureVideoSize(file: string): Promise<void> {
-  if ((await stat(file)).size <= MAX_VIDEO_BYTES) return;
+/** Where the bundled ffmpeg path comes from; replaced in tests. */
+export type BundledFfmpeg = () => string | undefined;
+
+const bundledFfmpeg: BundledFfmpeg = () =>
+  (createRequire(import.meta.url)('@ffmpeg-installer/ffmpeg') as { path?: string }).path;
+
+/** The bundled ffmpeg from `@ffmpeg-installer/ffmpeg` (a runtime dependency), else `ffmpeg` on PATH. */
+export function ffmpegPath(bundled: BundledFfmpeg = bundledFfmpeg): string {
+  try {
+    const found = bundled();
+    if (found) return found;
+  } catch {
+    // not installed: fall back to PATH
+  }
+  return 'ffmpeg';
+}
+
+export interface EnsureVideoOptions {
+  /** ffmpeg binary; default `ffmpegPath()`. */
+  ffmpeg?: string;
+  /** Falling bitrates to try, in order. */
+  bitrates?: string[];
+  /** Called with each bitrate tried, for tests. */
+  onAttempt?: (bitrate: string) => void;
+}
+
+/**
+ * Playwright records VP8 at a bitrate that can reach 13-17 MB per minute, so a recording over
+ * the cap is re-encoded (same size and length) at falling bitrates until it fits. The original
+ * file is only replaced by an output that fits, and the temporary file is always removed.
+ */
+export async function ensureVideoSize(
+  file: string,
+  maxBytes = MAX_VIDEO_BYTES,
+  opts: EnsureVideoOptions = {},
+): Promise<void> {
+  if ((await stat(file)).size <= maxBytes) return;
+  const ffmpeg = opts.ffmpeg ?? ffmpegPath();
   const tmp = `${file}.small.webm`;
-  const code = await new Promise<number | null>((resolve) => {
-    const child = spawn(
-      'ffmpeg',
-      ['-y', '-i', file, '-c:v', 'libvpx', '-b:v', '800k', '-an', tmp],
-      {
-        stdio: 'ignore',
-      },
-    );
-    child.on('error', () => resolve(null));
-    child.on('exit', resolve);
-  });
-  if (code !== 0)
-    throw new Error('attract.webm is over 8 MB and ffmpeg is not available to shrink it');
-  await copyFile(tmp, file);
-  await rm(tmp, { force: true });
-  if ((await stat(file)).size > MAX_VIDEO_BYTES) throw new Error('attract.webm is still over 8 MB');
+  try {
+    for (const bitrate of opts.bitrates ?? ['900k', '600k', '400k', '250k']) {
+      opts.onAttempt?.(bitrate);
+      const code = await new Promise<number | null>((resolve) => {
+        const child = spawn(
+          ffmpeg,
+          ['-y', '-i', file, '-c:v', 'libvpx', '-b:v', bitrate, '-maxrate', bitrate, '-an', tmp],
+          { stdio: 'ignore' },
+        );
+        child.on('error', () => resolve(null));
+        child.on('exit', resolve);
+      });
+      if (code !== 0) throw new Error('attract.webm is over 8 MB and ffmpeg could not shrink it');
+      if ((await stat(tmp)).size <= maxBytes) {
+        await copyFile(tmp, file);
+        return;
+      }
+    }
+    throw new Error('attract.webm is still over 8 MB after re-encoding');
+  } finally {
+    await rm(tmp, { force: true });
+  }
 }

@@ -1,0 +1,34 @@
+{
+  "codename": "bream",
+  "minutes_played": 1,
+  "reached_battle": false,
+  "finished_a_battle": false,
+  "understood_controls_after_minutes": null,
+  "softlocks": [
+    "The page never shows anything but a flat dark background; nothing responds to clicks or keys."
+  ],
+  "bugs": ["Blank page: no title, no button, no text for the whole session."],
+  "moments": [
+    {
+      "minute": 0,
+      "shot": "play-01.png",
+      "note": "First screen after load: solid dark background, nothing else."
+    },
+    {
+      "minute": 0,
+      "shot": "play-02.png",
+      "note": "After clicking the centre and pressing Enter and Space: unchanged."
+    },
+    { "minute": 1, "shot": "play-03.png", "note": "After clicking near the top left: unchanged." },
+    {
+      "minute": 1,
+      "shot": "play-04.png",
+      "note": "After pressing a, s, d, w and Escape: unchanged."
+    },
+    { "minute": 1, "shot": "play-08.png", "note": "A minute later: still nothing on screen." }
+  ],
+  "what_the_game_is": "I could not tell. The page shows only a dark empty background and offers no way to start anything.",
+  "best_thing": "It loaded without a visible error.",
+  "worst_thing": "There is nothing to play.",
+  "axes": { "fun": 1, "look": 1, "juice": 1, "clarity": 1, "ambition": 1 }
+}

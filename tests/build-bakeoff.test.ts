@@ -2,7 +2,26 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { resolveBakeoffs } from '../scripts/build-bakeoff.js';
+import { normalizeGates, resolveBakeoffs } from '../scripts/build-bakeoff.js';
+
+describe('normalizeGates', () => {
+  it('reads the runner array shape and the object map shapes', () => {
+    expect(
+      normalizeGates({
+        gates: [
+          { name: 'build', status: 'pass' },
+          { name: 'loads', status: 'fail' },
+          { name: 'hook', status: 'skip' },
+        ],
+      }),
+    ).toEqual({ build: true, loads: false });
+    expect(normalizeGates({ gates: { build: true, size: { passed: false } } })).toEqual({
+      build: true,
+      size: false,
+    });
+    expect(normalizeGates({ gates: [] })).toBeUndefined();
+  });
+});
 
 async function write(file: string, content: string): Promise<void> {
   await mkdir(path.dirname(file), { recursive: true });
