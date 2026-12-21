@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ironwake — Battle for the Kessa Reach</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #03050c; color: #dbe6f7; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+  button { font-family: inherit; cursor: pointer; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  #top { position: absolute; left: 0; right: 0; top: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: linear-gradient(#0b1430ee, #0b143000); }
+  #round { font-size: 14px; letter-spacing: 2px; color: #a9b8d6; white-space: nowrap; } #round b { color: #fff; font-size: 18px; }
+  #hint { flex: 1; text-align: center; font-size: 13px; color: #ffe7a8; text-shadow: 0 1px 2px #000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #hint.act { flex: 0 1 auto; margin: 0 auto; padding: 5px 14px; border-radius: 16px; background: #3a3215cc; border: 1px solid #ffd36e77; color: #ffe7a8; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 14px #ffd36e55; } }
+  #score { font-size: 14px; white-space: nowrap; letter-spacing: 1px; } #score b { font-size: 20px; } #score .vs { color: #667; font-size: 11px; margin: 0 6px; } #score small { font-size: 11px; letter-spacing: 0; } .dim { opacity: .35; }
+  .tb { pointer-events: auto; background: #16213f; color: #cfe0ff; border: 1px solid #34508a; border-radius: 6px; height: 30px; min-width: 32px; font-size: 14px; }
+  .tb:hover { background: #22325c; } .tb.on { border-color: #ffd36e; color: #ffd36e; }
+  #card { position: absolute; left: 10px; bottom: 10px; width: 330px; min-height: 104px; padding: 9px 12px; background: #0a1124e8; border: 1px solid #2b3f6b; border-radius: 10px; font-size: 12px; }
+  #card .nm { font-size: 16px; font-weight: 700; } #card .nm small { color: #8b9bbb; font-weight: 400; font-size: 11px; }
+  #card .row { display: flex; gap: 10px; margin: 4px 0 5px; color: #a9b8d6; flex-wrap: wrap; } #card .row b { color: #fff; }
+  #card .w { display: flex; justify-content: space-between; gap: 8px; } #card .w i { color: #889; }
+  #card .warn { color: #ff9a6a; margin-top: 3px; font-weight: 700; font-size: 11px; } .muted { color: #6b7a99; padding-top: 30px; text-align: center; }
+  #log { position: absolute; right: 10px; bottom: 10px; width: 360px; height: 112px; padding: 7px 10px; background: #0a1124d8; border: 1px solid #2b3f6b; border-radius: 10px; font-size: 11.5px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+  #log .l { color: #9fb0cf; line-height: 1.35; } #log .l.sys { color: #fff; font-weight: 700; } #log .l.kill { color: #ffb070; font-weight: 700; } #log .l.heavy { color: #ffe08a; } #log .l.bad { color: #ff9a8a; } #log .l.concord { color: #9ad8ff; } #log .l.cinder { color: #ffb59a; }
+  #orders { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; display: flex; gap: 6px; pointer-events: auto; }
+  .ord { width: 132px; padding: 6px 7px; background: #111b38f0; color: #dfe8ff; border: 1px solid #34508a; border-radius: 8px; font-size: 12.5px; text-align: left; line-height: 1.2; }
+  .ord b { display: inline-block; background: #2a3c6a; border-radius: 3px; padding: 0 4px; margin-right: 3px; font-size: 11px; }
+  .ord small { display: block; color: #8b9bbb; font-size: 10.5px; margin-top: 3px; }
+  .ord.on { border-color: #ffd36e; background: #3a3215f0; box-shadow: 0 0 12px #ffd36e55; } .ord:disabled { opacity: .35; cursor: default; }
+  #endbar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; pointer-events: auto; }
+  #endbtn { padding: 12px 26px; font-size: 15px; font-weight: 700; letter-spacing: 1px; background: #3a1a18; color: #ffd9c8; border: 1px solid #ff7a5a; border-radius: 8px; }
+  #endbtn:hover { background: #5a2420; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #050a1870, #02040cd0); z-index: 5; overflow-y: auto; }
+  .overlay.show { display: flex; }
+  #title .wrap { display: flex; gap: 34px; max-width: 1180px; padding: 24px; align-items: stretch; flex-wrap: wrap; justify-content: center; }
+  .logo { font-size: 64px; font-weight: 900; letter-spacing: 10px; margin: 0; background: linear-gradient(#ffffff, #8fc8ff 55%, #ff9a6a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px #3a7bff55); }
+  .sub { color: #a9b8d6; letter-spacing: 4px; font-size: 13px; margin: 2px 0 22px; text-transform: uppercase; }
+  .tag { color: #dbe6f7; font-size: 15px; max-width: 520px; line-height: 1.5; margin-bottom: 18px; }
+  .fac { display: block; width: 100%; max-width: 520px; text-align: left; padding: 14px 16px; margin-bottom: 12px; border-radius: 12px; background: #0b1328ee; color: #dbe6f7; border: 1px solid #2b3f6b; transition: transform .15s, box-shadow .15s; }
+  .fac:hover { transform: translateY(-2px); }
+  .fac h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: 1px; } .fac p { margin: 0; font-size: 13px; color: #a9b8d6; } .fac .ships { margin-top: 6px; font-size: 12px; color: #7f8fb0; }
+  .fac.c { border-color: #2f6f9c; } .fac.c h3 { color: #5ec8ff; } .fac.c:hover { box-shadow: 0 0 24px #5ec8ff44; }
+  .fac.r { border-color: #9c4a2f; } .fac.r h3 { color: #ff6a3d; } .fac.r:hover { box-shadow: 0 0 24px #ff6a3d44; }
+  .links { display: flex; gap: 10px; } .links button, .links a { background: transparent; border: 1px solid #34508a; color: #9fb4dd; padding: 8px 14px; border-radius: 8px; font-size: 13px; text-decoration: none; }
+  .how { max-width: 470px; background: #0a1124e6; border: 1px solid #2b3f6b; border-radius: 14px; padding: 16px 20px; font-size: 13.5px; line-height: 1.5; }
+  .how h2 { margin: 0 0 8px; font-size: 16px; letter-spacing: 3px; color: #ffd36e; } .how ol { margin: 0; padding-left: 20px; } .how li { margin-bottom: 7px; } .how b { color: #fff; } .how .k { color: #ffd36e; }
+  #help .how { max-width: 620px; }
+  #result .panel { background: #0a1124f2; border: 1px solid #2b3f6b; border-radius: 16px; padding: 26px 34px; text-align: center; min-width: 340px; max-width: 94vw; }
+  .big { font-size: 54px; font-weight: 900; letter-spacing: 6px; margin: 0; text-transform: uppercase; } .big.concord { color: #5ec8ff; } .big.cinder { color: #ff6a3d; } .big.draw { color: #fff; }
+  #resTable { margin: 16px auto; border-collapse: collapse; font-size: 14px; } #resTable td, #resTable th { padding: 5px 12px; } #resTable th { color: #7f8fb0; font-weight: 400; font-size: 12px; }
+  #resButtons button { margin: 14px 6px 0; padding: 11px 20px; border-radius: 8px; font-size: 15px; font-weight: 700; background: #16213f; color: #dfe8ff; border: 1px solid #4a6aaa; }
+  #resButtons button:first-child { background: #1d3a6a; border-color: #8fc8ff; }
+  @media (max-width: 760px) {
+    #top { height: 42px; gap: 6px; padding: 0 6px; } #hint { display: none; } #round { font-size: 11px; letter-spacing: 0; } #score { font-size: 11px; } #score b { font-size: 15px; }
+    #card { left: 6px; right: 6px; width: auto; bottom: 6px; min-height: 0; font-size: 11px; } #log { display: none; }
+    #orders { bottom: auto; top: 46px; flex-wrap: wrap; width: 96vw; justify-content: center; } .ord { width: 31%; } .ord small { display: none; }
+    .overlay { align-items: flex-start; }
+    #fastbtn, #helpbtn, #score small { display: none; } .tb { min-width: 28px; padding: 0 4px; font-size: 11px; }
+    .logo { font-size: 38px; letter-spacing: 4px; } #title .wrap { padding: 12px; gap: 14px; } .big { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" style="display:none">
+  <div id="top"><span id="round"></span><span id="hint"></span><span id="score"></span>
+    <button class="tb" id="fastbtn" title="Animation speed">1× ▸</button><button class="tb" id="helpbtn" title="How to play">?</button><button class="tb" id="mute" title="Mute (M)"></button><button class="tb" id="quitbtn" title="Back to title">MENU</button></div>
+  <div id="card"></div>
+  <div id="orders"></div>
+  <div id="endbar"><button id="endbtn">END ACTIVATION ␣</button></div>
+  <div id="log"></div>
+</div>
+<div id="title" class="overlay">
+  <div class="wrap">
+    <div>
+      <h1 class="logo">IRONWAKE</h1>
+      <div class="sub">Battle for the Kessa Reach</div>
+      <div class="tag">Two battle lines meet over a dead world. Heavy ships carry their momentum, guns only bear where they point, and every volley is a fistful of dice you can read before you commit.</div>
+      <button class="fac c" id="playConcord"><h3>Command the Concord Line ▸</h3><p>Heavy shields and massed broadside batteries. Turn side-on, strip their shields, then pour it in.</p><div class="ships">Bulwark battleship · 2 Vigil torpedo cruisers · 2 Kestrel frigates</div></button>
+      <button class="fac r" id="playCinder"><h3>Command the Cinder Pact ▸</h3><p>Shield-piercing prow lances and strike craft. Point your blades at the enemy and close fast.</p><div class="ships">Pyre lance dreadnought · Brand carrier · 3 Cinder raiders</div></button>
+      <div class="links"><button id="howBtn">How to play</button><a href="?attract=1">Watch the admirals duel</a></div>
+    </div>
+    <div class="how">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Alternate activations.</b> Sides take turns activating one ship at a time. Click one of your glowing ships.</li>
+        <li><b>Give an order</b> (optional, costs 1 of your 3 ◆ command points per round): <span class="k">Flank Speed</span>, <span class="k">Come About</span>, <span class="k">Lock On</span> or <span class="k">Brace</span> — each has a price.</li>
+        <li><b>Helm.</b> Ships keep their momentum: slow down, hold or speed up, and turn. <b>Hard turns only while slowing.</b> Click a ghost chevron; hover one first to preview arcs and expected damage.</li>
+        <li><b>Fire.</b> Click a red-ringed enemy to fire every gun that bears. Dice hit on <b>3+</b> close, <b>4+</b> mid, <b>5+</b> long range; +1 if the target hides in a nebula or asteroids.</li>
+        <li><b>Shields</b> soak one hit each, then stay down until next round — focus fire! Lances pierce. Nebulae short out shields. A <b>6</b> is a critical: 2 hull, ignores shields, and something breaks.</li>
+        <li><b>Win</b> by destroying the enemy fleet, or lead on VP after 8 rounds: ship points destroyed + 1 per beacon you hold at round end.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div id="help" class="overlay"><div class="how">
+  <h2>HOW TO PLAY</h2>
+  <ol>
+    <li><b>Activate:</b> sides alternate, one ship each. Click a glowing ship of yours.</li>
+    <li><b>Orders</b> (1 ◆ each, 3 per round, 2 if your flagship is lost): <span class="k">1 Flank Speed</span> extra acceleration, guns +1 harder · <span class="k">2 Come About</span> turn 3 steps at any speed, no acceleration · <span class="k">3 Lock On</span> guns hit 1 easier, gentle turns only · <span class="k">4 Brace</span> double shields until it acts again, half dice.</li>
+    <li><b>Helm:</b> click a ghost chevron. Purple = hard turn (only when slowing), orange = through asteroids (2 dice, each 1 = 1 hull).</li>
+    <li><b>Arcs:</b> yellow wedges are broadsides/guns, red is the narrow lance, green torpedoes, pink strike craft (any direction, reload every other round).</li>
+    <li><b>Dice:</b> 3+ close · 4+ mid · 5+ long; torpedoes and craft always 4+. Cover (nebula/asteroids) +1. Shields stop one normal hit each per round. 6 = critical.</li>
+    <li><b>Victory:</b> wipe them out, or most VP after round 8 (ship points + 1 per held beacon each round).</li>
+  </ol>
+  <p style="color:#7f8fb0;margin:10px 0 0">Keys: 0–4 orders · Space end activation · Esc deselect · M mute. Click to close.</p>
+</div></div>
+<div id="result" class="overlay"><div class="panel">
+  <h1 id="resHead" class="big">Victory</h1><div id="resSub" class="sub" style="margin:6px 0 0"></div>
+  <table id="resTable"></table><div id="resMvp"></div>
+  <div id="resButtons"><button id="rematch">Rematch</button><button id="swap">Switch sides</button><button id="toTitle">Title</button></div>
+</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "Ironwake: Battle for the Kessa Reach",
+  "slug": "fleet-opus",
+  "family": "fleet-command",
+  "model": "Claude Opus 5.5",
+  "harness": "Claude Code CLI 2.1.352",
+  "route": "anthropic/claude-opus-5-5",
+  "date": "2026-12-21",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "effort": "max",
+  "receipts": {
+    "wall_minutes": 40.4,
+    "tokens_in": 15352117,
+    "tokens_out": 159394,
+    "cost_usd": 8.06,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/opus.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:fleet-command"]
+}
