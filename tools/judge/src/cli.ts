@@ -1,16 +1,18 @@
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
+import { ballotsFromIssues, writeBallotFiles, type BallotIssue } from './ballots';
 import { runCodenames } from './entries';
 import { runIngest } from './ingest';
 import { runPackets } from './packets';
 import { runRate } from './rate';
 import { runTrust } from './trust';
-import { paths } from './util';
+import { paths, readJson } from './util';
 
 const USAGE = `usage: judge <command> [--bakeoff <dir>] [options]
 
 commands:
   codenames            assign codenames to entries (judging/codenames.json, or --codenames), idempotent
   packets              write blind pair packets (--seed S, --force, --no-frames)
+  ballots              turn exported ballot issues into judging/ballots/*.json (--from issues.json)
   ingest               validate verdicts and ballots, print what was accepted or rejected
   rate                 fit Bradley-Terry boards, write judging/leaderboard.json
                        (--seed S, --bootstrap N, --reveal, --allow-rejected)
@@ -90,6 +92,17 @@ export function main(argv: string[] = process.argv.slice(2)): number {
         );
       }
       return run.blocked.length > 0 ? 1 : 0;
+    }
+    case 'ballots': {
+      const from = str('from');
+      if (!from)
+        throw new Error('ballots needs --from <issues.json> (gh issue list --json number,body)');
+      const issues = readJson<BallotIssue[]>(resolve(base, from));
+      const imported = ballotsFromIssues(issues, basename(p.root));
+      const written = writeBallotFiles(p.ballots, imported);
+      console.log(`ballots: ${written} vote file(s) written to ${p.ballots}`);
+      for (const s of imported.skipped) console.error(`SKIPPED issue #${s.issue}: ${s.reason}`);
+      return 0;
     }
     case 'ingest': {
       const ing = runIngest(p);

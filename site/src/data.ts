@@ -1,5 +1,5 @@
 /** Arena data helpers. Pure functions here are shared by the site and unit tests. */
-import type { BoardEntry, Leaderboard } from './leaderboard.js';
+import type { BoardEntry, Leaderboard, RecordRow } from './leaderboard.js';
 export interface DemoReceipts {
   wall_minutes: number;
   tokens_in: number;
@@ -30,6 +30,7 @@ export interface DemoManifest {
   evidence?: DemoEvidence;
   gates?: Record<string, boolean>;
   /** Build-time additions to demos.json. */
+  role?: 'anchor' | 'broken';
   codename?: string;
   status?: 'ok' | 'dnf';
   dnf_reason?: string;
@@ -152,6 +153,13 @@ export function entriesOf(arena: Arena, bakeoffId: string): DemoManifest[] {
     return at === -1 ? order.length : at;
   };
   return mine.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+}
+
+/** The plain record of an entry on a board that publishes no ranking. */
+export function recordOf(arena: Arena, demo: DemoManifest): RecordRow | undefined {
+  const board = demo.bakeoff ? arena.boards[demo.bakeoff] : undefined;
+  if (board?.published !== false) return undefined;
+  return board.records?.find((r) => r.id === (demo.id ?? demo.slug));
 }
 
 export function boardEntry(arena: Arena, demo: DemoManifest): BoardEntry | undefined {

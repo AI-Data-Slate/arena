@@ -12,9 +12,14 @@ async function fleet(page: Page): Promise<DemoManifest[]> {
   return (await manifests(page)).filter((d) => d.bakeoff === 'fleet-command');
 }
 
-/** Entries that are on the judged leaderboard (they carry a codename); real unjudged entries are not. */
+/** Entries that were judged (they carry a codename), anchors and the broken fixture included. */
 async function ranked(page: Page): Promise<DemoManifest[]> {
   return (await fleet(page)).filter((d) => d.codename);
+}
+
+/** Judged contestants: not the legacy anchor, not the broken fixture. */
+async function contestants(page: Page): Promise<DemoManifest[]> {
+  return (await ranked(page)).filter((d) => !d.role);
 }
 
 test('home renders hero and a tile per entry from the index, without iframes', async ({ page }) => {
@@ -29,10 +34,15 @@ test('home renders hero and a tile per entry from the index, without iframes', a
   for (const entry of entries) {
     const tile = page.locator(`[data-testid="entry-tile"][data-slug="${entry.slug}"]`);
     await expect(tile).toContainText(entry.title);
+    // Anchors and the broken fixture have no model or harness; the tile says what they are.
+    if (entry.role) continue;
     await expect(tile).toContainText(entry.model);
     await expect(tile).toContainText(entry.harness);
   }
-  await expect(page.getByTestId('tile-rating').first()).toContainText('95%');
+  // The floor check failed, so tiles show a record and no rating or interval.
+  await expect(page.getByTestId('tile-record').first()).toContainText('no ranking');
+  await expect(page.getByTestId('tile-rating').filter({ hasText: '95%' })).toHaveCount(0);
+  await expect(page.getByTestId('fixture-banner')).toHaveCount(0);
   await expect(page.locator('iframe')).toHaveCount(0);
   await page.getByTestId('legacy-link').click();
   await expect(page.getByTestId('contestant')).toHaveCount(3);
@@ -53,7 +63,7 @@ test('reduced motion: no preview video plays', async ({ page }) => {
 
 test('hovering a tile plays its attract clip', async ({ page }) => {
   await page.goto('./');
-  const tile = page.getByTestId('entry-tile').first();
+  const tile = page.locator('[data-testid="entry-tile"][data-slug="fleet-astra"]');
   await tile.scrollIntoViewIfNeeded();
   await tile.hover();
   await expect
@@ -61,36 +71,62 @@ test('hovering a tile plays its attract clip', async ({ page }) => {
     .toBe(true);
 });
 
-test('leaderboard renders ratings, intervals, markers, toggle, matrix and trust report', async ({
+test('bake-off page publishes no ranking: records, pair matrix and trust report only', async ({
   page,
 }) => {
+  const raw = (await (await page.request.get('bakeoffs/fleet-command/judging.json')).json()) as {
+    published: boolean;
+    boards: {
+      agent: { records: Record<string, { wins: number; losses: number; ties: number }> };
+    };
+  };
+  expect(raw.published).toBe(false);
   await page.goto('bakeoff/fleet-command/');
-  const rows = page.getByTestId('board-row');
-  await expect(rows).toHaveCount((await ranked(page)).length);
-  const first = rows.first();
-  await expect(first).toContainText('1112');
-  await expect(first).toContainText('1031–1197');
-  await expect(first.locator('svg.interval')).toHaveAttribute(
-    'aria-label',
-    /95% interval 1031 to 1197/,
-  );
-  await expect(page.getByTestId('not-separated').first()).toContainText('Not separated from');
+  await expect(page.getByTestId('no-ranking')).toContainText('No ranking is published');
+  const rows = page.getByTestId('record-row');
+  await expect(rows).toHaveCount((await fleet(page)).length);
+  for (const entry of await ranked(page)) {
+    const r = raw.boards.agent.records[entry.codename ?? ''];
+    expect(r, entry.slug).toBeDefined();
+    await expect(
+      page.locator(`[data-testid="record-row"][data-slug="${entry.slug}"]`).getByTestId('record'),
+    ).toHaveText(`${r?.wins}–${r?.losses}–${r?.ties}`);
+  }
+  // No rating, interval, rank or toggle may leak into a board that is not a ranking.
+  await expect(page.locator('svg.interval')).toHaveCount(0);
+  await expect(page.getByTestId('not-separated')).toHaveCount(0);
+  await expect(page.getByTestId('board-row')).toHaveCount(0);
   await expect(page.getByTestId('pair-matrix')).toBeVisible();
   await expect(page.getByTestId('trust-report')).toContainText('Floor check');
-  for (const doc of ['Brief', 'Harness', 'Judging'])
+  await expect(page.getByTestId('trust-report')).toContainText('Failed');
+  for (const doc of ['Brief', 'Harness', 'Judging', 'Results'])
     await expect(page.getByRole('link', { name: doc })).toHaveAttribute(
       'href',
       /fleet-command\/\w+\.md$/,
     );
-  await page.getByTestId('board-human').click();
-  await expect(rows.first()).toContainText('1090');
-  await expect(page.getByTestId('board-human')).toHaveAttribute('aria-pressed', 'true');
+  // Names fit on one line at 1440px.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const wrapped = await page.evaluate(
+    () =>
+      Array.from(
+        document.querySelectorAll(
+          '[data-testid="record-row"] .row-link, [data-testid="record-row"] [data-label="Model"], [data-testid="record-row"] [data-label="Harness"]',
+        ),
+      ).filter((cell) => {
+        // Count distinct text line boxes; cell height includes padding and thumbnails.
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const tops = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top / 4)));
+        return tops.size > 1;
+      }).length,
+  );
+  expect(wrapped).toBe(0);
 });
 
 test('entry page: large frame, attract by default, switch to play, fullscreen button', async ({
   page,
 }) => {
-  const entry = (await ranked(page)).find((d) => d.status !== 'dnf');
+  const entry = (await contestants(page)).find((d) => d.status !== 'dnf');
   expect(entry).toBeDefined();
   await page.goto(`entry/${entry?.slug}/`);
   const frame = page.getByTestId('game-frame');
@@ -157,13 +193,14 @@ test('vote mode favours the pair with the fewest local votes', async ({ page }) 
     const last = (JSON.parse(raw ?? '[]') as Array<{ order: string[] }>).at(-1);
     seen.add([...(last?.order ?? [])].sort().join('__'));
   }
-  // With 4 playable entries there are 6 pairs; six votes in a row must cover each pair once.
+  // Six votes in a row must each be a different pair while unseen pairs remain.
   expect(seen.size).toBe(6);
 });
 
 /** Secrets that must never reach vote mode; short strings are skipped as too ambiguous. */
 function secretsOf(all: DemoManifest[]): string[] {
-  const values = all.flatMap((d) => [d.model, d.harness, d.slug, d.title]);
+  // The anchors' slugs are plain site chrome ("legacy" is a nav link) and carry no model name.
+  const values = all.flatMap((d) => (d.role ? [d.title] : [d.model, d.harness, d.slug, d.title]));
   return [...new Set(values.filter((v) => v.length >= 4))];
 }
 
@@ -192,6 +229,14 @@ test('vote mode never exposes a model or harness string', async ({ page }) => {
   await expect(page.getByTestId('entry-receipts')).toBeVisible();
   expect((await leaksOn(page, secrets)).length).toBeGreaterThan(0);
 
+  // Anchors and the broken fixture are never offered for a human vote.
+  const voteJson = (await (await page.request.get('vote.json')).json()) as {
+    entries: Array<{ codename: string }>;
+  };
+  for (const d of all.filter((e) => e.role && e.codename)) {
+    expect(voteJson.entries.map((e) => e.codename)).not.toContain(d.codename);
+  }
+
   await page.goto('vote/');
   await expect(page.getByTestId('vote-page')).toBeVisible();
   expect(await leaksOn(page, secrets)).toEqual([]);
@@ -210,7 +255,7 @@ test('vote mode never exposes a model or harness string', async ({ page }) => {
 });
 
 test('entry game frame is sandboxed without same-origin access', async ({ page }) => {
-  const entry = (await ranked(page)).find((d) => d.status !== 'dnf');
+  const entry = (await contestants(page)).find((d) => d.status !== 'dnf');
   await page.goto(`entry/${entry?.slug}/`);
   const sandbox = await page.getByTestId('game-frame').getAttribute('sandbox');
   expect(sandbox).toContain('allow-scripts');
@@ -220,7 +265,7 @@ test('entry game frame is sandboxed without same-origin access', async ({ page }
 for (const [name, route] of [
   ['home', './'],
   ['bake-off', 'bakeoff/fleet-command/'],
-  ['entry', 'entry/fleet-lantern/'],
+  ['entry', 'entry/fleet-astra/'],
   ['vote', 'vote/'],
   ['legacy', 'bakeoff/void-war/'],
 ] as const) {

@@ -63,6 +63,40 @@ so scrub the evidence and rerun. The fixed `JUDGE_PROMPT.md` holds no evidence, 
 Packets carry no role or anchor marker. Existing packets are kept unless `--force`, so recorded orders stay valid.
 Name each verdict file `<pair>__seat<n>.json`, after its packet.
 
+## Human ballots from GitHub issues
+
+Vote mode (`/vote/` on the site) never writes to the repository. A voter's browser keeps their votes in
+`localStorage` and, on "Submit ballot", opens a prefilled new-issue page on `AI-Data-Slate/arena` with the label
+`ballot`. The issue body is a short sentence and one fenced `json` block:
+
+```json
+{ "schema": "arena-ballot/1", "bakeoff": "fleet-command", "votes": [
+  { "pair": "finch__otter", "order": ["otter", "finch"], "overall": "A",
+    "axes": { "fun": "A", "look": "B", "juice": "A", "clarity": "tie", "ambition": "A" }, "at": "2026-12-21T18:04:11Z" } ] }
+```
+
+`order` is the A/B order the voter saw (side A first), so position effects can be measured. Only codenames appear.
+To fold the submitted ballots into the human board:
+
+```sh
+gh issue list -R AI-Data-Slate/arena --label ballot --state all --limit 1000 \
+  --json number,body > /tmp/ballot-issues.json
+npm run --workspace @arena/judge ballots -- --bakeoff bakeoffs/fleet-command --from /tmp/ballot-issues.json
+npm run --workspace @arena/judge ingest  -- --bakeoff bakeoffs/fleet-command   # validates every ballot file
+npm run --workspace @arena/judge rate    -- --bakeoff bakeoffs/fleet-command --reveal
+npm run --workspace @arena/judge trust   -- --bakeoff bakeoffs/fleet-command
+```
+
+`ballots` writes one file per voter and pair into `judging/ballots/` as `issue-<number>__<pair>.json` with
+`voter: "issue-<number>"` (the GitHub login is never copied, so the board cannot be tied to an account). If one issue
+holds two votes on the same pair, the later one is kept, because `ingest` allows one ballot per voter and pair. Issues
+that are not an `arena-ballot/1` for this bake-off are listed as `SKIPPED` and left alone. Nothing is trusted at this
+step: `ingest` still rejects any file with a bad schema, an unknown codename, a pair that does not match its `order`,
+or an over-long reason, and `rate` refuses to run while any file is rejected. Review the rejected list and delete or
+fix those files (issues are public, so anyone can submit one) before rating. The human board becomes the headline once
+there are 30 human votes covering every entry. Commit `judging/ballots/` with the regenerated `leaderboard.json`,
+`trust.json` and `RESULTS.md`, so the published numbers can be reproduced from the repository alone.
+
 ## Verdict (`judging/verdicts/*.json`)
 
 ```json

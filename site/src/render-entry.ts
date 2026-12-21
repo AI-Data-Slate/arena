@@ -1,4 +1,11 @@
-import { boardEntry, formatDate, highestScore, type Arena, type DemoManifest } from './data.js';
+import {
+  boardEntry,
+  formatDate,
+  highestScore,
+  recordOf,
+  type Arena,
+  type DemoManifest,
+} from './data.js';
 import { chip, el, emptyState, external } from './dom.js';
 import { effortText, mediaUrl, minutes, money, tokens } from './format.js';
 import { AXES } from './leaderboard.js';
@@ -199,6 +206,7 @@ export function renderEntry(
     return;
   }
   const rank = boardEntry(arena, demo);
+  const record = recordOf(arena, demo);
   const wantsPlay = new URLSearchParams(window.location.search).get('play') === '1';
   const side = el('div', { class: 'entry-side' });
   const docLinks = el(
@@ -256,8 +264,15 @@ export function renderEntry(
       el(
         'p',
         { class: 'meta-line' },
-        `${demo.model} · ${demo.harness}`,
+        demo.role
+          ? demo.role === 'anchor'
+            ? 'Anchor: the v1 Void War build, judged beside the entries'
+            : 'Broken fixture: a blank page that must finish last'
+          : `${demo.model} · ${demo.harness}`,
         rank ? ` · rating ${rank.rating} (${rank.lo}–${rank.hi})` : '',
+        record
+          ? ` · judged ${record.wins}–${record.losses}–${record.ties} (W–L–T), no ranking published`
+          : '',
       ),
       stage(demo, base, wantsPlay),
       el(

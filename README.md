@@ -11,6 +11,11 @@ rules), must meet a thin harness contract so the entry can be built, hosted and 
 automated gates, and is then judged by blind pairwise comparison ("which would you rather keep
 playing and show to a friend?"). See [PLAN.md](PLAN.md) for the v2 plan.
 
+**Status (2026-12-21):** wave 1 of Fleet Command is published. Five entries, the `legacy` anchor and a
+broken fixture were judged, but the judging's floor check failed, so the site shows each entry's judged
+record, the pair matrix and the trust report and **publishes no ranking**. The reason, and what changes
+for wave 2, is in the status section of [PLAN.md](PLAN.md). Human voting is open at `/vote/`.
+
 **Void War Rebellion** is the legacy v1 bake-off: a fixed spec built by three model/harness
 contestants and scored against a rubric. It stays in the repo and on the site; the v1 plan is
 archived at [docs/PLAN-v1.md](docs/PLAN-v1.md) and the judged scores are in
@@ -20,7 +25,7 @@ archived at [docs/PLAN-v1.md](docs/PLAN-v1.md) and the judged scores are in
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The arena showcase (Vite + TS): home, bake-off leaderboard, entry page, vote mode and the legacy v1 view. `site/fixtures/` holds invented sample data used only while no real judging output exists. |
+| `site/` | The arena showcase (Vite + TS): home, bake-off leaderboard, entry page, vote mode and the legacy v1 view. `site/fixtures/` holds invented sample data used only while no real judging output exists; the live build uses real data and no fixtures. |
 | `demos/<slug>/` | One self-contained Vite TS demo app. `demos/void-war-*` are the three contestant builds. |
 | `demos/<slug>/demo.json` | Manifest: metadata, receipts, scores and tags. Validated against `schema/demo.schema.json`. |
 | `bakeoffs/void-war/` | Shared PROMPT.md, testid CONTRACT.md, acceptance suite, RUBRIC.md and RESULTS.md. |

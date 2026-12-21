@@ -3,6 +3,48 @@
 Status: drafted 2026-12-20, replaces the v1 plan. v1 (Void War Rebellion) is kept in the repo as
 a legacy bake-off and as the floor anchor for v2 judging.
 
+## Status, 2026-12-21: wave 1 published, no ranking
+
+All eight cards have landed. The five contestant entries, the `legacy` anchor and the broken
+fixture are on the live site with their gates, evidence, pair matrix, records and trust report.
+**The site publishes no ranking for wave 1**, because the floor check failed (RESULTS.md has the
+numbers). Nothing was re-fitted, re-labelled or presented as a ranking after the fact. The
+entries are listed alphabetically with their judged records, and the human ballot is open at
+`/vote/` (ballots arrive as GitHub issues labelled `ballot`; `tools/judge/README.md` shows how to
+ingest them).
+
+**The floor rule was mis-specified by the coordinator, and this is a plan error, not a judging
+fault.** It required the `legacy` anchor to sit below every entry. That included the small local
+`qwen` entry, which was itself in the roster as a low anchor. `legacy` was built by a frontier
+model under the v1 spec, and it beat `qwen` 3-0 with consistent judge reasons. That is not
+evidence of broken judging; the rule asked for an ordering nobody had a reason to expect. The
+correction is a wave-2 change, written into JUDGING.md **before any wave-2 run** and never applied
+back to wave 1: the floor check is (a) the broken fixture is last, and (b) `legacy` is below
+every entry declared in advance as a frontier entry. Entries declared in advance as low anchors
+are exempt. Each entry's role (frontier or low anchor) is written into the roster before runs
+start.
+
+### Wave-2 follow-ups
+
+- **Floor rule** as above, in JUDGING.md and in the roster, before any run.
+- **Second seed per model**, then more models (Sonnet, DeepSeek, a second local model). One run
+  per model cannot separate a model from its luck.
+- **Judges must not see the playtester's bug list verbatim.** Three judges repeating one
+  playtester's softlock report is one observation, not three. Give them the frames and the
+  playtest outcome, not the playtester's prose.
+- **`legacy` is identifiable.** It has no attract video. Give it one, or strip videos from every
+  packet, so the anchor is not recognisable as the odd one out.
+- **The OpenAI seat**: its image access failed in its read-only sandbox (it could not view some
+  images), and it showed a 30-point self-preference gap in the trust report. Fix the sandbox and
+  re-measure before its verdicts carry weight.
+- **Word-limit failures on the Anthropic seat**: one verdict was missing. Tighten the prompt and
+  re-run the seat.
+- **A judge seat from a family with no contestant**, if one is available. Today every judge family
+  is also a contestant family, so self-preference can only be measured, not removed.
+- **Entries run in a sandboxed iframe (opaque origin)**: Vite's `crossorigin` module scripts need
+  the host to send CORS headers. GitHub Pages does; a plain static preview does not, so
+  `npm run e2e:live` is the check that matters for entry pages.
+
 ## Why v1 stalled
 
 v1 shipped everything it planned and still produced nothing worth showing. The causes are in the

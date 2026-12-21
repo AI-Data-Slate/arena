@@ -1,4 +1,11 @@
-import { boardEntry, entriesOf, type Arena, type BakeoffInfo, type DemoManifest } from './data.js';
+import {
+  boardEntry,
+  entriesOf,
+  recordOf,
+  type Arena,
+  type BakeoffInfo,
+  type DemoManifest,
+} from './data.js';
 import { gateSummary, intervalBar } from './charts.js';
 import { chip, el, emptyState, link } from './dom.js';
 import { mediaUrl } from './format.js';
@@ -33,6 +40,13 @@ export function mediaFigure(
 function ratingBlock(arena: Arena, demo: DemoManifest, bakeoffId: string): HTMLElement {
   const entry = boardEntry(arena, demo);
   const board = arena.boards[bakeoffId];
+  const record = recordOf(arena, demo);
+  if (record)
+    return el(
+      'p',
+      { class: 'tile-rating muted', 'data-testid': 'tile-record' },
+      `Judged record ${record.wins}–${record.losses}–${record.ties} (W–L–T), no ranking`,
+    );
   if (!entry || !board) return el('p', { class: 'muted', text: 'Not rated yet' });
   const scale = scaleOf((board.boards[board.headline] ?? board.boards.agent).entries);
   return el(
@@ -47,6 +61,11 @@ function ratingBlock(arena: Arena, demo: DemoManifest, bakeoffId: string): HTMLE
     intervalBar(entry, scale),
   );
 }
+
+const ROLE_NOTE = {
+  anchor: 'Anchor: the v1 Void War build, judged beside the entries',
+  broken: 'Broken fixture: a blank page that must finish last',
+} as const;
 
 function tile(arena: Arena, demo: DemoManifest, base: string, bakeoffId: string): HTMLElement {
   const entry = boardEntry(arena, demo);
@@ -66,9 +85,18 @@ function tile(arena: Arena, demo: DemoManifest, base: string, bakeoffId: string)
       'div',
       { class: 'tile-body' },
       title,
-      el('p', { class: 'tile-meta', text: `${demo.model} · ${demo.harness}` }),
+      el('p', {
+        class: 'tile-meta',
+        text: demo.role ? ROLE_NOTE[demo.role] : `${demo.model} · ${demo.harness}`,
+      }),
       ratingBlock(arena, demo, bakeoffId),
-      el('div', { class: 'tile-foot' }, gateSummary(gates, demo.status === 'dnf')),
+      el(
+        'div',
+        { class: 'tile-foot' },
+        demo.role === 'anchor'
+          ? el('span', { class: 'chip chip-plain', text: 'No gates (anchor)' })
+          : gateSummary(gates, demo.status === 'dnf'),
+      ),
     ),
   );
 }
@@ -79,7 +107,7 @@ function hero(
   entries: DemoManifest[],
   base: string,
 ): HTMLElement {
-  const top = entries.find((d) => d.status !== 'dnf') ?? entries[0];
+  const top = entries.find((d) => d.status !== 'dnf' && !d.role) ?? entries[0];
   const poster = top ? mediaUrl(base, top.evidence?.poster) : null;
   const video = top ? mediaUrl(base, top.evidence?.video) : null;
   const stage = el('div', { class: 'hero-media' });
@@ -99,7 +127,14 @@ function hero(
       link('Play', `${base}entry/${top.slug}/?play=1`, 'hero-play', 'btn btn-primary'),
     );
   actions.append(link('Vote', `${base}vote/`, 'hero-vote', 'btn btn-cool'));
-  actions.append(link('Leaderboard', `${base}bakeoff/${bakeoff.id}/`, undefined, 'btn btn-ghost'));
+  actions.append(
+    link(
+      arena.boards[bakeoff.id]?.published === false ? 'Results' : 'Leaderboard',
+      `${base}bakeoff/${bakeoff.id}/`,
+      undefined,
+      'btn btn-ghost',
+    ),
+  );
   return el(
     'section',
     { class: 'hero', 'aria-labelledby': 'hero-title', 'data-testid': 'hero' },

@@ -5,6 +5,8 @@
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { DemoManifest } from '../site/src/data.js';
+import type { Axis, Board, Cell, Leaderboard, Trust } from '../site/src/leaderboard.js';
+import { AXES } from '../site/src/leaderboard.js';
 
 export interface BakeoffInfo {
   id: string;
@@ -109,6 +111,85 @@ export interface BakeoffBuild {
   codenames: Map<string, string>;
 }
 
+interface RealBoardProbe {
+  boards?: { agent?: { entries?: unknown; overall?: unknown } };
+}
+
+/** A board counts as real when it has the site shape (entries) or the judge tool's (overall). */
+export function isRealBoard(data: RealBoardProbe | null): boolean {
+  return Array.isArray(data?.boards?.agent?.entries) || Array.isArray(data?.boards?.agent?.overall);
+}
+
+export interface RosterEntry {
+  slug: string;
+  model?: string;
+  harness?: string;
+  family?: string;
+  role?: 'contestant' | 'anchor' | 'broken';
+  status?: string;
+}
+
+export async function readRoster(dir: string): Promise<RosterEntry[]> {
+  return (await readJson<RosterEntry[]>(path.join(dir, 'judging', 'entries.json'))) ?? [];
+}
+
+/** The v1 build that serves as the `legacy` anchor (PLAN.md, section on the roster). */
+export const LEGACY_SOURCE = 'void-war-claude-code';
+
+const ROLE_TITLE = {
+  anchor: 'Void War Rebellion (v1 anchor)',
+  broken: 'Blank page (broken fixture)',
+} as const;
+
+/**
+ * Manifests for the roster entries that are not contestants: the `legacy` anchor and the broken
+ * fixture. They are judged beside the entries, so they are shown beside them, labelled as what
+ * they are.
+ */
+export async function anchorManifests(
+  root: string,
+  bakeoffId: string,
+  legacy: DemoManifest | undefined,
+): Promise<DemoManifest[]> {
+  const out: DemoManifest[] = [];
+  for (const entry of await readRoster(path.join(root, 'bakeoffs', bakeoffId))) {
+    if (entry.role !== 'anchor' && entry.role !== 'broken') continue;
+    out.push({
+      title: ROLE_TITLE[entry.role],
+      slug: entry.slug,
+      id: entry.slug,
+      family: bakeoffId,
+      model: entry.role === 'anchor' ? (legacy?.model ?? '—') : '—',
+      harness: entry.role === 'anchor' ? (legacy?.harness ?? '—') : '—',
+      route: '—',
+      date: legacy?.date ?? '2026-12-21',
+      prompt_ref:
+        entry.role === 'anchor' ? 'bakeoffs/void-war/PROMPT.md' : 'bakeoffs/fleet-command/BRIEF.md',
+      receipts: {
+        wall_minutes: 0,
+        tokens_in: 0,
+        tokens_out: 0,
+        cost_usd: 0,
+        transcript_ref: '',
+        nudges: [],
+      },
+      scores: {},
+      tags: [`bakeoff:${bakeoffId}`],
+      bakeoff: bakeoffId,
+      role: entry.role,
+      tagline:
+        entry.role === 'anchor'
+          ? 'The v1 Void War build from the first bake-off, kept as the judging floor reference.'
+          : 'A page that never paints. It exists to prove the judging puts a failed build last.',
+      status: entry.role === 'broken' ? 'dnf' : 'ok',
+      ...(entry.role === 'broken'
+        ? { dnf_reason: 'The loads gate failed: still a blank page after 5000 ms.' }
+        : {}),
+    });
+  }
+  return out;
+}
+
 /** Resolve which data each bake-off uses. `root` is the repository root. */
 export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
   const bakeoffsDir = path.join(root, 'bakeoffs');
@@ -142,8 +223,8 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
     // The judge tool's leaderboard.json is not yet the shape the site renders (boards.agent.entries,
     // trust). Until a site adapter exists, only a site-shaped board counts as real data; otherwise
     // the sample fixtures keep rendering and RESULTS.md carries the published result.
-    const realData = await readJson<{ boards?: { agent?: { entries?: unknown } } }>(realBoard);
-    const real = Array.isArray(realData?.boards?.agent?.entries);
+    const realData = await readJson<RealBoardProbe>(realBoard);
+    const real = isRealBoard(realData);
     const source = real ? dir : fixtureDir;
     const board = await readJson(path.join(source, 'judging', 'leaderboard.json'));
     if (!real && board) {
@@ -160,7 +241,10 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
     );
     if (raw) {
       const known = real
-        ? (await listDir(path.join(root, 'demos'))).filter((n) => n.startsWith('fleet-'))
+        ? [
+            ...(await listDir(path.join(root, 'demos'))).filter((n) => n.startsWith('fleet-')),
+            ...(await readRoster(dir)).map((r) => r.slug),
+          ]
         : slugs;
       for (const [slug, name] of slugToCodename(raw, known)) codenames.set(slug, name);
     }
@@ -197,7 +281,20 @@ export async function publishEvidence(
     const out = path.join(dist, 'bakeoffs', info.id);
     await mkdir(out, { recursive: true });
     const board = path.join(source, 'judging', 'leaderboard.json');
-    if (info.leaderboard) await cp(board, path.join(out, 'leaderboard.json'));
+    const rawBoard = real ? await readJson<RawBoard>(board) : null;
+    if (info.leaderboard && rawBoard && Array.isArray(rawBoard.boards?.agent?.overall)) {
+      // The judge tool's output is published verbatim next to the adapted board the site renders.
+      await cp(board, path.join(out, 'judging.json'));
+      const trust = await readJson<RawTrust>(path.join(source, 'judging', 'trust.json'));
+      const adapted = adaptLeaderboard(
+        info.id,
+        rawBoard,
+        trust,
+        manifests.filter((m) => m.bakeoff === info.id),
+        build.codenames,
+      );
+      await writeFile(path.join(out, 'leaderboard.json'), `${JSON.stringify(adapted, null, 2)}\n`);
+    } else if (info.leaderboard) await cp(board, path.join(out, 'leaderboard.json'));
     await cp(path.join(source, 'evidence'), path.join(out, 'evidence'), {
       recursive: true,
       filter: (src) => !/\.(?:md|txt)$/.test(src),
@@ -219,6 +316,8 @@ export async function publishEvidence(
         evidence.shots = shots.map((f) => `${rel}/shots/${f}`);
       if (!evidence.playtest && files.includes('playtest.json'))
         evidence.playtest = `${rel}/playtest.json`;
+      if (!evidence.poster && manifest.role === 'anchor' && evidence.shots?.[0])
+        evidence.poster = evidence.shots.find((s) => /mid-game/.test(s)) ?? evidence.shots[0];
       manifest.evidence = evidence;
       if (!manifest.gates) {
         const gates = normalizeGates(
@@ -233,6 +332,16 @@ export async function publishEvidence(
   }
 }
 
+/** Only real contestants with a codename that built are put to a human vote; anchors and the broken fixture never are. */
+export function isVotable(manifest: DemoManifest): manifest is DemoManifest & { codename: string } {
+  return (
+    !!manifest.codename &&
+    manifest.status !== 'dnf' &&
+    manifest.role !== 'anchor' &&
+    manifest.role !== 'broken'
+  );
+}
+
 /** Vote mode data: codenames and play paths only. Never model, harness or slug. */
 export async function writeVoteIndex(
   dist: string,
@@ -244,8 +353,7 @@ export async function writeVoteIndex(
   const entries: Array<{ codename: string; label: string; play: string; poster: string | null }> =
     [];
   for (const manifest of manifests) {
-    if (manifest.bakeoff !== current.id || !manifest.codename || manifest.status === 'dnf')
-      continue;
+    if (!isVotable(manifest) || manifest.bakeoff !== current.id) continue;
     const label = manifest.codename.replace(/^./, (c) => c.toUpperCase());
     entries.push({
       codename: manifest.codename,
@@ -257,4 +365,158 @@ export async function writeVoteIndex(
   entries.sort((a, b) => a.codename.localeCompare(b.codename));
   const vote = { bakeoff: current.id, question: current.question, entries };
   await writeFile(path.join(dist, 'vote.json'), `${JSON.stringify(vote, null, 2)}\n`);
+}
+
+/** The judge tool's leaderboard.json (tools/judge, `rate`). Only the fields the site reads. */
+export interface RawBoard {
+  published?: boolean;
+  headline?: string | null;
+  floor?: { passed?: boolean; message?: string };
+  boards?: Record<
+    string,
+    {
+      comparisons?: number;
+      overall?: Array<{
+        codename: string;
+        rank: number;
+        rating: number;
+        low: number;
+        high: number;
+      }>;
+      axes?: Record<string, Array<{ codename: string; rating: number; low: number; high: number }>>;
+      records?: Record<string, { wins: number; losses: number; ties: number }>;
+      pairMatrix?: Record<string, Record<string, { wins: number; losses: number; ties: number }>>;
+    }
+  >;
+}
+
+export interface RawTrust {
+  floor?: { passed?: boolean; message?: string };
+  agreement?: { share?: number };
+  familyAgreement?: Array<{ families: string[]; share: number }>;
+  orderEffect?: { sideAShare?: number };
+  selfPreference?: Array<{ family: string; own: number; others: number; gap?: number; n?: number }>;
+  humanAgreement?: { share?: number } | number | null;
+}
+
+function gateTotals(manifest: DemoManifest | undefined): { passed: number; total: number } {
+  const gates = Object.values(manifest?.gates ?? {});
+  return { passed: gates.filter(Boolean).length, total: gates.length };
+}
+
+function adaptTrust(trust: RawTrust | null, board: RawBoard): Trust {
+  const floor = trust?.floor ?? board.floor ?? {};
+  const human = trust?.humanAgreement;
+  return {
+    floor_check: { passed: floor.passed === true, detail: floor.message ?? '' },
+    judge_agreement: trust?.agreement?.share ?? 0,
+    family_agreement: (trust?.familyAgreement ?? []).map((f) => ({
+      pair: f.families.join(' / '),
+      rate: f.share,
+    })),
+    order_effect: trust?.orderEffect?.sideAShare ?? 0.5,
+    self_preference: (trust?.selfPreference ?? []).map((p) => ({
+      family: p.family,
+      own: p.own,
+      others: p.others,
+      ...(p.gap === undefined ? {} : { gap: p.gap }),
+      ...(p.n === undefined ? {} : { n: p.n }),
+    })),
+    human_agreement:
+      typeof human === 'number' ? human : typeof human?.share === 'number' ? human.share : null,
+  };
+}
+
+/**
+ * Turn the judge tool's output into the shape the site renders. When the floor check failed
+ * (`published` is false) no rating, interval or rank leaves this function: the site gets plain
+ * records, the pair matrix and the trust report.
+ */
+export function adaptLeaderboard(
+  bakeoffId: string,
+  raw: RawBoard,
+  trust: RawTrust | null,
+  manifests: DemoManifest[],
+  codenames: Map<string, string>,
+): Leaderboard {
+  const published = raw.published === true;
+  const boardKey = published && raw.headline && raw.boards?.[raw.headline] ? raw.headline : 'agent';
+  const source = raw.boards?.[boardKey] ?? raw.boards?.agent ?? {};
+  const byCodename = new Map<string, DemoManifest>();
+  for (const m of manifests) {
+    const c = codenames.get(m.slug) ?? m.codename;
+    if (c) byCodename.set(c, m);
+  }
+  const idOf = (codename: string): string => {
+    const m = byCodename.get(codename);
+    return m ? (m.id ?? m.slug) : codename;
+  };
+  const records = source.records ?? {};
+  const ids = [...byCodename.keys()].map(idOf);
+  const cells: Array<Array<Cell | null>> = [...byCodename.keys()].map((row) =>
+    [...byCodename.keys()].map((col) => {
+      const c = row === col ? undefined : source.pairMatrix?.[row]?.[col];
+      return c ? { w: c.wins, l: c.losses, t: c.ties } : null;
+    }),
+  );
+  const matrix = { ids, cells };
+  const verdicts = source.comparisons ?? 0;
+  const base = {
+    bakeoff: bakeoffId,
+    generated: new Date().toISOString().slice(0, 10),
+    headline: 'agent' as const,
+    trust: adaptTrust(trust, raw),
+  };
+  const rows = [...byCodename.entries()].map(([codename, m]) => {
+    const r = records[codename] ?? { wins: 0, losses: 0, ties: 0 };
+    return {
+      id: m.id ?? m.slug,
+      codename,
+      wins: r.wins,
+      losses: r.losses,
+      ties: r.ties,
+      gates: gateTotals(m),
+      ...(m.status === 'dnf' || m.gates?.loads === false || m.gates?.build === false
+        ? { dnf: true }
+        : {}),
+    };
+  });
+  if (!published) {
+    return {
+      ...base,
+      published: false,
+      withheld:
+        `No ranking is published for this run. The floor check failed (${raw.floor?.message ?? trust?.floor?.message ?? 'see the trust report'}), ` +
+        'so the judging cannot be trusted to place the bottom of the board. The floor rule itself is being corrected for wave 2, and nothing here was re-fitted. ' +
+        'This page shows each entry\u2019s record, the pair matrix and the trust report only.',
+      records: rows,
+      boards: { agent: { verdicts, entries: [], matrix } },
+    };
+  }
+  const entries = (source.overall ?? []).map((o) => {
+    const row = rows.find((r) => r.codename === o.codename);
+    const m = byCodename.get(o.codename);
+    const axes = Object.fromEntries(
+      AXES.map((axis: Axis) => [
+        axis,
+        source.axes?.[axis]?.find((a) => a.codename === o.codename)?.rating ?? o.rating,
+      ]),
+    ) as Record<Axis, number>;
+    return {
+      id: idOf(o.codename),
+      codename: o.codename,
+      rating: o.rating,
+      lo: o.low,
+      hi: o.high,
+      wins: row?.wins ?? 0,
+      losses: row?.losses ?? 0,
+      ties: row?.ties ?? 0,
+      axes,
+      gates: gateTotals(m),
+      ...(row?.dnf ? { dnf: true } : {}),
+      ...(m?.role === 'anchor' ? { anchor: true } : {}),
+    };
+  });
+  const agent: Board = { verdicts, entries, matrix };
+  return { ...base, published: true, boards: { agent } };
 }

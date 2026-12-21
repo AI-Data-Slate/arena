@@ -3,7 +3,10 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { DemoManifest } from '../site/src/data.js';
 import {
+  anchorManifests,
   isDnf,
+  LEGACY_SOURCE,
+  isVotable,
   publishEvidence,
   readJson,
   resolveBakeoffs,
@@ -134,6 +137,26 @@ export async function buildAll(): Promise<void> {
     index.push(manifest);
   }
 
+  // The roster's anchors (`legacy`, the broken fixture) are shown beside the entries. The v1 build
+  // is rebuilt with a relative base so it can be copied to its codename path for vote mode.
+  const realBakeoff = bakeoffData.bakeoffs.find((b) => b.status === 'current' && !b.fixture);
+  if (realBakeoff) {
+    const legacyDir = path.join(demosRoot, LEGACY_SOURCE);
+    const legacy = index.find((m) => m.slug === LEGACY_SOURCE);
+    for (const manifest of await anchorManifests(root, realBakeoff.id, legacy)) {
+      if (manifest.role === 'anchor') {
+        await run(
+          'npx',
+          ['vite', 'build', '--outDir', path.join(dist, 'demos', manifest.slug)],
+          legacyDir,
+          { ...process.env, VITE_BASE: './' },
+        );
+        finished += 1;
+      }
+      index.push(manifest);
+    }
+  }
+
   // Sample entries appear only when the real judging output is absent.
   for (const { dir, manifest } of bakeoffData.fixtureDemos) {
     const target = path.join(dist, 'demos', manifest.slug);
@@ -166,7 +189,7 @@ export async function buildAll(): Promise<void> {
   for (const manifest of index) {
     if (manifest.bakeoff && manifest.status !== 'dnf' && isDnf(manifest)) manifest.status = 'dnf';
     // Vote mode plays each entry from a codename path so no slug (and no model) is in the URL.
-    if (manifest.codename && manifest.status !== 'dnf') {
+    if (isVotable(manifest)) {
       await cp(
         path.join(dist, 'demos', manifest.slug),
         path.join(dist, 'play', manifest.codename),

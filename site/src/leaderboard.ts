@@ -45,12 +45,23 @@ export interface Board {
   matrix: { ids: string[]; cells: Array<Array<Cell | null>> };
 }
 
+/** One entry's plain record, shown instead of a rating when no ranking is published. */
+export interface RecordRow {
+  id: string;
+  codename: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  gates: { passed: number; total: number };
+  dnf?: boolean;
+}
+
 export interface Trust {
   floor_check: { passed: boolean; detail: string };
   judge_agreement: number;
   family_agreement?: Array<{ pair: string; rate: number }>;
   order_effect: number;
-  self_preference: Array<{ family: string; own: number; others: number }>;
+  self_preference: Array<{ family: string; own: number; others: number; gap?: number; n?: number }>;
   human_agreement: number | null;
   flagged_changes_top?: boolean;
 }
@@ -59,6 +70,10 @@ export interface Leaderboard {
   bakeoff: string;
   generated: string;
   headline: 'agent' | 'human';
+  /** False when the floor check failed: records, pair matrix and trust report only, no ranking. */
+  published?: boolean;
+  withheld?: string;
+  records?: RecordRow[];
   boards: { agent: Board; human?: Board };
   trust: Trust;
 }
