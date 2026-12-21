@@ -80,6 +80,8 @@ The Fleet Command spec pack lives in `bakeoffs/fleet-command/`:
   hook, and the automated gates (`npm run gates -- fleet-<id>`).
 - [JUDGING.md](bakeoffs/fleet-command/JUDGING.md): codenames, captured evidence, blind playtests,
   blind pairwise judging, human votes, rating and the trustworthiness check.
+- [RUNNER.md](bakeoffs/fleet-command/RUNNER.md): the runner procedure for a contestant session,
+  and section 5, the review scope for contestant PRs.
 
 In short: contestants build from the open brief, entries must pass the gates, and judging is blind
 and pairwise. Some of the tooling described there (gates, capture, runner) is landed by later
