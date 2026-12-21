@@ -183,8 +183,43 @@ tbody tr:last-child > * {
 }
 
 .board td:nth-child(3),
+.board td:nth-child(4),
 .board td:nth-child(6) {
   white-space: nowrap;
+}
+
+.board .cell-entry {
+  min-width: 220px;
+}
+
+.board .cell-entry .row-link {
+  white-space: nowrap;
+}
+
+/* Records table (no ranking published): fewer columns, so names and harnesses stay on one line. */
+.board.board-records th[scope='row']:first-child {
+  font-size: 1rem;
+  color: var(--text);
+  width: auto;
+}
+
+.board-records {
+  font-size: 0.9rem;
+}
+
+.board-records th,
+.board-records td {
+  padding: 12px 10px;
+  white-space: nowrap;
+}
+
+.board-records .cell-entry {
+  min-width: 0;
+  gap: 10px;
+}
+
+.board-records .row-thumb {
+  width: 56px;
 }
 
 .not-separated {
@@ -551,8 +586,17 @@ tbody tr:last-child > * {
     min-width: 0;
   }
 
-  .cell-entry {
+  .cell-entry,
+  .board .cell-entry {
     min-width: 0;
+  }
+
+  .board .cell-entry .row-link {
+    white-space: normal;
+  }
+
+  .board-records td {
+    white-space: normal;
   }
 
   .row-thumb {

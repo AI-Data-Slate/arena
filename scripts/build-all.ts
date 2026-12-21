@@ -3,7 +3,9 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { DemoManifest } from '../site/src/data.js';
 import {
+  anchorManifests,
   isDnf,
+  LEGACY_SOURCE,
   publishEvidence,
   readJson,
   resolveBakeoffs,
@@ -132,6 +134,26 @@ export async function buildAll(): Promise<void> {
       finished += 1;
     }
     index.push(manifest);
+  }
+
+  // The roster's anchors (`legacy`, the broken fixture) are shown beside the entries. The v1 build
+  // is rebuilt with a relative base so it can be copied to its codename path for vote mode.
+  const realBakeoff = bakeoffData.bakeoffs.find((b) => b.status === 'current' && !b.fixture);
+  if (realBakeoff) {
+    const legacyDir = path.join(demosRoot, LEGACY_SOURCE);
+    const legacy = index.find((m) => m.slug === LEGACY_SOURCE);
+    for (const manifest of await anchorManifests(root, realBakeoff.id, legacy)) {
+      if (manifest.role === 'anchor') {
+        await run(
+          'npx',
+          ['vite', 'build', '--outDir', path.join(dist, 'demos', manifest.slug)],
+          legacyDir,
+          { ...process.env, VITE_BASE: './' },
+        );
+        finished += 1;
+      }
+      index.push(manifest);
+    }
   }
 
   // Sample entries appear only when the real judging output is absent.

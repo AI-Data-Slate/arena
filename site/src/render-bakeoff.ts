@@ -1,6 +1,6 @@
-import { entriesOf, type Arena, type BakeoffInfo, type DemoManifest } from './data.js';
+import { entriesOf, recordOf, type Arena, type BakeoffInfo, type DemoManifest } from './data.js';
 import { axisBars, gateSummary, intervalBar } from './charts.js';
-import { el, emptyState, external, link } from './dom.js';
+import { chip, el, emptyState, external, link } from './dom.js';
 import { minutes, money, mediaUrl } from './format.js';
 import {
   notSeparatedLabel,
@@ -118,6 +118,95 @@ function table(board: Board, demos: Map<string, DemoManifest>, base: string): HT
   );
 }
 
+const ROLE_LABEL = { anchor: 'Anchor (v1)', broken: 'Broken fixture' } as const;
+
+function recordRow(demo: DemoManifest, arena: Arena, base: string): HTMLElement {
+  const record = recordOf(arena, demo);
+  const poster = mediaUrl(base, demo.evidence?.poster);
+  const thumb = poster
+    ? el('img', { class: 'row-thumb', src: poster, alt: '', loading: 'lazy' })
+    : el('span', { class: 'row-thumb row-thumb-empty', 'aria-hidden': 'true' });
+  const dnf = demo.status === 'dnf' || record?.dnf === true;
+  const gates = demo.gates
+    ? {
+        passed: Object.values(demo.gates).filter(Boolean).length,
+        total: Object.keys(demo.gates).length,
+      }
+    : undefined;
+  const r = demo.receipts;
+  const hasReceipts = demo.role === undefined && r.wall_minutes > 0;
+  return el(
+    'tr',
+    { 'data-testid': 'record-row', 'data-slug': demo.slug, class: dnf ? 'is-dnf' : '' },
+    el(
+      'th',
+      { scope: 'row', 'data-label': 'Entry' },
+      el(
+        'div',
+        { class: 'cell-entry' },
+        thumb,
+        link(demo.title, `${base}entry/${demo.slug}/`, undefined, 'row-link'),
+        demo.role ? chip(ROLE_LABEL[demo.role]) : null,
+      ),
+    ),
+    el('td', { 'data-label': 'Model', text: demo.role ? '—' : demo.model }),
+    el('td', { 'data-label': 'Harness', text: demo.role ? '—' : demo.harness }),
+    el('td', {
+      'data-label': 'W–L–T',
+      'data-testid': 'record',
+      text: record ? `${record.wins}–${record.losses}–${record.ties}` : '—',
+    }),
+    el(
+      'td',
+      { 'data-label': 'Gates' },
+      demo.role === 'anchor'
+        ? el('span', { class: 'chip chip-plain', text: 'No gates (anchor)' })
+        : gateSummary(gates, dnf),
+    ),
+    el('td', { 'data-label': 'Wall time', text: hasReceipts ? minutes(r.wall_minutes) : '—' }),
+    el('td', { 'data-label': 'Cost', text: hasReceipts ? money(r.cost_usd) : '—' }),
+  );
+}
+
+function recordsTable(arena: Arena, info: BakeoffInfo, base: string): HTMLElement {
+  const demos = entriesOf(arena, info.id);
+  const heads = ['Entry', 'Model', 'Harness', 'W–L–T', 'Gates', 'Wall time', 'Cost'];
+  return el(
+    'div',
+    { class: 'table-scroll' },
+    el(
+      'table',
+      { class: 'board board-records', 'data-testid': 'records-table' },
+      el('caption', { class: 'sr-only', text: 'Entry records, in alphabetical order' }),
+      el('thead', {}, el('tr', {}, ...heads.map((h) => el('th', { scope: 'col', text: h })))),
+      el('tbody', {}, ...demos.map((d) => recordRow(d, arena, base))),
+    ),
+  );
+}
+
+function withheldView(arena: Arena, info: BakeoffInfo, lb: Leaderboard, base: string): HTMLElement {
+  const demos = new Map(entriesOf(arena, info.id).map((d) => [d.id ?? d.slug, d]));
+  const order = entriesOf(arena, info.id).map((d) => d.id ?? d.slug);
+  return el(
+    'div',
+    { class: 'board-host' },
+    el('p', {
+      class: 'banner',
+      'data-testid': 'no-ranking',
+      text:
+        lb.withheld ??
+        'No ranking is published for this run: the floor check failed, so the judging cannot be trusted to place the bottom of the board.',
+    }),
+    el('p', {
+      class: 'muted board-note',
+      'data-testid': 'board-note',
+      text: `${lb.boards.agent.verdicts} pairwise verdicts from three agent judges. Entries below are in alphabetical order, not by merit. No human ballots yet.`,
+    }),
+    recordsTable(arena, info, base),
+    matrixSection(lb.boards.agent, demos, order),
+  );
+}
+
 function docs(info: BakeoffInfo): HTMLElement {
   return el(
     'p',
@@ -195,8 +284,11 @@ export function renderBakeoff(id: string, arena: Arena, base: string, root: HTML
     renderLegacy(id, info, arena, base, root);
     return;
   }
-  const boardHost = el('div', { class: 'board-host' });
-  boardView(arena, info, leaderboard, base, boardHost, leaderboard.headline);
+  const withheld = leaderboard.published === false;
+  const boardHost = withheld
+    ? withheldView(arena, info, leaderboard, base)
+    : el('div', { class: 'board-host' });
+  if (!withheld) boardView(arena, info, leaderboard, base, boardHost, leaderboard.headline);
   root.replaceChildren(
     el(
       'div',

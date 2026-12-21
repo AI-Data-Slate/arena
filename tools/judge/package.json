@@ -8,6 +8,7 @@
   "scripts": {
     "codenames": "tsx src/cli.ts codenames",
     "packets": "tsx src/cli.ts packets",
+    "ballots": "tsx src/cli.ts ballots",
     "ingest": "tsx src/cli.ts ingest",
     "rate": "tsx src/cli.ts rate",
     "trust": "tsx src/cli.ts trust",

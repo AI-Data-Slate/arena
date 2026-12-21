@@ -3,10 +3,14 @@ import { el } from './dom.js';
 import { percent, type Board, type Leaderboard } from './leaderboard.js';
 
 /** Pair matrix: row entry's wins–losses against the column entry, shaded by win share. */
-export function matrixSection(board: Board, demos: Map<string, DemoManifest>): HTMLElement {
+export function matrixSection(
+  board: Board,
+  demos: Map<string, DemoManifest>,
+  order?: string[],
+): HTMLElement {
   const { ids, cells } = board.matrix;
   const label = (id: string): string => demos.get(id)?.title ?? id;
-  const ordered = board.entries.map((e) => e.id).filter((id) => ids.includes(id));
+  const ordered = (order ?? board.entries.map((e) => e.id)).filter((id) => ids.includes(id));
   const head = el('tr', {}, el('th', { scope: 'col', text: 'Row beat column' }));
   for (const id of ordered)
     head.append(el('th', { scope: 'col', class: 'matrix-col', text: label(id) }));
@@ -93,7 +97,7 @@ export function trustSection(leaderboard: Leaderboard): HTMLElement {
       el(
         'tr',
         {},
-        ...['Judge family', 'Picked own family', 'Others picked it'].map((h) =>
+        ...['Judge family', 'Picked own family', 'Others picked it', 'Gap'].map((h) =>
           el('th', { scope: 'col', text: h }),
         ),
       ),
@@ -108,6 +112,12 @@ export function trustSection(leaderboard: Leaderboard): HTMLElement {
           el('th', { scope: 'row', text: p.family }),
           el('td', { text: percent(p.own) }),
           el('td', { text: percent(p.others) }),
+          el('td', {
+            text:
+              p.gap === undefined
+                ? '—'
+                : `${Math.round(p.gap * 100)} pts${p.n ? ` (n=${p.n})` : ''}`,
+          }),
         ),
       ),
     ),
@@ -122,14 +132,19 @@ export function trustSection(leaderboard: Leaderboard): HTMLElement {
     }),
     el('dl', { class: 'stat-grid' }, ...stats),
     el('div', { class: 'table-scroll' }, preference),
-    t.flagged_changes_top
+    leaderboard.published === false
       ? el('p', {
-          class: 'banner',
-          text: 'Removing same-family verdicts changes the top place; the version without them is the headline.',
-        })
-      : el('p', {
           class: 'muted',
-          text: 'Removing verdicts where judge and entry share a model family does not change the top place.',
-        }),
+          text: 'All three judge families are also contestant families, so read self-preference as a caution, not as clearance.',
+        })
+      : t.flagged_changes_top
+        ? el('p', {
+            class: 'banner',
+            text: 'Removing same-family verdicts changes the top place; the version without them is the headline.',
+          })
+        : el('p', {
+            class: 'muted',
+            text: 'Removing verdicts where judge and entry share a model family does not change the top place.',
+          }),
   );
 }
