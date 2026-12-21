@@ -39,7 +39,12 @@ function watch(page: Page): { errors: string[]; offOrigin: string[] } {
   const seen = { errors: [] as string[], offOrigin: [] as string[] };
   page.on('pageerror', (e) => seen.errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error') seen.errors.push(`console: ${m.text()}`);
+    if (m.type() !== 'error') return;
+    // Chrome's own intervention note when a sandboxed (opaque-origin) game frame has an
+    // `autofocus` control; the site's sandbox causes it and the game is unaffected.
+    if (/^Blocked autofocusing on a <\w+> element in a cross-origin subframe\.$/.test(m.text()))
+      return;
+    seen.errors.push(`console: ${m.text()}`);
   });
   page.on('request', (r) => {
     const url = new URL(r.url());
