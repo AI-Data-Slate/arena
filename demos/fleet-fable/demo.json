@@ -1,0 +1,21 @@
+{
+  "title": "Ironwake",
+  "slug": "fleet-fable",
+  "family": "fleet-command",
+  "model": "Claude Fable 5.2",
+  "harness": "Claude Code CLI 2.1.352",
+  "route": "anthropic/claude-fable-5-2",
+  "date": "2026-12-21",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "effort": "max",
+  "receipts": {
+    "wall_minutes": 46.8,
+    "tokens_in": 8851500,
+    "tokens_out": 174925,
+    "cost_usd": 12.62,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/fable.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:fleet-command"]
+}

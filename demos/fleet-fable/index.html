@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ironwake — tabletop fleet battles</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --panel: rgba(8,13,24,0.9); --line: rgba(130,180,240,0.28); --text: #d9e5f5; --dim: #8497b0; --gold: #ffd98a; --cyan: #7fe3ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #03050a; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; -webkit-user-select: none; user-select: none; }
+canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+button { font: inherit; color: var(--text); background: rgba(40,64,100,0.55); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; letter-spacing: .04em; }
+button:hover:not(:disabled) { background: rgba(70,110,170,0.7); border-color: #9fd0ff; }
+button:disabled { opacity: .38; cursor: default; }
+button.on { background: rgba(255,217,138,0.22); border-color: var(--gold); color: #fff; }
+button.primary { background: linear-gradient(#d9a441, #a8701c); border-color: #ffe0a0; color: #1a1002; font-weight: 800; }
+button.primary:hover:not(:disabled) { background: linear-gradient(#f0bd58, #c08526); }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+#topbar { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: linear-gradient(rgba(6,10,18,0.96), rgba(6,10,18,0.75)); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 900; letter-spacing: .32em; color: var(--gold); font-size: 15px; }
+.chip { padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(20,32,54,0.7); white-space: nowrap; font-weight: 600; }
+.chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 4px; border: 1px solid var(--gold); vertical-align: -1px; }
+.chip i.f { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.spacer { flex: 1; }
+#topbar button { padding: 4px 9px; min-width: 34px; height: 28px; }
+#hint { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); max-width: min(880px, 94vw); padding: 5px 14px; background: rgba(8,13,24,0.86); border: 1px solid rgba(255,217,138,0.5); border-radius: 14px; color: #fff3d6; font-weight: 600; text-align: center; pointer-events: none; }
+.roster { position: absolute; top: 48px; width: 150px; display: flex; flex-direction: column; gap: 4px; }
+#rosterL { left: 6px; } #rosterR { right: 6px; }
+.roster h4 { margin: 0 0 2px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
+.rs { background: var(--panel); border: 1px solid var(--line); border-left-width: 3px; border-radius: 3px; padding: 4px 6px; cursor: pointer; }
+.rs.dead { opacity: .32; text-decoration: line-through; }
+.rs.done { opacity: .6; }
+.rs.sel { outline: 2px solid #fff; }
+.rs .nm { font-weight: 700; font-size: 12px; display: flex; justify-content: space-between; }
+.rs .nm span { color: var(--dim); font-weight: 500; font-size: 10px; }
+.bar { display: flex; gap: 1px; margin-top: 3px; }
+.bar b { flex: 1; height: 5px; background: rgba(255,255,255,0.12); max-width: 9px; }
+.bar b.h { background: #6ee08a; } .bar.mid b.h { background: #ffc247; } .bar.low b.h { background: #ff5a4a; }
+.bar b.s { background: rgba(127,227,255,0.2); border-radius: 50%; height: 6px; max-width: 6px; margin-left: 2px; } .bar b.s.on { background: var(--cyan); }
+.tag { font-size: 9px; font-weight: 800; padding: 0 3px; margin-right: 2px; border-radius: 2px; background: #000; }
+#bottom { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 134px; display: flex; gap: 6px; align-items: stretch; pointer-events: none; }
+#bottom > div { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; pointer-events: auto; overflow: hidden; }
+#log { width: 290px; padding: 6px 8px; font-size: 11.5px; line-height: 1.45; display: flex; flex-direction: column-reverse; }
+#log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #b9c7da; }
+#log .kill { color: #ffb38a; } #log .dc { color: #9df0b0; }
+#card { flex: 1; padding: 8px 12px; display: flex; gap: 14px; min-width: 0; }
+#card .info { flex: 1; min-width: 0; }
+#card h3 { margin: 0; font-size: 16px; letter-spacing: .05em; }
+#card h3 span { color: var(--dim); font-size: 11px; font-weight: 500; margin-left: 6px; letter-spacing: 0; }
+#card .stats { color: #b9c7da; margin: 3px 0 4px; font-size: 12px; }
+#card .wl { font-size: 11.5px; color: #c9d6e6; line-height: 1.5; }
+#card .wl b { color: var(--gold); }
+#card .wl .off { color: #ff7a7a; text-decoration: line-through; }
+#card .acts { width: 372px; display: flex; flex-direction: column; gap: 5px; }
+#card .row { display: flex; gap: 5px; flex-wrap: wrap; }
+#card .row button { flex: 1; white-space: nowrap; padding: 6px 6px; font-size: 12px; }
+#card .od { font-size: 11px; color: var(--gold); min-height: 28px; line-height: 1.3; }
+#card .lbl { font-size: 10px; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+#tray { width: 330px; padding: 6px 8px; font-size: 11.5px; }
+#tray .th { font-weight: 800; font-size: 12.5px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tray .tl { display: flex; justify-content: space-between; color: #b9c7da; margin-top: 2px; }
+#tray .tl span { color: var(--gold); font-weight: 700; }
+#tray .dice { display: flex; gap: 3px; flex-wrap: wrap; margin: 2px 0; align-items: center; }
+#tray .tt { font-weight: 800; font-size: 13px; margin-top: 3px; color: #ffb38a; }
+#tray .idle { color: var(--dim); display: flex; height: 100%; align-items: center; justify-content: center; text-align: center; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.die { width: 21px; height: 21px; border-radius: 4px; background: #232c3a; border: 1px solid #4b5a70; display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px; gap: 0; }
+.die i { width: 4px; height: 4px; border-radius: 50%; margin: auto; background: transparent; }
+.die i.p { background: #8fa0b6; }
+.die.roll { transform: rotate(8deg); background: #e9e3d2; border-color: #fff; } .die.roll i.p { background: #222; }
+.die.hit { background: #f3d27a; border-color: #fff3c4; box-shadow: 0 0 6px rgba(255,210,110,.7); } .die.hit i.p { background: #3a2500; }
+.die.six { background: #fff; border-color: #ff7a3a; box-shadow: 0 0 9px #ff8a3a; } .die.six i.p { background: #c22; }
+.die.blk { background: #4fb9e0; border-color: #c4f1ff; box-shadow: 0 0 6px rgba(120,220,255,.7); } .die.blk i.p { background: #012; }
+.die.rr { outline: 1px dashed #fff; outline-offset: 1px; }
+.res { color: #d9e5f5; margin-left: 4px; font-weight: 600; }
+#tip { position: fixed; max-width: 300px; padding: 7px 9px; background: rgba(6,10,18,0.95); border: 1px solid var(--gold); border-radius: 4px; font-size: 11.5px; line-height: 1.45; pointer-events: none !important; z-index: 5; }
+#tip .dim { color: var(--dim); } #tip .sum { color: var(--gold); margin-top: 3px; } #tip .o b { color: #fff; }
+#banner { position: absolute; top: 34%; left: 0; right: 0; text-align: center; pointer-events: none !important; opacity: 0; transition: opacity .35s; }
+#banner.show { opacity: 1; }
+#banner h2 { margin: 0; font-size: 54px; letter-spacing: .4em; font-weight: 900; color: #fff; text-shadow: 0 0 24px rgba(120,200,255,.8), 0 2px 0 #000; }
+#banner p { margin: 4px 0 0; font-size: 16px; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; text-shadow: 0 1px 0 #000; }
+.overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(3,6,12,0.2), rgba(3,6,12,0.55)); z-index: 10; padding: 12px; overflow: auto; }
+.box { width: min(820px, 100%); background: rgba(8,13,24,0.9); border: 1px solid var(--line); border-radius: 8px; padding: 22px 26px; box-shadow: 0 20px 80px rgba(0,0,0,.7); max-height: 100%; overflow: auto; }
+h1.logo { margin: 0; text-align: center; font-size: clamp(38px, 8vw, 76px); letter-spacing: .28em; font-weight: 900; background: linear-gradient(#fff, #ffd98a 55%, #b9772a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-left: .28em; }
+.sub { text-align: center; color: var(--cyan); letter-spacing: .3em; text-transform: uppercase; font-size: 12px; margin: 2px 0 14px; }
+.pitch { text-align: center; color: #b9c7da; max-width: 620px; margin: 0 auto 14px; line-height: 1.5; }
+.facs { display: flex; gap: 12px; margin-bottom: 14px; }
+.fac { flex: 1; border: 2px solid var(--line); border-radius: 6px; padding: 10px 12px; cursor: pointer; background: rgba(20,32,54,0.5); }
+.fac.sel { border-color: var(--gold); background: rgba(255,217,138,0.1); box-shadow: 0 0 18px rgba(255,217,138,.25); }
+.fac h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: .08em; }
+.fac p { margin: 0 0 6px; color: #b9c7da; line-height: 1.4; font-size: 12px; }
+.fac small { color: var(--dim); }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btns button { padding: 11px 20px; font-size: 14px; font-weight: 700; }
+.foot { text-align: center; color: var(--dim); font-size: 11px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.grid div { border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; background: rgba(20,32,54,0.45); line-height: 1.45; font-size: 12px; color: #c9d6e6; }
+.grid h4 { margin: 0 0 4px; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+.grid b { color: #fff; }
+#result h2 { margin: 0; text-align: center; font-size: 56px; letter-spacing: .3em; font-weight: 900; padding-left: .3em; }
+#result .why { text-align: center; color: #c9d6e6; margin: 4px 0 14px; font-size: 14px; }
+table.st { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+table.st td, table.st th { padding: 6px 8px; text-align: center; border-bottom: 1px solid rgba(130,180,240,0.15); }
+table.st td:first-child { text-align: left; color: var(--dim); }
+@media (max-width: 900px) {
+  .roster { display: none; }
+  #log { display: none; }
+  #tray { width: 44%; }
+  #card .acts { width: 54%; }
+  #card { flex-direction: column; gap: 4px; padding: 6px 8px; }
+  #card .acts { width: 100%; }
+  #card .wl, #card .od { display: none; }
+  #bottom { height: 190px; }
+  .brand { display: none; }
+  #hint { font-size: 11px; top: 43px; width: 96vw; border-radius: 6px; }
+  .grid { grid-template-columns: 1fr; }
+  .facs { flex-direction: column; }
+  .box { padding: 14px; }
+  #banner h2 { font-size: 30px; }
+  #result h2 { font-size: 34px; }
+  .chip { padding: 3px 5px; font-size: 11px; }
+}
+@media (max-width: 900px) {
+  #bottom { height: 222px; flex-direction: column; }
+  #bottom > #tray { order: -1; width: auto; flex: 0 0 94px; }
+  #bottom > #card { flex: 1; }
+  #card .stats, #card .lbl { display: none; }
+  #card h3 { font-size: 14px; }
+  #card .row button { padding: 8px 2px; font-size: 11px; }
+  #btnSpeed, #turnInfo { display: none; }
+  #tray .th { font-size: 11.5px; margin-bottom: 1px; }
+}
+#result .box { background: rgba(8,13,24,0.97); }
+.fields { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.fields span { color: var(--dim); letter-spacing: .16em; font-size: 11px; }
+.fields button { padding: 5px 10px; font-size: 12px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="brand">IRONWAKE</div>
+    <div id="roundInfo" class="chip"></div>
+    <div id="cpInfo" class="chip"></div>
+    <div id="turnInfo" class="chip"></div>
+    <div class="spacer"></div>
+    <button id="btnSpeed" title="Animation speed">1x</button>
+    <button id="btnHelp" title="How to play (H)">?</button>
+    <button id="btnMute" title="Sound (M)">SND</button>
+    <button id="btnQuit" title="Back to title">MENU</button>
+  </div>
+  <div id="hint"></div>
+  <div id="rosterL" class="roster"></div>
+  <div id="rosterR" class="roster"></div>
+  <div id="bottom"><div id="log"></div><div id="card"></div><div id="tray"></div></div>
+  <div id="banner"><h2></h2><p></p></div>
+</div>
+<div id="tip" class="hidden"></div>
+<div id="title" class="overlay hidden">
+  <div class="box">
+    <h1 class="logo">IRONWAKE</h1>
+    <div class="sub">Tabletop fleet battles on a star map</div>
+    <p class="pitch">Heavy ships, honest dice. Swing your line into position, spend three orders a round, and read the odds before every broadside. Choose your fleet, Admiral.</p>
+    <div class="facs" id="facs"></div>
+    <div class="fields" id="fields"></div>
+    <div class="btns">
+      <button class="primary" id="btnStart">BEGIN BATTLE</button>
+      <button id="btnHow">HOW TO PLAY</button>
+      <button id="btnWatch">WATCH AI BATTLE</button>
+      <button id="btnMute2">SOUND: ON</button>
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<div id="help" class="overlay hidden">
+  <div class="box">
+    <h1 class="logo" style="font-size:34px">HOW TO PLAY</h1>
+    <div class="grid">
+      <div><h4>1 · Activate</h4>Fleets alternate, <b>one ship at a time</b>. Pick any ship with a pulsing base. Every ship acts once per round. Break the enemy fleet (75% hull lost) or hold more of your fleet after round 8.</div>
+      <div><h4>2 · Manoeuvre</h4>Click inside the <b>blue fan</b>. Ships must keep way on and swing in an arc — the ghost shows where the hull will end up and what its guns will cover. Rocks and the planet block movement and fire.</div>
+      <div><h4>3 · Orders</h4>You have <b>3 orders per round</b> (2 if your flagship dies). <b>Flank Speed</b>: go far, shoot badly. <b>Lock On</b>: re-roll misses, barely turn. <b>Brace</b>: save hull hits on 4+. Steady is free.</div>
+      <div><h4>4 · Gunnery</h4>Click a marked target to fire <b>every weapon that bears</b>. Each die hits on <b>4+</b>; <b>3+</b> inside half range. Escorts at long range and ships in a nebula are +1 harder. <b>Raking the stern</b> is −1 easier.</div>
+      <div><h4>5 · Shields &amp; lances</h4>Shields soak the first battery hits <b>each round</b> — so pile fire onto one ship. <b>Lances</b> always hit on 4+ and <b>ignore shields</b>. Natural 6s that hurt the hull cause <b>critical damage</b>: fires, engines, weapons, magazines.</div>
+      <div><h4>6 · Ordnance</h4><b>Torpedoes</b> run straight ahead (dashed track), sprint again at round end, ignore shields and hit <b>whatever</b> they meet. <b>Bombers</b> hunt the target you name. Flak dice (5+) thin them out first.</div>
+    </div>
+    <div class="btns"><button class="primary" id="btnHelpClose">TO THE BRIDGE</button></div>
+    <div class="foot">Keys: 1-4 orders · Space end activation · T torpedoes · B bombers · Tab next ship · M sound · H help</div>
+  </div>
+</div>
+<div id="result" class="overlay hidden">
+  <div class="box" style="width:min(620px,100%)">
+    <h2 id="resTitle"></h2>
+    <div class="why" id="resWhy"></div>
+    <table class="st" id="resStats"></table>
+    <div class="btns">
+      <button class="primary" id="btnRematch">REMATCH</button>
+      <button id="btnSwap">SWAP FLEETS</button>
+      <button id="btnTitle">TITLE</button>
+    </div>
+    <div class="foot" id="resFoot"></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
