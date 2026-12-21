@@ -25,7 +25,7 @@ function gameFrame(demo: DemoManifest, base: string, attract: boolean): HTMLIFra
     title: `${demo.title}${attract ? ' (attract mode)' : ''}`,
     allow: 'fullscreen; autoplay; gamepad',
     allowfullscreen: '',
-    sandbox: 'allow-scripts allow-same-origin allow-pointer-lock',
+    sandbox: 'allow-scripts allow-pointer-lock',
   });
 }
 

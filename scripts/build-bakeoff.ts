@@ -98,7 +98,6 @@ export interface BakeoffBuild {
   /** Fixture manifests to add to the index (empty when real data exists). */
   fixtureDemos: Array<{ dir: string; manifest: DemoManifest }>;
   codenames: Map<string, string>;
-  evidenceRoot: string | null;
 }
 
 /** Resolve which data each bake-off uses. `root` is the repository root. */
@@ -107,7 +106,6 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
   const bakeoffs: BakeoffInfo[] = [];
   const fixtureDemos: BakeoffBuild['fixtureDemos'] = [];
   const codenames = new Map<string, string>();
-  let evidenceRoot: string | null = null;
   for (const id of await listDir(bakeoffsDir)) {
     const dir = path.join(bakeoffsDir, id);
     const hasBrief = (await listDir(dir)).includes('BRIEF.md');
@@ -153,7 +151,6 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
         : slugs;
       for (const [slug, name] of slugToCodename(raw, known)) codenames.set(slug, name);
     }
-    evidenceRoot = path.join(source, 'evidence');
     bakeoffs.push({
       id,
       title: await bakeoffTitle(dir, id),
@@ -168,7 +165,7 @@ export async function resolveBakeoffs(root: string): Promise<BakeoffBuild> {
       fixture: !real,
     });
   }
-  return { bakeoffs, fixtureDemos, codenames, evidenceRoot };
+  return { bakeoffs, fixtureDemos, codenames };
 }
 
 /** Copy evidence and judging output into dist/ and fill manifest evidence/gates from files. */

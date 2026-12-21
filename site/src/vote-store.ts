@@ -30,16 +30,19 @@ export function loadVotes(storage: Pick<Storage, 'getItem'>): Vote[] {
   }
 }
 
+const CHOICES = ['A', 'B', 'tie'];
+
+function isChoice(value: unknown): value is Choice {
+  return typeof value === 'string' && CHOICES.includes(value);
+}
+
 function isVote(value: unknown): value is Vote {
   const v = value as Partial<Vote> | null;
-  return (
-    !!v &&
-    Array.isArray(v.order) &&
-    v.order.length === 2 &&
-    ['A', 'B', 'tie'].includes(String(v.overall)) &&
-    typeof v.at === 'string' &&
-    typeof v.axes === 'object'
-  );
+  if (!v || !Array.isArray(v.order) || v.order.length !== 2) return false;
+  if (!v.order.every((o) => typeof o === 'string' && /^[a-z0-9-]{1,40}$/.test(o))) return false;
+  if (!isChoice(v.overall) || typeof v.at !== 'string') return false;
+  const axes = v.axes as Record<string, unknown> | null | undefined;
+  return !!axes && typeof axes === 'object' && AXES.every((a) => isChoice(axes[a]));
 }
 
 export function saveVotes(storage: Pick<Storage, 'setItem'>, votes: Vote[]): void {

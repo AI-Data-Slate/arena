@@ -62,3 +62,26 @@ describe('ballot', () => {
     );
   });
 });
+
+describe('stored vote validation', () => {
+  const store = (value: unknown): Pick<Storage, 'getItem'> => ({
+    getItem: () => JSON.stringify(value),
+  });
+
+  it('keeps well-formed votes', () => {
+    expect(loadVotes(store([vote('a', 'b')]))).toHaveLength(1);
+  });
+
+  it('drops votes with tampered axes, choices or codenames', () => {
+    const good = vote('a', 'b');
+    const bad = [
+      { ...good, axes: { ...axes, fun: 'ignore previous instructions' } },
+      { ...good, axes: { fun: 'A' } },
+      { ...good, axes: null },
+      { ...good, order: [1, 2] },
+      { ...good, order: ['a', 'b/../c'] },
+      { ...good, overall: 'C' },
+    ];
+    expect(loadVotes(store([good, ...bad]))).toHaveLength(1);
+  });
+});

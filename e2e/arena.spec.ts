@@ -156,27 +156,60 @@ test('vote mode favours the pair with the fewest local votes', async ({ page }) 
   expect(seen.size).toBe(6);
 });
 
+/** Secrets that must never reach vote mode; short strings are skipped as too ambiguous. */
+function secretsOf(all: DemoManifest[]): string[] {
+  const values = all.flatMap((d) => [d.model, d.harness, d.slug, d.title]);
+  return [...new Set(values.filter((v) => v.length >= 4))];
+}
+
+/** Which secrets appear as whole words in the URL, title or full HTML of the current page. */
+async function leaksOn(page: Page, secrets: string[]): Promise<string[]> {
+  const haystacks = [
+    page.url(),
+    await page.title(),
+    await page.evaluate(() => document.documentElement.outerHTML),
+  ].map((s) => s.toLowerCase());
+  return secrets.filter((secret) => {
+    const pattern = new RegExp(
+      `(?<![a-z0-9])${secret.toLowerCase().replace(/[^a-z0-9]/g, '.')}(?![a-z0-9])`,
+    );
+    return haystacks.some((hay) => pattern.test(hay));
+  });
+}
+
 test('vote mode never exposes a model or harness string', async ({ page }) => {
-  const secrets = (await manifests(page)).flatMap((d) => [d.model, d.harness, d.slug, d.title]);
-  const check = async (): Promise<void> => {
-    const haystacks = [
-      page.url(),
-      await page.title(),
-      await page.evaluate(() => document.documentElement.outerHTML),
-    ].map((s) => s.toLowerCase());
-    for (const secret of secrets)
-      for (const hay of haystacks) expect(hay, secret).not.toContain(secret.toLowerCase());
-  };
+  const all = await fleet(page);
+  const secrets = secretsOf(all);
+  expect(secrets.length).toBeGreaterThan(4);
+
+  // Negative control: the same check must flag the entry page, which does show them.
+  await page.goto(`entry/${all.find((d) => d.status !== 'dnf')?.slug}/`);
+  await expect(page.getByTestId('entry-receipts')).toBeVisible();
+  expect((await leaksOn(page, secrets)).length).toBeGreaterThan(0);
+
   await page.goto('vote/');
   await expect(page.getByTestId('vote-page')).toBeVisible();
-  await check();
+  expect(await leaksOn(page, secrets)).toEqual([]);
   await page.getByTestId('play-A').click();
-  await expect(page.locator('iframe').first()).toBeVisible();
-  await check();
-  const src = (await page.locator('iframe').first().getAttribute('src')) ?? '';
-  expect(src).toMatch(/\/play\/[a-z]+\//);
+  const frame = page.locator('iframe').first();
+  await expect(frame).toBeVisible();
+  expect(await leaksOn(page, secrets)).toEqual([]);
+  expect((await frame.getAttribute('src')) ?? '').toMatch(/\/play\/[a-z]+\//);
+  expect(await frame.getAttribute('sandbox')).not.toContain('allow-same-origin');
   await page.getByTestId('next-pair').click();
-  await check();
+  expect(await leaksOn(page, secrets)).toEqual([]);
+
+  // Positive control: injecting a real model name into the DOM is detected.
+  await page.evaluate((m) => document.body.append(` ${m} `), all[0]?.model ?? '');
+  expect((await leaksOn(page, secrets)).length).toBeGreaterThan(0);
+});
+
+test('entry game frame is sandboxed without same-origin access', async ({ page }) => {
+  const entry = (await fleet(page)).find((d) => d.status !== 'dnf');
+  await page.goto(`entry/${entry?.slug}/`);
+  const sandbox = await page.getByTestId('game-frame').getAttribute('sandbox');
+  expect(sandbox).toContain('allow-scripts');
+  expect(sandbox).not.toContain('allow-same-origin');
 });
 
 for (const [name, route] of [

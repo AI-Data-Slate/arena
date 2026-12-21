@@ -81,7 +81,7 @@ function playPanel(entry: VoteEntry, side: 'A' | 'B', base: string): HTMLElement
         title: `Game ${side}`,
         allow: 'fullscreen; autoplay; gamepad',
         allowfullscreen: '',
-        sandbox: 'allow-scripts allow-same-origin allow-pointer-lock',
+        sandbox: 'allow-scripts allow-pointer-lock',
       }),
     );
   };
