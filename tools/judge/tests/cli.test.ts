@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { existsSync, unlinkSync, writeFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { positiveInt, run } from '../src/cli';
 import { writeSyntheticBakeoff } from '../src/synthdisk';
@@ -53,6 +53,26 @@ describe('cli', () => {
     );
     expect(run(['codenames', '--bakeoff', root, '--codenames'])).toBe(1);
     expect(err.join('\n')).toContain('--codenames needs a file path');
+  });
+
+  it('--codenames applies to packets, ingest, rate and trust, with no judging/codenames.json', () => {
+    const root = tempDir();
+    writeSyntheticBakeoff(root, { n: 4, seed: 'cli-cn-all', floorCount: 1 });
+    const elsewhere = `${tempDir()}/private/codenames.json`;
+    writeJson(elsewhere, readJson<Record<string, string>>(paths(root).codenames));
+    unlinkSync(paths(root).codenames);
+    const flags = ['--bakeoff', root, '--codenames', elsewhere];
+
+    // Without the flag the default map is gone, so the commands cannot find codenames.
+    expect(run(['packets', '--bakeoff', root, '--force', '--no-frames'])).toBe(1);
+    expect(err.join('\n')).toContain('run codenames first');
+
+    // Recorded packets are kept (no --force), so the stored verdicts still match them.
+    expect(run(['packets', ...flags, '--no-frames', '--seed', 'x'])).toBe(0);
+    expect(run(['ingest', ...flags])).toBe(0);
+    expect(run(['rate', ...flags, '--bootstrap', '5', '--seed', 's'])).toBe(0);
+    expect(run(['trust', ...flags])).toBeLessThanOrEqual(1);
+    expect(existsSync(paths(root).codenames)).toBe(false);
   });
 
   it('exits 1 with a clear message on a stray argument', () => {

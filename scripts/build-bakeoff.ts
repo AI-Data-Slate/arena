@@ -59,14 +59,23 @@ export function slugToCodename(raw: Record<string, string>, slugs: string[]): Ma
 
 /** Gate results from a runner gates.json: { gates: { name: bool | { passed|pass: bool } } }. */
 export function normalizeGates(raw: unknown): Record<string, boolean> | undefined {
-  const source = (raw as { gates?: Record<string, unknown> } | null)?.gates;
+  const source = (raw as { gates?: unknown } | null)?.gates;
   if (!source || typeof source !== 'object') return undefined;
+  // The runner writes an array of { name, status, detail }; an object map is accepted too.
+  const pairs: [string, unknown][] = Array.isArray(source)
+    ? source
+        .filter((g) => g && typeof (g as { name?: unknown }).name === 'string')
+        .map((g) => [(g as { name: string }).name, g])
+    : Object.entries(source);
   const gates: Record<string, boolean> = {};
-  for (const [name, value] of Object.entries(source)) {
+  for (const [name, value] of pairs) {
     if (typeof value === 'boolean') gates[name] = value;
     else if (value && typeof value === 'object') {
-      const v = value as { passed?: unknown; pass?: unknown };
-      const flag = v.passed ?? v.pass;
+      const v = value as { passed?: unknown; pass?: unknown; status?: unknown };
+      const flag =
+        v.passed ??
+        v.pass ??
+        (v.status === 'pass' ? true : v.status === 'fail' ? false : undefined);
       if (typeof flag === 'boolean') gates[name] = flag;
     }
   }
