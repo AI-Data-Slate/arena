@@ -113,9 +113,11 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
           '[data-testid="record-row"] .row-link, [data-testid="record-row"] [data-label="Model"], [data-testid="record-row"] [data-label="Harness"]',
         ),
       ).filter((cell) => {
-        const style = getComputedStyle(cell);
-        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5;
-        return cell.getBoundingClientRect().height > line * 1.6;
+        // Count distinct text line boxes; cell height includes padding and thumbnails.
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const tops = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top / 4)));
+        return tops.size > 1;
       }).length,
   );
   expect(wrapped).toBe(0);
