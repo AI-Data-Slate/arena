@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fixture: unseeded</title>
+    <style>
+      body {
+        margin: 0;
+        background: #101828;
+        color: #e8eef9;
+        font-family: system-ui, sans-serif;
+      }
+      .block {
+        width: 240px;
+        height: 120px;
+        margin: 24px;
+        background: #e8a33d;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixture: unseeded</h1>
+    <div class="block"></div>
+    <script>
+      const query = new URLSearchParams(location.search);
+      const seed = query.get('seed') || 'x';
+      let state = { screen: 'title', turn: 0, over: false, winner: null };
+      window.__arena = { version: 1, title: 'Fixture', getState: () => ({ ...state }) };
+      let sum = 0;
+      for (const ch of seed) sum += ch.charCodeAt(0);
+
+      if (query.get('attract') === '1') {
+        state.screen = 'battle';
+        const timer = setInterval(() => {
+          state.turn += 1;
+          if (state.turn >= 5) {
+            clearInterval(timer);
+            state = {
+              screen: 'result',
+              turn: 5 + Math.floor(Math.random() * 1000),
+              over: true,
+              winner: Math.random() < 0.5 ? 'Red' : 'Blue',
+            };
+          }
+        }, 200);
+      }
+    </script>
+  </body>
+</html>

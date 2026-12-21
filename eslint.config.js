@@ -7,6 +7,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      '**/dist/**',
       'node_modules/**',
       'test-results/**',
       'playwright-report/**',
