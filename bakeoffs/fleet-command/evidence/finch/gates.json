@@ -1,0 +1,65 @@
+{
+  "entry": "finch",
+  "passed": true,
+  "gates": [
+    {
+      "name": "build",
+      "status": "pass",
+      "detail": "npm run build exited 0"
+    },
+    {
+      "name": "size",
+      "status": "pass",
+      "detail": "dist is 2.22 MB (limit 15 MB)"
+    },
+    {
+      "name": "loads",
+      "status": "pass",
+      "detail": "painted content after 775 ms"
+    },
+    {
+      "name": "hook",
+      "status": "pass",
+      "detail": "window.__arena has the expected shape"
+    },
+    {
+      "name": "offline",
+      "status": "pass",
+      "detail": "no request left the page origin"
+    },
+    {
+      "name": "clean",
+      "status": "pass",
+      "detail": "no errors in 180 s of attract"
+    },
+    {
+      "name": "attract",
+      "status": "pass",
+      "detail": "over after 67 s, winner Cinder Compact"
+    },
+    {
+      "name": "seeded",
+      "status": "pass",
+      "detail": "both runs ended turn 0, winner Cinder Compact"
+    }
+  ],
+  "measurements": {
+    "attractFps": 42.2,
+    "timeToFirstPaintMs": 172,
+    "horizontalScroll390": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0
+    },
+    "sound": {
+      "audioContextCreated": false,
+      "soundStarted": false
+    }
+  },
+  "limits": {
+    "maxDistBytes": 15728640,
+    "loadTimeoutMs": 5000,
+    "cleanMs": 180000,
+    "attractTimeoutMs": 600000
+  }
+}
