@@ -1,0 +1,21 @@
+{
+  "title": "Ember Lanes",
+  "slug": "fleet-qwen",
+  "family": "fleet-command",
+  "model": "Qwen4-35B (local)",
+  "harness": "Hermes Agent 1.0.8 (headless)",
+  "route": "local-pool/local-qwen4",
+  "date": "2026-12-21",
+  "prompt_ref": "bakeoffs/fleet-command/BRIEF.md",
+  "effort": "ultra",
+  "receipts": {
+    "wall_minutes": 41.5,
+    "tokens_in": 2885960,
+    "tokens_out": 80824,
+    "cost_usd": 0,
+    "transcript_ref": "bakeoffs/fleet-command/transcripts/qwen.md",
+    "nudges": []
+  },
+  "scores": {},
+  "tags": ["bakeoff:fleet-command"]
+}
