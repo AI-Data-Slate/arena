@@ -59,45 +59,45 @@ The session made 78 tool calls (arguments truncated to 220 characters; home path
 37. `patch` {"new_string": "// Ember Lanes — game controller: screens, input, turn flow, attract mode.\nimport './style.css';\nimport {", "old_string": "// Ember Lanes — game controller: screens, input, turn flow, attract mode.\nimp
 38. `terminal` {"command": "export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH; cd demos/fleet-qwen && npm run build 2>&1 | tail -8"}
 39. `terminal` {"command": "ls -la dist/assets; grep -c \"EMBER LANES\" dist/assets/*.js; head -3 dist/index.html"}
-40. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && ls -la dist dist/assets && grep -c \"EMBER LANES\" dist/assets/*.js"}
-41. `terminal` {"command": "cd ~$ROOM && find demos -type f | sort && echo --- && cat demos/fleet-qwen/index.html"}
-42. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && mv -f demos/fleet-qwen/src/*.ts demos/fleet-qwen/src/*.css src/ && rm -rf demos && ls src && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-li
-43. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
+40. `terminal` {"command": "cd <room>/demos/fleet-qwen && ls -la dist dist/assets && grep -c \"EMBER LANES\" dist/assets/*.js"}
+41. `terminal` {"command": "cd <room> && find demos -type f | sort && echo --- && cat demos/fleet-qwen/index.html"}
+42. `terminal` {"command": "cd <room>/demos/fleet-qwen && mv -f demos/fleet-qwen/src/*.ts demos/fleet-qwen/src/*.css src/ && rm -rf demos && ls src && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-li
+43. `terminal` {"command": "cd <room>/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
 44. `read_file` {"path": "demos/fleet-qwen/src/main.ts", "limit": 70, "offset": 455}
-45. `read_file` {"path": "~$ROOM/demos/fleet-qwen/src/main.ts", "offset": 440, "limit": 100}
+45. `read_file` {"path": "<room>/demos/fleet-qwen/src/main.ts", "offset": 440, "limit": 100}
 46. `patch` {"new_string": "  if (moverIds.length) {\n    for (const id of moverIds) {\n      const ord = game.orders.get(id)!;\n      const ship = game.battle!.ships.find((s) => s.id === id);\n      if (ship && ship.alive && ord.st
-47. `patch` {"new_string": "function withOrderPos(ship: Ship, ord: { q: number; r: number; heading: number }): Ship {", "old_string": "function withOrderPos(ship: Ship, ord: ShipOrder): Ship {", "path": "~$ROOM/demos/fleet-qwen/src/
-48. `patch` {"new_string": "  (panel.querySelector('#howto-close') as HTMLElement).onclick = () => {", "old_string": "  panel.querySelector('#howto-close')!.onclick = () => {", "path": "~$ROOM/demos/fleet-qwen/src/main.ts"}
-49. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
-50. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && node ../../tools/capture/bin/shot.mjs 2>&1 | tail -30", "timeout": 420}
+47. `patch` {"new_string": "function withOrderPos(ship: Ship, ord: { q: number; r: number; heading: number }): Ship {", "old_string": "function withOrderPos(ship: Ship, ord: ShipOrder): Ship {", "path": "<room>/demos/fleet-qwen/src/
+48. `patch` {"new_string": "  (panel.querySelector('#howto-close') as HTMLElement).onclick = () => {", "old_string": "  panel.querySelector('#howto-close')!.onclick = () => {", "path": "<room>/demos/fleet-qwen/src/main.ts"}
+49. `terminal` {"command": "cd <room>/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
+50. `terminal` {"command": "cd <room>/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && node ../../tools/capture/bin/shot.mjs 2>&1 | tail -30", "timeout": 420}
 51. `tool_search` {"queries": ["vision analyze image screenshot", "image view"]}
 52. `write_file` {"content": "// Headless verification for Ember Lanes: screens, input flow, attract mode, console cleanliness.\nimport { chromium } from 'playwright';\nimport http from 'node:http';\nimport fs from 'node:fs';\nimport pat
 53. `patch` {"new_string": "const dist = process.env.DIST || path.resolve('demos/fleet-qwen/dist');", "old_string": "const dist = path.resolve('demos/fleet-qwen/dist');", "path": "~/.hermes/profiles/arena-qwen-room/cache/scratch/ver
-54. `terminal` {"command": "ls ~$ROOM/node_modules/playwright/ 2>/dev/null | head; ls ~/.cache/ms-playwright 2>/dev/null || ls ~/.hermes/tools 2>/dev/null | head"}
-55. `patch` {"new_string": "import { chromium } from '~$ROOM/node_modules/playwright/index.mjs';", "old_string": "import { chromium } from 'playwright';", "path": "~/.hermes/profiles/arena-qwen-room/cache/scratch/verify-ember.mjs"}
-56. `terminal` {"command": "cd ~/.hermes/profiles/arena-qwen-room/cache/scratch && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && DIST=~$ROOM/demos/fleet-qwen/dist node verify-e
-57. `search_files` {"pattern": "\\.arc\\(", "path": "~$ROOM/demos/fleet-qwen/src/render.ts"}
-58. `read_file` {"path": "~$ROOM/demos/fleet-qwen/src/render.ts", "offset": 770, "limit": 100}
+54. `terminal` {"command": "ls <room>/node_modules/playwright/ 2>/dev/null | head; ls ~/.cache/ms-playwright 2>/dev/null || ls ~/.hermes/tools 2>/dev/null | head"}
+55. `patch` {"new_string": "import { chromium } from '<room>/node_modules/playwright/index.mjs';", "old_string": "import { chromium } from 'playwright';", "path": "~/.hermes/profiles/arena-qwen-room/cache/scratch/verify-ember.mjs"}
+56. `terminal` {"command": "cd ~/.hermes/profiles/arena-qwen-room/cache/scratch && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && DIST=<room>/demos/fleet-qwen/dist node verify-e
+57. `search_files` {"pattern": "\\.arc\\(", "path": "<room>/demos/fleet-qwen/src/render.ts"}
+58. `read_file` {"path": "<room>/demos/fleet-qwen/src/render.ts", "offset": 770, "limit": 100}
 59. `patch` {"new_string": "      const pop = Math.min(1, local / 0.18);\n      const size = Math.max(0, 15 * s * (0.6 + 0.4 * pop) * (local > 1.2 ? 1 - (local - 1.2) / 0.4 : 1));\n      if (size < 0.5) continue;", "old_string": "  
-60. `search_files` {"pattern": "stars|drawStars|starfield", "path": "~$ROOM/demos/fleet-qwen/src/render.ts"}
-61. `read_file` {"path": "~$ROOM/demos/fleet-qwen/src/render.ts", "offset": 225, "limit": 55}
+60. `search_files` {"pattern": "stars|drawStars|starfield", "path": "<room>/demos/fleet-qwen/src/render.ts"}
+61. `read_file` {"path": "<room>/demos/fleet-qwen/src/render.ts", "offset": 225, "limit": 55}
 62. `patch` {"new_string": "    ctx.globalAlpha = 1;\n\n    // nebula drift — richer backdrop when no battle is on the table\n    if (!b) {\n      const blobs = [\n        { x: 0.22 * w, y: 0.3 * h, r: 0.5 * Math.min(w, h), c: '46,1
-63. `read_file` {"path": "~$ROOM/bakeoffs/fleet-command/HARNESS.md"}
+63. `read_file` {"path": "<room>/bakeoffs/fleet-command/HARNESS.md"}
 64. `patch` {"new_string": "        ctx.fillRect(0, 0, w, h);\n      }\n    }\n\n    if (this.shake > 0.2) {\n      ctx.translate((Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake);", "old_string": "        ctx.
 65. `patch` {"new_string": "  hook._state = {\n    screen: game.screen,\n    turn: (game.screen === 'battle' || game.screen === 'result') && game.battle ? game.battle.round : 0,\n    over: game.screen === 'result' || (game.battle?.o
-66. `search_files` {"pattern": "\"gates\"", "path": "~$ROOM/package.json"}
-67. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
+66. `search_files` {"pattern": "\"gates\"", "path": "<room>/package.json"}
+67. `terminal` {"command": "cd <room>/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && ../../node_modules/.bin/tsc --noEmit --target es2022 --module esnext --m
 68. `write_file` {"content": "# Ember Lanes\n\nA turn-based tabletop space fleet duel you play in the browser. Two fleets of heavy ships —\nthe shielded **Verdance Compact** and the armour-heavy **Meridian League** — fight over three\nre
-69. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && cat entry.json package.json"}
-70. `terminal` {"command": "cd ~$ROOM && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && npm run gates -- fleet-qwen", "background": true, "notify": true}
-71. `terminal` {"command": "ls -la ~$ROOM/demos/fleet-qwen/shots 2>/dev/null; du -sh ~$ROOM/demos/fleet-qwen/dist"}
+69. `terminal` {"command": "cd <room>/demos/fleet-qwen && cat entry.json package.json"}
+70. `terminal` {"command": "cd <room> && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && npm run gates -- fleet-qwen", "background": true, "notify": true}
+71. `terminal` {"command": "ls -la <room>/demos/fleet-qwen/shots 2>/dev/null; du -sh <room>/demos/fleet-qwen/dist"}
 72. `terminal` {"command": "sleep 240; echo waited", "timeout": 300}
 73. `terminal` {"command": "sleep 300; echo done-waiting", "timeout": 360}
 74. `tool_describe` {"names": ["process_manage"]}
 75. `process_manage` {"action": "wait", "session_id": "proc_da7f54da8380", "timeout": 580}
-76. `terminal` {"command": "cd ~$ROOM/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && npm run shot 2>&1 | tail -3 && ls -la shots", "timeout": 300}
-77. `terminal` {"command": "cd ~$ROOM && git status --short | head -20 && cat .gitignore 2>/dev/null | head -20"}
-78. `terminal` {"command": "cd ~$ROOM && git add demos/fleet-qwen/package.json demos/fleet-qwen/vite.config.ts demos/fleet-qwen/entry.json demos/fleet-qwen/index.html demos/fleet-qwen/README.md demos/fleet-qwen/src && git status --shor
+76. `terminal` {"command": "cd <room>/demos/fleet-qwen && export PATH=~/.hermes/tools/node-26.15.1-linux-x64/bin:~/.hermes/tools/npm-12.2.2-linux-x64/bin:$PATH && npm run shot 2>&1 | tail -3 && ls -la shots", "timeout": 300}
+77. `terminal` {"command": "cd <room> && git status --short | head -20 && cat .gitignore 2>/dev/null | head -20"}
+78. `terminal` {"command": "cd <room> && git add demos/fleet-qwen/package.json demos/fleet-qwen/vite.config.ts demos/fleet-qwen/entry.json demos/fleet-qwen/index.html demos/fleet-qwen/README.md demos/fleet-qwen/src && git status --shor
 
 ### Final message
 
@@ -113,3 +113,13 @@ Done. **Ember Lanes** is complete, verified, and committed.
 - README.md written; source committed as `e85d1d5` (dist/shots left as build artifacts).
 
 One honest caveat: I have no vision tool in this environment, so I verified the visuals programmatically (canvas pixel statistics, gate paints) rather than by eye — the screenshots are in `demos/fleet-qwen/shots/` if you want to look.
+
+## Runner gate result (`npm run gates -- fleet-qwen`, run by the runner on lane-box via `skrun` from the PR branch checkout)
+
+ALL GATES PASSED: build, size (0.06 MB), loads (362 ms), hook, offline, clean (no errors in 180 s of attract), attract (over after 70 s, winner verdance), seeded (both runs ended turn 9, winner verdance). Reported, not gated: attract fps 60.3, first paint 64 ms, horizontal scroll 0px at 390x844, sound none.
+
+## Runner notes
+
+- Room location: the session ran on the control-plane machine, not lane-box, because the local Qwen pool is served there. This deviates from RUNNER.md §1 and is recorded here.
+- Room path scrubbing: the room path appears as `<room>` in the step log. The Hermes profile path `~/.hermes/profiles/arena-qwen-room/...` is left visible; steps 53 to 56 wrote a scratch test script (`verify-ember.mjs`) there, outside the room. It is not part of the entry.
+- The "ended on its own" claim in the header comes from the contestant harness exit code 0 at 11:36:04Z; the `timeout` wrapper did not fire (41.5 min of 60).
