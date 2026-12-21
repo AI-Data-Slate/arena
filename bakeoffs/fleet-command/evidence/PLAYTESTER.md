@@ -69,14 +69,14 @@ Wall clock is from the start of the playtester process to its exit (measured by 
 | siskin   |         15.2 |       0 |                11 |    0 |
 | sturgeon |         15.0 |       0 |                12 |    0 |
 
-The six codenames cover the five contestant exhibits in `demos/` on main (`fleet-*` with a
-`transcripts/` file, excluding `fleet-reference`) plus the legacy anchor. Five of the six
-therefore map one-to-one onto those five exhibits; the sixth is the legacy anchor (sturgeon),
-which has no exhibit in `demos/` by design. finch is one of the five: its contestant PR landed on
-main after the V2-6 capture pass had started, so its gates, capture and playtest evidence are
-added here rather than in V2-6. Which slug each codename stands for stays in the private
-mapping, by design, so it cannot be shown in this file; the counts above are what the repo lets
-a reader check.
+The six codenames are the five contestant exhibits in `demos/` on main (`fleet-*` with a
+`transcripts/` file, excluding `fleet-reference`) plus the legacy anchor sturgeon, which has no
+exhibit in `demos/` by design. So barbel, finch, otter, petrel and siskin map one-to-one onto
+the five exhibits. finch is one of those five: its exhibit was not yet merged when the V2-6
+evidence pass (#20) started, so its gates, capture and playtest evidence are added here rather
+than in V2-6. Which slug each codename stands for stays in the private mapping, by design, so
+it cannot be shown in this file; the counts above are a counting argument the repo lets a
+reader check, not a lookup.
 
 No session played under 12 minutes, so there were no shortfall re-runs.
 
