@@ -80,7 +80,7 @@ describe('fleet-reference against the real tools', { timeout: 300_000 }, () => {
       { cwd: entry, encoding: 'utf8' },
     );
     expect(result.status, result.stdout + result.stderr).toBe(0);
-    for (const file of ['title', 'attract-10s', 'attract-60s', 'mobile']) {
+    for (const file of ['title', 'attract-2s', 'attract-4s', 'mobile']) {
       const head = (await readFile(path.join(entry, 'shots', `${file}.png`))).subarray(0, 4);
       expect(head.equals(PNG), file).toBe(true);
     }
