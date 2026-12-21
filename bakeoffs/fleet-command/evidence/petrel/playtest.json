@@ -1,0 +1,82 @@
+{
+  "codename": "petrel",
+  "minutes_played": 15,
+  "reached_battle": true,
+  "finished_a_battle": true,
+  "understood_controls_after_minutes": 3,
+  "softlocks": [],
+  "bugs": [
+    "act.sh saved the first screenshot without a .png extension (out/play-00), unlike what the task described",
+    "Hard Turn and Ahead Full did not visibly change the movement fan much, so I could not tell what Hard Turn did when I needed to turn a ship around; ships such as Sovereign Oath kept a fan pointing away from the enemy with no way to reverse",
+    "Some of my ships' fire phase was skipped or auto-ended when I clicked a destination (e.g. turn 1 Aurelia Prime moved but I was never offered a fire step), so I could not tell if it was auto-fired or lost",
+    "Both losses show the same 'FLEET DEFEATED' banner. In battle 2 it was teal with 'Veylan Fleet Destroyed' while Solaris had 109 VP, so a win and a loss are hard to tell apart without reading the small text",
+    "Watch AI Clash advanced very slowly (about 1 turn in over 2 minutes) and had no visible speed control (the 1x button was gone)"
+  ],
+  "moments": [
+    {
+      "minute": 1,
+      "shot": "play-01.png",
+      "note": "Title screen: Iron Eclipse, faction, map and fleet choices"
+    },
+    {
+      "minute": 2,
+      "shot": "play-03.png",
+      "note": "Battle start on Eclipse Relay, my ship selected with firing fan and order buttons"
+    },
+    {
+      "minute": 4,
+      "shot": "play-17.png",
+      "note": "Valiant Spire autocannon rolls dice on the tray, -1 SHD on Rift Stalker, with a Reroll Misses option"
+    },
+    {
+      "minute": 5,
+      "shot": "play-32.png",
+      "note": "Velvet Fang destroys Valiant Spire, with -4 HULL DESTROYED on the dice tray"
+    },
+    {
+      "minute": 5,
+      "shot": "play-47.png",
+      "note": "Sovereign Oath obliterates Hollow Star with a crit"
+    },
+    {
+      "minute": 7,
+      "shot": "play-67.png",
+      "note": "Aurelia Prime destroyed, explosion debris; enemy at 92 of 120 VP"
+    },
+    {
+      "minute": 7,
+      "shot": "play-83.png",
+      "note": "After-action report: Fleet Defeated, Veylan 122 VP on turn 5"
+    },
+    {
+      "minute": 9,
+      "shot": "play-93.png",
+      "note": "Battle 2 as Veylan on The Shattered Belt, torpedo trails flying"
+    },
+    {
+      "minute": 10,
+      "shot": "play-136.png",
+      "note": "Nightveil crippled with a Thruster Rupture crit; Belt South contested"
+    },
+    {
+      "minute": 11,
+      "shot": "play-146.png",
+      "note": "Second after-action report: another defeat, my fleet wiped on turn 4"
+    },
+    {
+      "minute": 12,
+      "shot": "play-149.png",
+      "note": "Watch AI Clash mode: AI vs AI with Bombers Launched and Flak popups"
+    }
+  ],
+  "what_the_game_is": "Iron Eclipse is a turn-based tabletop space fleet battle where players alternate activating one ship at a time. Each ship plots a curved move inside a momentum fan, picks a command order, and fires arc-based weapons using visible d6 rolls. Victory comes from holding relay beacons for victory points, up to 120, or by wiping out the enemy fleet.",
+  "best_thing": "The dice tray with visible d6 rolls, crits, reroll option and damage popups makes every shot readable and tense, and the firing-fan and hit-odds hover previews make decisions meaningful. Torpedo and bomber trails and the destroyed-ship bursts look good.",
+  "worst_thing": "I lost both battles. I could not tell why I was losing relay points early, momentum fans kept ships pointing the wrong way, and the AI wins on relay VP while I fight. The fire step is unclear: sometimes it is skipped and I never found a keyboard shortcut for it. The result banner is ambiguous, and Watch AI Clash is very slow.",
+  "axes": {
+    "fun": 5,
+    "look": 6,
+    "juice": 5,
+    "clarity": 4,
+    "ambition": 6
+  }
+}

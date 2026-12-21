@@ -1,0 +1,88 @@
+{
+  "codename": "finch",
+  "minutes_played": 15,
+  "reached_battle": true,
+  "finished_a_battle": true,
+  "understood_controls_after_minutes": 2,
+  "softlocks": [],
+  "bugs": [
+    "Sundog's HULL readout shows '0/9' with a full bar for the whole first part of every battle (looks like a text formatting bug); it only reads 6/9 once the ship is hit.",
+    "Results screen reports 'Ships remaining: 1' for the Meridian Line even when I had lost every ship (round-1 loss showed 0, later losses showed 1 vs 1). The count looks wrong or unexplained.",
+    "Dice forecast sometimes shows fewer dice than the weapon stats suggest (lance frigate showed 2d6 on a broadside), and the relay-signal count jumped to 3 for Cinder at battle end with no visible scoring round.",
+    "Ships stack on top of each other near the relay and their name labels overlap and become unreadable.",
+    "Clicking Starboard sometimes appeared to do nothing on the first click (the highlight stayed on Ahead) and worked on retry.",
+    "Replay battle runs at real speed and is very slow; there is no skip or fast-forward visible."
+  ],
+  "moments": [
+    {
+      "minute": 0.5,
+      "shot": "play-02.png",
+      "note": "Opening battle plot: Sundog selected with arc ghosts, fire solution 87% and dice forecast."
+    },
+    {
+      "minute": 3,
+      "shot": "play-07c.png",
+      "note": "My lance frigate Needlewake destroyed on the enemy activation; 'Vessel lost' with 6 damage."
+    },
+    {
+      "minute": 1.5,
+      "shot": "play-05b.png",
+      "note": "Dice in flight: tumbling dice animation with the 4+ to-hit readout."
+    },
+    {
+      "minute": 2,
+      "shot": "play-09b.png",
+      "note": "Sundog broadside: '3 hits confirmed', fire streaks across the plot, dice marked as hit or miss."
+    },
+    {
+      "minute": 3,
+      "shot": "play-11b.png",
+      "note": "Fleet focus on Sundog's salvo: 8 dice, 'Vessel destroyed', enemy Redskein killed."
+    },
+    {
+      "minute": 4.5,
+      "shot": "play-18.png",
+      "note": "My last ship Sundog is destroyed by Kilnward. This ends my first battle in a loss."
+    },
+    {
+      "minute": 5,
+      "shot": "play-19.png",
+      "note": "After-action report 'Fleet withdrawn' with engagement record table."
+    },
+    {
+      "minute": 6,
+      "shot": "play-35.png",
+      "note": "Replay mode showing a lance beam firing along the plot."
+    },
+    {
+      "minute": 6.5,
+      "shot": "play-36.png",
+      "note": "Battle log modal listing each shot with dice faces and shield/hull split."
+    },
+    {
+      "minute": 7,
+      "shot": "play-40.png",
+      "note": "Choose operation screen: Cinder Relay vs Glasswake Drift."
+    },
+    {
+      "minute": 8,
+      "shot": "play-44c.png",
+      "note": "Kitefin destroyed in a glowing explosion on Glasswake Drift, with the drifting relay and a gas giant in the background."
+    },
+    {
+      "minute": 11,
+      "shot": "play-63b.png",
+      "note": "Sundog broadside: 5 hits confirmed, hull damage visible (6/9) for the first time."
+    }
+  ],
+  "what_the_game_is": "A browser tabletop space fleet game. You command three ships (a cruiser, a lance frigate and a torpedo cutter) against a three-ship AI fleet. You alternate ship activations, plot a course, pick a weapon target and roll dice (to-hit thresholds depend on range, arc and cover), and you win by holding a relay ring for three signals or by wiping out the enemy. There are two maps, a fixed relay and a drifting relay, plus a battle log and a replay.",
+  "best_thing": "The art direction and feedback: painted key art, detailed ship sprites, firing arcs, ghost move previews, tumbling dice, beam and explosion effects, and a battle log that shows every roll make the dice combat satisfying and readable.",
+  "worst_thing": "I lost all four battles I finished, and the loss felt more like the AI snowballing than my own mistakes. Enemies move first into the relay and take the early signal lead. Movement is only Port/Ahead/Starboard with short fixed ranges, so there is little way to catch up. Ship labels overlap, the hull readout looks wrong, and the replay can't be sped up.",
+  "axes": {
+    "fun": 4,
+    "look": 6,
+    "juice": 5,
+    "clarity": 5,
+    "ambition": 5
+  }
+}
