@@ -33,6 +33,17 @@ describe('gate fixtures', () => {
     expect(report.measurements.horizontalScroll390).not.toBeNull();
   });
 
+  it.concurrent(
+    'a looping attract with short result windows passes every gate',
+    { timeout: 60_000 },
+    async () => {
+      const report = await run('loops');
+      expect(report.gates.map((g) => `${g.name}:${g.status}`)).toEqual(
+        GATE_NAMES.map((name) => `${name}:pass`),
+      );
+    },
+  );
+
   for (const [name, gate, skipped] of broken) {
     it.concurrent(`${name} fails ${gate} and nothing else`, { timeout: 60_000 }, async () => {
       const report = await run(name);

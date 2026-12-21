@@ -264,7 +264,7 @@ async function browserGates(ctx: Ctx): Promise<void> {
   const [a, b] = await Promise.all([
     attractRun({ ctx, url: attractUrl, errors, observeMs: limits.cleanMs, measure: true, hookOk }),
     hookOk
-      ? attractRun({ ctx, url: attractUrl, errors: [], observeMs: 0, measure: false, hookOk })
+      ? attractRun({ ctx, url: attractUrl, errors, observeMs: 0, measure: false, hookOk })
       : Promise.resolve<RunOutcome>({ end: null }),
   ]);
 
@@ -313,6 +313,28 @@ async function browserGates(ctx: Ctx): Promise<void> {
   );
 }
 
+const OVER_RECORDER = `(() => {
+  const timer = setInterval(() => {
+    try {
+      const s = window.__arena && window.__arena.getState && window.__arena.getState();
+      if (s && s.over) {
+        window.__gateOver = { over: true, winner: s.winner, turn: s.turn };
+        clearInterval(timer);
+      }
+    } catch (_) {}
+  }, 50);
+})();`;
+
+async function readLatchedOver(page: Page): Promise<ArenaState | null> {
+  try {
+    return await page.evaluate<ArenaState | null>(
+      () => (window as unknown as { __gateOver?: ArenaState }).__gateOver ?? null,
+    );
+  } catch {
+    return null;
+  }
+}
+
 interface RunOutcome {
   end: { winner: string | null; turn: number; afterMs: number } | null;
   fps?: number | null;
@@ -337,6 +359,9 @@ async function attractRun(args: RunArgs): Promise<RunOutcome> {
   const context = await newContext(ctx.browser, ctx.guard, DESKTOP);
   const page: Page = await context.newPage();
   watchErrors(page, errors);
+  // An in-page recorder latches the first `over` state, so an entry whose attract mode loops
+  // (result shown ~5 s, then a new battle) is still caught even if the host poll stalls.
+  await page.addInitScript(OVER_RECORDER);
   const t0 = Date.now();
   let end: RunOutcome['end'] = null;
   let fps: number | null = null;
@@ -348,7 +373,8 @@ async function attractRun(args: RunArgs): Promise<RunOutcome> {
     for (;;) {
       const elapsed = Date.now() - t0;
       if (hookOk && !end) {
-        const state: ArenaState | null = await readState(page);
+        const latched = await readLatchedOver(page);
+        const state: ArenaState | null = latched ?? (await readState(page));
         if (state?.over) end = { winner: state.winner, turn: state.turn, afterMs: elapsed };
       }
       const done = hookOk ? end !== null : false;

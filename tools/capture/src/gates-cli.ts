@@ -56,6 +56,8 @@ async function main(): Promise<number> {
   const entry = values.static
     ? { dir: path.resolve(values.static), slug: path.basename(path.resolve(values.static)) }
     : await resolveEntry(positionals[0]!);
+  if (values.codename !== undefined && !/^[a-z0-9][a-z0-9-]*$/i.test(values.codename))
+    throw new Error('--codename may contain only letters, digits and hyphens');
   const label = values.codename ?? entry.slug;
   const limits = {
     ...secondsFlag('cleanMs', values['clean-seconds']),

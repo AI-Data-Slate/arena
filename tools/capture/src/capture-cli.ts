@@ -32,6 +32,8 @@ async function main(): Promise<number> {
   }
   const entry = await resolveEntry(positionals[0]!);
   // The codename names the evidence set; the slug is only read here and never written out.
+  if (values.codename !== undefined && !/^[a-z0-9][a-z0-9-]*$/i.test(values.codename))
+    throw new Error('--codename may contain only letters, digits and hyphens');
   const label = values.codename ?? entry.slug;
   if (!values['skip-build']) {
     console.error(`[capture] building ${label}...`);

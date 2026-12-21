@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { MOBILE, OriginGuard, entryUrl, launch, newContext, sleep } from './browser.js';
+import { MOBILE, OriginGuard, entryUrl, launch, newContext, readState, sleep } from './browser.js';
 import { runBuild, fileExists } from './build.js';
 import { VIDEO_SIZE } from './capture.js';
 import { serveStatic } from './server.js';
@@ -17,6 +17,10 @@ async function main(): Promise<number> {
   });
   const early = Number(values['early-seconds']);
   const late = Number(values['late-seconds']);
+  if (!Number.isFinite(early) || !Number.isFinite(late) || early < 0 || late < early)
+    throw new Error('--early-seconds and --late-seconds must be numbers with late >= early');
+  const earlyName = `attract-${early}s.png`;
+  const lateName = `attract-${late}s.png`;
   const entryDir = process.cwd();
   if (!(await fileExists(path.join(entryDir, 'package.json')))) {
     throw new Error('run this from an entry directory (one with a package.json)');
@@ -52,14 +56,17 @@ async function main(): Promise<number> {
     await phone.screenshot({ path: path.join(shots, 'mobile.png') });
 
     await sleep(Math.max(0, t0 + early * 1000 - Date.now()));
-    await attract.screenshot({ path: path.join(shots, 'attract-10s.png') });
+    const state = await readState(attract);
+    if (!state || state.screen === 'title')
+      console.error(`[shot] warning: attract is still on the title screen at ${early} s`);
+    await attract.screenshot({ path: path.join(shots, earlyName) });
     await sleep(Math.max(0, t0 + late * 1000 - Date.now()));
-    await attract.screenshot({ path: path.join(shots, 'attract-60s.png') });
+    await attract.screenshot({ path: path.join(shots, lateName) });
   } finally {
     await browser.close();
     await server.close();
   }
-  console.log(`saved title.png, attract-10s.png, attract-60s.png and mobile.png in ${shots}`);
+  console.log(`saved title.png, ${earlyName}, ${lateName} and mobile.png in ${shots}`);
   return 0;
 }
 
