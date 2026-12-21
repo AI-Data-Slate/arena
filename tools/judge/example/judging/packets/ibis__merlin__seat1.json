@@ -62,8 +62,7 @@
         "clean": true,
         "attract": true,
         "seeded": true
-      },
-      "anchor": false
+      }
     },
     "B": {
       "codename": "merlin",
@@ -122,8 +121,7 @@
         "clean": true,
         "attract": true,
         "seeded": true
-      },
-      "anchor": false
+      }
     }
   }
 }

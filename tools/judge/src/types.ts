@@ -68,7 +68,6 @@ export interface PacketSide {
   playtestShots: string[];
   playtest: unknown;
   gates: Record<string, boolean | null>;
-  anchor: boolean;
 }
 
 export interface Packet {

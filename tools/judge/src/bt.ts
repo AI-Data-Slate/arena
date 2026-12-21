@@ -78,9 +78,12 @@ export interface Interval {
 
 /** Point fit plus a 95% percentile interval from `resamples` bootstrap resamples of the games. */
 export function fitWithInterval(n: number, games: Game[], rng: Rng, resamples = 1000): Interval[] {
+  if (!Number.isInteger(resamples) || resamples < 0) {
+    throw new Error(`resamples must be a whole number of 0 or more, got ${resamples}`);
+  }
   const base = fitBT(buildWins(n, games));
   const point = base.map(toRating);
-  if (games.length === 0 || resamples <= 0) {
+  if (games.length === 0 || resamples === 0) {
     return point.map((r) => ({ rating: r, low: r, high: r }));
   }
   const draws: number[][] = Array.from({ length: n }, () => []);

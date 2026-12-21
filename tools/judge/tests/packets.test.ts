@@ -2,9 +2,9 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { assignCodenames, runCodenames } from '../src/entries';
-import { runPackets } from '../src/packets';
+import { findLeaks, runPackets } from '../src/packets';
 import { writeSyntheticBakeoff } from '../src/synthdisk';
-import { type Packet } from '../src/types';
+import { type Entry, type Packet } from '../src/types';
 import { paths, readJson, writeJson } from '../src/util';
 import { tempDir } from './helpers';
 
@@ -87,17 +87,65 @@ describe('packets', () => {
     }
   });
 
-  it('refuses to write a packet when evidence leaks an entry name', () => {
+  function leakInto(seed: string, edit: (pt: Record<string, unknown>, e: Entry) => void) {
     const dir = tempDir();
-    const s = writeSyntheticBakeoff(dir, { n: 4, seed: 'leak', floorCount: 1 });
+    const s = writeSyntheticBakeoff(dir, { n: 4, seed, floorCount: 1 });
     const cn = s.codenames[s.entries[0].slug];
     const file = join(paths(dir).evidence, cn, 'playtest.json');
     const pt = readJson<Record<string, unknown>>(file);
-    pt.best_thing = `reminds me of ${s.entries[0].model}`;
+    edit(pt, s.entries[0]);
     writeFileSync(file, JSON.stringify(pt));
-    expect(() => runPackets(paths(dir), { seed: 'x', force: true, frames: false })).toThrow(
-      /blindness/,
-    );
+    return { dir, s };
+  }
+
+  it('blocks packets whose evidence leaks an entry name, and reports them without aborting', () => {
+    const { dir, s } = leakInto('leak', (pt, e) => {
+      pt.best_thing = `reminds me of ${e.model}`;
+    });
+    const run = runPackets(paths(dir), { seed: 'x', force: true, frames: false });
+    expect(run.blocked.length).toBeGreaterThan(0);
+    expect(run.blocked.every((b) => b.leaks.includes(s.entries[0].model as string))).toBe(true);
+    // pairs that do not involve the leaking entry are still written
+    expect(run.written.length).toBeGreaterThan(0);
+  });
+
+  it('catches a leak in a nested playtest value, not just a top-level string', () => {
+    const { dir, s } = leakInto('leak-nested', (pt, e) => {
+      pt.notes = { deep: [`built by ${e.harness}`] };
+    });
+    const run = runPackets(paths(dir), { seed: 'x', force: true, frames: false });
+    expect(run.blocked.some((b) => b.leaks.includes(s.entries[0].harness as string))).toBe(true);
+  });
+
+  it('matches whole tokens: a short name inside an ordinary word is not a leak', () => {
+    const entries = [{ slug: 'ern', model: 'dace' }] as Entry[];
+    expect(findLeaks('I concern myself with how they decide', entries)).toEqual([]);
+    expect(findLeaks('Reminds me of ERN, honestly', entries)).toEqual(['ern']);
+    expect(findLeaks('dace-style combat', entries)).toEqual(['dace']);
+    expect(findLeaks('a.b', [{ slug: 'a.b' }] as Entry[])).toEqual(['a.b']);
+    expect(findLeaks('axb', [{ slug: 'a.b' }] as Entry[])).toEqual([]);
+  });
+
+  it('does not abort packet generation when a slug is a substring of the fixed prompt', () => {
+    const dir = tempDir();
+    const s = writeSyntheticBakeoff(dir, { n: 3, seed: 'short', floorCount: 1 });
+    const entries = readJson<Entry[]>(paths(dir).entries);
+    entries[0].slug = 'ern';
+    entries[0].model = 'cis';
+    writeJson(paths(dir).entries, entries);
+    const codenames = readJson<Record<string, string>>(paths(dir).codenames);
+    codenames.ern = codenames[s.entries[0].slug];
+    delete codenames[s.entries[0].slug];
+    writeJson(paths(dir).codenames, codenames);
+    const run = runPackets(paths(dir), { seed: 'x', force: true, frames: false });
+    expect(run.blocked).toEqual([]);
+    expect(run.written.length).toBeGreaterThan(0);
+  });
+
+  it('does not write the anchor flag into packets', () => {
+    for (const { text } of readPackets(p.packets).filter((x) => x.name.endsWith('.json'))) {
+      expect(text).not.toContain('"anchor"');
+    }
   });
 
   it('keeps existing packets unless forced, so recorded orders stay valid', () => {

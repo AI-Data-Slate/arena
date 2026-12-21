@@ -44,7 +44,7 @@ Do not guess who built an entry. \`reason\` is at most 80 words, about what is o
 
 Return one JSON object and nothing else. Copy \`pair\` and \`order\` from the packet; \`order\`
 is the packet's recorded side order, \`["<A codename>", "<B codename>"]\`. Add \`seat\` from the
-packet. Save it as \`judging/verdicts/<pair>__<judge id>.json\`.
+packet. Save it as \`judging/verdicts/<pair>__seat<seat>.json\`, one file per packet.
 
 \`\`\`json
 {
@@ -109,7 +109,7 @@ export function extractFrames(p: Paths, codename: string): string[] {
   return names;
 }
 
-function buildSide(p: Paths, codename: string, frames: string[], anchor: boolean): PacketSide {
+function buildSide(p: Paths, codename: string, frames: string[]): PacketSide {
   const ev = join(p.evidence, codename);
   const rel = `evidence/${codename}`;
   return {
@@ -120,26 +120,49 @@ function buildSide(p: Paths, codename: string, frames: string[], anchor: boolean
     playtestShots: listPng(join(ev, 'playtest'), `${rel}/playtest`),
     playtest: readJsonIfExists(join(ev, 'playtest.json')),
     gates: readGates(p, codename),
-    anchor,
   };
 }
 
-/** Throw when any slug, model, harness or family string of any entry appears in `text`. */
-export function assertBlind(text: string, entries: Entry[], where: string): void {
-  const hay = text.toLowerCase();
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Every string leaf of a JSON value (keys are fixed schema, not evidence text). */
+function stringLeaves(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) stringLeaves(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) stringLeaves(x, out);
+  return out;
+}
+
+/**
+ * Entry identity strings (slug, model, harness, family) that occur in `text` as whole tokens:
+ * a match must not touch a letter or digit, so a short name such as "ern" does not fire on
+ * "concern". Returns the distinct offending strings, empty when the text is blind.
+ */
+export function findLeaks(text: string, entries: Entry[]): string[] {
+  const found = new Set<string>();
   for (const e of entries) {
     for (const s of [e.slug, e.model, e.harness, e.family]) {
-      if (s && s.length >= 3 && hay.includes(s.toLowerCase())) {
-        throw new Error(`blindness violation: "${s}" appears in ${where}`);
-      }
+      if (!s || s.trim().length < 2) continue;
+      const re = new RegExp(`(?<![a-z0-9])${escapeRegExp(s.trim())}(?![a-z0-9])`, 'i');
+      if (re.test(text)) found.add(s);
     }
   }
+  return [...found];
+}
+
+/** Leaks in the text values of a packet (JSON keys are the fixed schema and are not scanned). */
+export function packetLeaks(packet: Packet, entries: Entry[]): string[] {
+  return findLeaks(stringLeaves(packet).join('\n'), entries);
 }
 
 export interface PacketRun {
   written: string[];
   kept: string[];
   skippedDidNotFinish: string[];
+  /** Packets not written because their evidence names an entry, with the leaked strings. */
+  blocked: { file: string; leaks: string[] }[];
 }
 
 export function runPackets(
@@ -149,7 +172,7 @@ export function runPackets(
   const entries = loadEntries(p);
   const codenames = loadCodenames(p);
   const seed = opts.seed ?? randomBytes(8).toString('hex');
-  const run: PacketRun = { written: [], kept: [], skippedDidNotFinish: [] };
+  const run: PacketRun = { written: [], kept: [], skippedDidNotFinish: [], blocked: [] };
 
   const playable: { entry: Entry; codename: string }[] = [];
   for (const entry of entries) {
@@ -162,13 +185,18 @@ export function runPackets(
   playable.sort((x, y) => (x.codename < y.codename ? -1 : 1));
 
   const sides = new Map<string, PacketSide>();
-  for (const { entry, codename } of playable) {
+  for (const { codename } of playable) {
     const frames = opts.frames === false ? [] : extractFrames(p, codename);
-    sides.set(codename, buildSide(p, codename, frames, entry.role === 'anchor'));
+    sides.set(codename, buildSide(p, codename, frames));
   }
 
+  // The prompt is fixed text and carries no evidence, so it cannot leak an entry; a whole-word
+  // clash with an ordinary word in it is only worth a warning.
   const prompt = judgePrompt();
-  assertBlind(prompt, entries, 'JUDGE_PROMPT.md');
+  const promptClash = findLeaks(prompt, entries);
+  if (promptClash.length > 0) {
+    console.warn(`warning: JUDGE_PROMPT.md contains the word(s) ${promptClash.join(', ')}`);
+  }
   writeText(join(p.packets, 'JUDGE_PROMPT.md'), prompt);
 
   for (let i = 0; i < playable.length; i++) {
@@ -193,7 +221,11 @@ export function runPackets(
           question: QUESTION,
           sides: { A: sides.get(order[0]) as PacketSide, B: sides.get(order[1]) as PacketSide },
         };
-        assertBlind(JSON.stringify(packet), entries, file);
+        const leaks = packetLeaks(packet, entries);
+        if (leaks.length > 0) {
+          run.blocked.push({ file, leaks });
+          continue;
+        }
         writeJson(file, packet);
         run.written.push(file);
       }

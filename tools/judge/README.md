@@ -48,8 +48,7 @@ A pair id is the two codenames sorted alphabetically and joined with `__` (`kest
       "frames": ["judging/frames/marlin/frame-1.png"],
       "playtestShots": ["evidence/marlin/playtest/play-01.png"],
       "playtest": {},
-      "gates": { "build": true },
-      "anchor": false
+      "gates": { "build": true }
     },
     "B": {}
   }
@@ -57,8 +56,12 @@ A pair id is the two codenames sorted alphabetically and joined with `__` (`kest
 ```
 
 `order` is `[side A, side B]`, drawn from a seeded RNG per pair and seat and recorded. All paths are relative to the
-bakeoff directory. `packets` refuses to write a packet or prompt if any slug, model, harness or family string from
-`entries.json` appears in it (case-insensitive), and keeps existing packets unless `--force`, so recorded orders stay valid.
+bakeoff directory. `packets` does not write a packet if any slug, model, harness or family string from
+`entries.json` appears in its text values as a whole token (case-insensitive; "ern" does not match "concern"). Such
+packets are listed as `BLOCKED` with the leaked strings, the other packets are still written, and the command exits 1,
+so scrub the evidence and rerun. The fixed `JUDGE_PROMPT.md` holds no evidence, so a clash there is only a warning.
+Packets carry no role or anchor marker. Existing packets are kept unless `--force`, so recorded orders stay valid.
+Name each verdict file `<pair>__seat<n>.json`, after its packet.
 
 ## Verdict (`judging/verdicts/*.json`)
 

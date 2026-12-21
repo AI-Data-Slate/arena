@@ -33,8 +33,17 @@ function parse(argv: string[]): { cmd: string; flags: Map<string, string | true>
   return { cmd, flags };
 }
 
-function main(): number {
-  const { cmd, flags } = parse(process.argv.slice(2));
+/** A flag that must be a positive integer; throws a clear message otherwise. */
+export function positiveInt(name: string, v: string | true | undefined): number | undefined {
+  if (v === undefined) return undefined;
+  if (typeof v !== 'string' || !/^[1-9][0-9]*$/.test(v)) {
+    throw new Error(`--${name} must be a positive whole number, got "${v === true ? '' : v}"`);
+  }
+  return Number(v);
+}
+
+export function main(argv: string[] = process.argv.slice(2)): number {
+  const { cmd, flags } = parse(argv);
   if (!cmd || cmd === 'help' || flags.has('help')) {
     console.log(USAGE);
     return cmd ? 0 : 2;
@@ -60,12 +69,20 @@ function main(): number {
         frames: !flags.has('no-frames'),
       });
       console.log(`packets: ${run.written.length} written, ${run.kept.length} kept`);
+      for (const b of run.blocked) {
+        console.error(
+          `BLOCKED ${b.file}: evidence names ${b.leaks.map((l) => `"${l}"`).join(', ')}`,
+        );
+      }
+      if (run.blocked.length > 0) {
+        console.error(`${run.blocked.length} packet(s) not written: scrub the evidence and rerun`);
+      }
       if (run.skippedDidNotFinish.length > 0) {
         console.log(
           `did not finish (automatic losses, no packet): ${run.skippedDidNotFinish.join(', ')}`,
         );
       }
-      return 0;
+      return run.blocked.length > 0 ? 1 : 0;
     }
     case 'ingest': {
       const ing = runIngest(p);
@@ -76,7 +93,7 @@ function main(): number {
     case 'rate': {
       const lb = runRate(p, {
         seed: str('seed'),
-        bootstrap: str('bootstrap') ? Number(str('bootstrap')) : undefined,
+        bootstrap: positiveInt('bootstrap', flags.get('bootstrap')),
         reveal: flags.has('reveal'),
         allowRejected: flags.has('allow-rejected'),
       });
@@ -96,9 +113,16 @@ function main(): number {
   }
 }
 
-try {
-  process.exitCode = main();
-} catch (err) {
-  console.error(`error: ${(err as Error).message}`);
-  process.exitCode = 1;
+/** Run the CLI and turn thrown errors into exit code 1 with a one-line message. */
+export function run(argv: string[]): number {
+  try {
+    return main(argv);
+  } catch (err) {
+    console.error(`error: ${(err as Error).message}`);
+    return 1;
+  }
+}
+
+if (process.argv[1] && /cli\.[tj]s$/.test(process.argv[1])) {
+  process.exitCode = run(process.argv.slice(2));
 }

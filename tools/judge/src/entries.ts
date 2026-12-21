@@ -1,8 +1,12 @@
+import Ajv from 'ajv';
 import { randomInt } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { familiesSchema } from './schemas';
 import type { Entry, Families } from './types';
 import { type Paths, readJson, readJsonIfExists, writeJson } from './util';
+
+const validateFamilies = new Ajv({ allErrors: true, strict: false }).compile(familiesSchema);
 
 const WORDS = [
   'kestrel',
@@ -95,9 +99,16 @@ export function loadCodenames(p: Paths): Record<string, string> {
 }
 
 export function loadFamilies(p: Paths): Families | null {
-  const raw = readJsonIfExists<Partial<Families>>(p.families);
-  if (!raw) return null;
-  return { judges: raw.judges ?? {}, entries: raw.entries ?? {} };
+  const raw = readJsonIfExists<unknown>(p.families);
+  if (raw === null || raw === undefined) return null;
+  if (!validateFamilies(raw)) {
+    const why = (validateFamilies.errors ?? [])
+      .map((e) => `${e.instancePath || '(root)'} ${e.message}`)
+      .join('; ');
+    throw new Error(`${p.families} is malformed: ${why}`);
+  }
+  const f = raw as Partial<Families>;
+  return { judges: f.judges ?? {}, entries: f.entries ?? {} };
 }
 
 /** Assign codenames to slugs; existing assignments are never touched. */

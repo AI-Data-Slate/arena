@@ -24,7 +24,7 @@ Do not guess who built an entry. `reason` is at most 80 words, about what is on 
 
 Return one JSON object and nothing else. Copy `pair` and `order` from the packet; `order`
 is the packet's recorded side order, `["<A codename>", "<B codename>"]`. Add `seat` from the
-packet. Save it as `judging/verdicts/<pair>__<judge id>.json`.
+packet. Save it as `judging/verdicts/<pair>__seat<seat>.json`, one file per packet.
 
 ```json
 {
