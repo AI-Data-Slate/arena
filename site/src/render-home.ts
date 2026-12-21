@@ -1,6 +1,7 @@
 import {
   boardEntry,
   entriesOf,
+  pickShowcase,
   recordOf,
   type Arena,
   type BakeoffInfo,
@@ -107,7 +108,9 @@ function hero(
   entries: DemoManifest[],
   base: string,
 ): HTMLElement {
-  const top = entries.find((d) => d.status !== 'dnf' && !d.role) ?? entries[0];
+  // A published board is already in rank order; without one, no entry may look like the winner.
+  const ranked = entries.find((d) => !d.role && d.status !== 'dnf' && boardEntry(arena, d));
+  const top = ranked ?? pickShowcase(entries);
   const poster = top ? mediaUrl(base, top.evidence?.poster) : null;
   const video = top ? mediaUrl(base, top.evidence?.video) : null;
   const stage = el('div', { class: 'hero-media' });
@@ -117,9 +120,8 @@ function hero(
     clip.setAttribute('data-testid', 'hero-video');
     stage.append(clip);
   }
-  const rank = top ? boardEntry(arena, top) : undefined;
   const caption = top
-    ? `${rank ? 'Top of the board' : 'Featured'}: ${top.title} · ${top.model} · ${top.harness}`
+    ? `${ranked ? 'Top of the board' : 'Now showing'}: ${top.title} · ${top.model} · ${top.harness}`
     : '';
   const actions = el('div', { class: 'hero-actions' });
   if (top)

@@ -17,7 +17,7 @@ const pages: Array<{ name: string; path: string; waitFor: string; media: boolean
   {
     name: 'bakeoff',
     path: 'bakeoff/fleet-command/',
-    waitFor: '[data-testid="leaderboard"]',
+    waitFor: '[data-testid="trust-report"]',
     media: false,
   },
   {

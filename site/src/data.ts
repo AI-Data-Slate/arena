@@ -155,6 +155,18 @@ export function entriesOf(arena: Arena, bakeoffId: string): DemoManifest[] {
   return mine.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
 }
 
+/**
+ * The entry the home hero shows while no ranking is published: any contestant that built, at
+ * random, so the page implies no order. Anchors and the broken fixture are never picked.
+ */
+export function pickShowcase(
+  entries: DemoManifest[],
+  random: () => number = Math.random,
+): DemoManifest | undefined {
+  const pool = entries.filter((d) => !d.role && d.status !== 'dnf');
+  return pool[Math.floor(random() * pool.length)];
+}
+
 /** The plain record of an entry on a board that publishes no ranking. */
 export function recordOf(arena: Arena, demo: DemoManifest): RecordRow | undefined {
   const board = demo.bakeoff ? arena.boards[demo.bakeoff] : undefined;

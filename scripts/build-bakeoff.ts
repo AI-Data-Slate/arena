@@ -286,12 +286,19 @@ export async function publishEvidence(
       // The judge tool's output is published verbatim next to the adapted board the site renders.
       await cp(board, path.join(out, 'judging.json'));
       const trust = await readJson<RawTrust>(path.join(source, 'judging', 'trust.json'));
+      const verdictDir = path.join(source, 'judging', 'verdicts');
+      const verdictFiles: RawVerdict[] = [];
+      for (const name of (await listDir(verdictDir)).filter((f) => f.endsWith('.json'))) {
+        const verdict = await readJson<RawVerdict>(path.join(verdictDir, name));
+        if (verdict) verdictFiles.push(verdict);
+      }
       const adapted = adaptLeaderboard(
         info.id,
         rawBoard,
         trust,
         manifests.filter((m) => m.bakeoff === info.id),
         build.codenames,
+        verdictFiles,
       );
       await writeFile(path.join(out, 'leaderboard.json'), `${JSON.stringify(adapted, null, 2)}\n`);
     } else if (info.leaderboard) await cp(board, path.join(out, 'leaderboard.json'));
@@ -371,7 +378,7 @@ export async function writeVoteIndex(
 export interface RawBoard {
   published?: boolean;
   headline?: string | null;
-  floor?: { passed?: boolean; message?: string };
+  floor?: RawFloor;
   boards?: Record<
     string,
     {
@@ -390,8 +397,21 @@ export interface RawBoard {
   >;
 }
 
+export interface RawFloor {
+  passed?: boolean;
+  message?: string;
+  /** Codenames that should hold the bottom of the board, and those that do instead. */
+  floor?: string[];
+  bottom?: string[];
+}
+
+/** One judge verdict file, as far as the tally reads it. */
+export interface RawVerdict {
+  seat?: number;
+}
+
 export interface RawTrust {
-  floor?: { passed?: boolean; message?: string };
+  floor?: RawFloor;
   agreement?: { share?: number };
   familyAgreement?: Array<{ families: string[]; share: number }>;
   orderEffect?: { sideAShare?: number };
@@ -404,11 +424,34 @@ function gateTotals(manifest: DemoManifest | undefined): { passed: number; total
   return { passed: gates.filter(Boolean).length, total: gates.length };
 }
 
-function adaptTrust(trust: RawTrust | null, board: RawBoard): Trust {
+/** An entry as a reader knows it: its title, plus its role when it is not a contestant. */
+function entryName(codename: string, byCodename: Map<string, DemoManifest>): string {
+  const m = byCodename.get(codename);
+  if (!m) return codename;
+  if (!m.role) return m.title;
+  const role = m.role === 'anchor' ? 'the v1 anchor' : 'the broken fixture';
+  return `${m.title.replace(/\s*\([^)]*\)$/, '')} (${role})`;
+}
+
+/** The judge tool's floor message names codenames; restate it with entry titles. */
+function floorDetail(floor: RawFloor, byCodename: Map<string, DemoManifest>): string {
+  if (floor.passed === true || !floor.floor?.length || !floor.bottom?.length)
+    return floor.message ?? '';
+  const names = (list: string[]): string => list.map((c) => entryName(c, byCodename)).join(' and ');
+  const expected = floor.floor.filter((c) => !floor.bottom?.includes(c));
+  const instead = floor.bottom.filter((c) => !floor.floor?.includes(c));
+  return `${names(expected)} should be at the bottom of the board; ${names(instead)} finished below it`;
+}
+
+function adaptTrust(
+  trust: RawTrust | null,
+  board: RawBoard,
+  byCodename: Map<string, DemoManifest>,
+): Trust {
   const floor = trust?.floor ?? board.floor ?? {};
   const human = trust?.humanAgreement;
   return {
-    floor_check: { passed: floor.passed === true, detail: floor.message ?? '' },
+    floor_check: { passed: floor.passed === true, detail: floorDetail(floor, byCodename) },
     judge_agreement: trust?.agreement?.share ?? 0,
     family_agreement: (trust?.familyAgreement ?? []).map((f) => ({
       pair: f.families.join(' / '),
@@ -438,6 +481,7 @@ export function adaptLeaderboard(
   trust: RawTrust | null,
   manifests: DemoManifest[],
   codenames: Map<string, string>,
+  verdictFiles: RawVerdict[] = [],
 ): Leaderboard {
   const published = raw.published === true;
   const boardKey = published && raw.headline && raw.boards?.[raw.headline] ? raw.headline : 'agent';
@@ -465,7 +509,7 @@ export function adaptLeaderboard(
     bakeoff: bakeoffId,
     generated: new Date().toISOString().slice(0, 10),
     headline: 'agent' as const,
-    trust: adaptTrust(trust, raw),
+    trust: adaptTrust(trust, raw, byCodename),
   };
   const rows = [...byCodename.entries()].map(([codename, m]) => {
     const r = records[codename] ?? { wins: 0, losses: 0, ties: 0 };
@@ -481,16 +525,28 @@ export function adaptLeaderboard(
         : {}),
     };
   });
+  const judges = new Set(verdictFiles.map((v) => v.seat)).size;
+  const n = byCodename.size;
+  const tally =
+    verdictFiles.length > 0
+      ? {
+          judged: verdictFiles.length,
+          automatic: verdicts - verdictFiles.length,
+          missing: ((n * (n - 1)) / 2) * judges - verdicts,
+          judges,
+          dnf: rows.filter((r) => r.dnf).length,
+        }
+      : undefined;
   if (!published) {
     return {
       ...base,
       published: false,
       withheld:
-        `No ranking is published for this run. The floor check failed (${raw.floor?.message ?? trust?.floor?.message ?? 'see the trust report'}), ` +
+        `No ranking is published for this run. The floor check failed (${base.trust.floor_check.detail || 'see the trust report'}), ` +
         'so the judging cannot be trusted to place the bottom of the board. The floor rule itself is being corrected for wave 2, and nothing here was re-fitted. ' +
         'This page shows each entry\u2019s record, the pair matrix and the trust report only.',
       records: rows,
-      boards: { agent: { verdicts, entries: [], matrix } },
+      boards: { agent: { verdicts, ...(tally ? { tally } : {}), entries: [], matrix } },
     };
   }
   const entries = (source.overall ?? []).map((o) => {
@@ -517,6 +573,6 @@ export function adaptLeaderboard(
       ...(m?.role === 'anchor' ? { anchor: true } : {}),
     };
   });
-  const agent: Board = { verdicts, entries, matrix };
+  const agent: Board = { verdicts, ...(tally ? { tally } : {}), entries, matrix };
   return { ...base, published: true, boards: { agent } };
 }

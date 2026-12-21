@@ -39,8 +39,19 @@ export interface Cell {
   t: number;
 }
 
+/** Where the comparisons on a board came from. */
+export interface Tally {
+  judged: number;
+  automatic: number;
+  missing: number;
+  judges: number;
+  /** Entries that did not finish and therefore lose every pair without a judge call. */
+  dnf: number;
+}
+
 export interface Board {
   verdicts: number;
+  tally?: Tally;
   entries: BoardEntry[];
   matrix: { ids: string[]; cells: Array<Array<Cell | null>> };
 }
@@ -99,6 +110,24 @@ export function notSeparatedLabel(ranks: number[]): string {
   return contiguous && sorted.length > 1
     ? `#${sorted[0]}–#${sorted[sorted.length - 1]}`
     : sorted.map((r) => `#${r}`).join(', ');
+}
+
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const plural = (n: number, noun: string): string => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
+/** Judged verdicts, automatic losses and gaps, stated separately. */
+export function tallyText(board: Board): string {
+  const t = board.tally;
+  if (!t) return `${board.verdicts} pairwise verdicts`;
+  const parts = [
+    `${plural(t.judged, 'judged verdict')} from ${WORDS[t.judges] ?? t.judges} agent judge${t.judges === 1 ? '' : 's'}`,
+  ];
+  if (t.automatic > 0)
+    parts.push(
+      `${plural(t.automatic, 'automatic loss').replace(/losss$/, 'losses')} for the ${t.dnf === 1 ? 'entry' : `${t.dnf} entries`} that did not finish`,
+    );
+  if (t.missing > 0) parts.push(`${plural(t.missing, 'verdict')} missing`);
+  return parts.join(', ');
 }
 
 export function percent(value: number): string {

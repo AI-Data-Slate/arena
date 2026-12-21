@@ -50,6 +50,30 @@ test('home renders hero and a tile per entry from the index, without iframes', a
   await expect(page.getByTestId('results-link')).toHaveAttribute('href', /RESULTS\.md/);
 });
 
+test('home hero shows a random contestant, never an anchor or the fixture', async ({ page }) => {
+  const all = await fleet(page);
+  const pool = (await contestants(page)).filter((d) => d.status !== 'dnf');
+  const seen = new Set<string>();
+  // Sweep the random source across its whole range, one page load per slot.
+  await page.addInitScript(() => {
+    Math.random = () => Number(window.name || 0);
+  });
+  await page.goto('./');
+  for (let i = 0; i < pool.length; i += 1) {
+    await page.evaluate((v) => (window.name = v), String((i + 0.5) / pool.length));
+    await page.reload();
+    const caption = page.getByTestId('hero-caption');
+    await expect(caption).toContainText('Now showing: ');
+    const href = (await page.getByTestId('hero-play').getAttribute('href')) ?? '';
+    const slug = /entry\/([^/]+)\//.exec(href)?.[1] ?? '';
+    const entry = all.find((d) => d.slug === slug);
+    expect(entry?.role, slug).toBeUndefined();
+    await expect(caption).toContainText(entry?.title ?? '?');
+    seen.add(slug);
+  }
+  expect([...seen].sort()).toEqual(pool.map((d) => d.slug).sort());
+});
+
 test('reduced motion: no preview video plays', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
@@ -83,6 +107,16 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
   expect(raw.published).toBe(false);
   await page.goto('bakeoff/fleet-command/');
   await expect(page.getByTestId('no-ranking')).toContainText('No ranking is published');
+  await expect(page.getByTestId('no-ranking')).toContainText('(the v1 anchor)');
+  const codenames = new RegExp(
+    `\\b(${(await ranked(page)).map((d) => d.codename).join('|')})\\b`,
+    'i',
+  );
+  await expect(page.getByTestId('no-ranking')).not.toContainText(codenames);
+  await expect(page.getByTestId('trust-report')).not.toContainText(codenames);
+  await expect(page.getByTestId('board-note')).toContainText(
+    /\d+ judged verdicts from three agent judges, \d+ automatic losses for the entry that did not finish/,
+  );
   const rows = page.getByTestId('record-row');
   await expect(rows).toHaveCount((await fleet(page)).length);
   for (const entry of await ranked(page)) {
@@ -106,6 +140,12 @@ test('bake-off page publishes no ranking: records, pair matrix and trust report 
     );
   // Names fit on one line at 1440px.
   await page.setViewportSize({ width: 1440, height: 900 });
+  // Every records column is visible: the table does not scroll sideways.
+  const records = await page.getByTestId('records-table').evaluate((table) => ({
+    table: table.getBoundingClientRect().width,
+    host: table.parentElement?.clientWidth ?? 0,
+  }));
+  expect(records.table, 'records table is clipped at 1440px').toBeLessThanOrEqual(records.host);
   const wrapped = await page.evaluate(
     () =>
       Array.from(
@@ -169,6 +209,10 @@ test('a did-not-finish entry shows its state instead of a game', async ({ page }
 test('vote mode stores a vote and builds the ballot issue URL', async ({ page, context }) => {
   await page.goto('vote/');
   await expect(page.getByTestId('vote-page')).toBeVisible();
+  await expect(page.getByTestId('vote-page')).toContainText(
+    'Names are hidden on this page, but results are published, so votes are informed preference, not blind judging.',
+  );
+  await expect(page.getByTestId('vote-page')).not.toContainText('anonymous');
   await expect(page.getByTestId('submit-ballot')).toBeDisabled();
   await page.locator('label[for="overall-A"]').click();
   await page.locator('label[for="axis-fun-B"]').click();
