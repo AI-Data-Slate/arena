@@ -333,18 +333,42 @@ h2.display {
   inset: 0;
 }
 
+/* The clips are games with their own HUD text. Behind the copy column (the wrap's left edge plus
+   the headline's width) the clip is blurred and all but blacked out; it clears to the right. */
+.hero-media::before,
 .hero-media::after {
+  --copy-end: calc(max(0px, (100% - 1280px) / 2) + min(820px, 62%));
+
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
+}
+
+.hero-media::before {
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(
+    90deg,
+    #000 var(--copy-end),
+    transparent calc(var(--copy-end) + 160px)
+  );
+}
+
+.hero-media::after {
   background:
-    linear-gradient(90deg, rgb(10 11 14 / 85%) 0%, rgb(10 11 14 / 0%) 60%),
-    linear-gradient(180deg, rgb(10 11 14 / 0%) 25%, rgb(10 11 14 / 88%) 78%, var(--bg) 100%);
+    linear-gradient(
+      90deg,
+      rgb(10 11 14 / 97%) 0%,
+      rgb(10 11 14 / 97%) var(--copy-end),
+      rgb(10 11 14 / 0%) calc(var(--copy-end) + 260px)
+    ),
+    linear-gradient(180deg, rgb(10 11 14 / 0%) 55%, rgb(10 11 14 / 90%) 88%, var(--bg) 100%);
 }
 
 .hero-copy {
   position: relative;
-  z-index: 1;
+  /* Above both scrim layers (z-index 1). */
+  z-index: 2;
   padding-top: 48px;
   padding-bottom: 48px;
   display: grid;
@@ -638,6 +662,11 @@ h2.display {
   .hero-media {
     position: relative;
     aspect-ratio: 16 / 9;
+  }
+
+  /* The copy sits below the clip here, so nothing needs hiding. */
+  .hero-media::before {
+    display: none;
   }
 
   .hero-media::after {

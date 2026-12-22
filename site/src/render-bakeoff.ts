@@ -6,6 +6,7 @@ import {
   notSeparatedLabel,
   overlapping,
   scaleOf,
+  tallyText,
   type Board,
   type BoardEntry,
   type BoardKind,
@@ -145,8 +146,13 @@ function recordRow(demo: DemoManifest, arena: Arena, base: string): HTMLElement 
         'div',
         { class: 'cell-entry' },
         thumb,
-        link(demo.title, `${base}entry/${demo.slug}/`, undefined, 'row-link'),
-        demo.role ? chip(ROLE_LABEL[demo.role]) : null,
+        // The role chip sits under the name so every column fits at 1440px.
+        el(
+          'div',
+          { class: 'cell-name' },
+          link(demo.title, `${base}entry/${demo.slug}/`, undefined, 'row-link'),
+          demo.role ? chip(ROLE_LABEL[demo.role]) : null,
+        ),
       ),
     ),
     el('td', { 'data-label': 'Model', text: demo.role ? '—' : demo.model }),
@@ -200,7 +206,7 @@ function withheldView(arena: Arena, info: BakeoffInfo, lb: Leaderboard, base: st
     el('p', {
       class: 'muted board-note',
       'data-testid': 'board-note',
-      text: `${lb.boards.agent.verdicts} pairwise verdicts from three agent judges. Entries below are in alphabetical order, not by merit. No human ballots yet.`,
+      text: `${tallyText(lb.boards.agent)}. Entries below are in alphabetical order, not by merit. No human ballots yet.`,
     }),
     recordsTable(arena, info, base),
     matrixSection(lb.boards.agent, demos, order),
@@ -257,7 +263,7 @@ function boardView(
     el('p', {
       class: 'muted board-note',
       'data-testid': 'board-note',
-      text: `${board.verdicts} pairwise verdicts. ${headlineNote}`,
+      text: `${tallyText(board)}. ${headlineNote}`,
     }),
     toggle,
     table(board, demos, base),

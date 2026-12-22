@@ -5,8 +5,12 @@
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { DemoManifest } from '../site/src/data.js';
-import type { Axis, Board, Cell, Leaderboard, Trust } from '../site/src/leaderboard.js';
+import type { Axis, Board, Cell, Leaderboard, Tally, Trust } from '../site/src/leaderboard.js';
 import { AXES } from '../site/src/leaderboard.js';
+import { isDidNotFinish, loadCodenames, loadEntries } from '../tools/judge/src/entries.js';
+import { autoLosses, runIngest } from '../tools/judge/src/ingest.js';
+import { SEATS } from '../tools/judge/src/types.js';
+import { paths } from '../tools/judge/src/util.js';
 
 export interface BakeoffInfo {
   id: string;
@@ -292,6 +296,7 @@ export async function publishEvidence(
         trust,
         manifests.filter((m) => m.bakeoff === info.id),
         build.codenames,
+        judgeTally(source),
       );
       await writeFile(path.join(out, 'leaderboard.json'), `${JSON.stringify(adapted, null, 2)}\n`);
     } else if (info.leaderboard) await cp(board, path.join(out, 'leaderboard.json'));
@@ -371,7 +376,7 @@ export async function writeVoteIndex(
 export interface RawBoard {
   published?: boolean;
   headline?: string | null;
-  floor?: { passed?: boolean; message?: string };
+  floor?: RawFloor;
   boards?: Record<
     string,
     {
@@ -390,8 +395,16 @@ export interface RawBoard {
   >;
 }
 
+export interface RawFloor {
+  passed?: boolean;
+  message?: string;
+  /** Codenames that should hold the bottom of the board, and those that do instead. */
+  floor?: string[];
+  bottom?: string[];
+}
+
 export interface RawTrust {
-  floor?: { passed?: boolean; message?: string };
+  floor?: RawFloor;
   agreement?: { share?: number };
   familyAgreement?: Array<{ families: string[]; share: number }>;
   orderEffect?: { sideAShare?: number };
@@ -404,11 +417,61 @@ function gateTotals(manifest: DemoManifest | undefined): { passed: number; total
   return { passed: gates.filter(Boolean).length, total: gates.length };
 }
 
-function adaptTrust(trust: RawTrust | null, board: RawBoard): Trust {
+/**
+ * Where a bake-off's comparisons came from, counted by the judge tool's own rules: rejected
+ * verdict files do not count. Null when the judging inputs cannot be read.
+ */
+export function judgeTally(source: string): Tally | null {
+  try {
+    const p = paths(source);
+    const codenames = loadCodenames(p);
+    const entries = loadEntries(p).filter((e) => codenames[e.slug]);
+    const agent = runIngest(p).comparisons.filter((c) => c.source === 'agent');
+    const automatic = autoLosses(p).length;
+    const pairs = (entries.length * (entries.length - 1)) / 2;
+    return {
+      judged: agent.length,
+      automatic,
+      missing: pairs * SEATS - agent.length - automatic,
+      judges: new Set(agent.map((c) => c.judge)).size,
+      dnf: entries.filter((e) => isDidNotFinish(p, e, codenames[e.slug] ?? '')).length,
+    };
+  } catch {
+    return null;
+  }
+}
+
+const ROLE_NAME = { anchor: 'the v1 anchor', broken: 'the broken fixture' } as const;
+
+/** An entry as a reader knows it: its title, plus its role when it is not a contestant. */
+function entryName(codename: string, byCodename: Map<string, DemoManifest>): string {
+  const m = byCodename.get(codename);
+  if (!m) return codename;
+  if (!m.role) return m.title;
+  return `${m.title.replace(/\s*\([^)]*\)$/, '')} (${ROLE_NAME[m.role]})`;
+}
+
+/** The judge tool's floor message names codenames; restate it with entry titles. */
+function floorDetail(floor: RawFloor, byCodename: Map<string, DemoManifest>): string {
+  if (floor.passed === true || !floor.floor?.length || !floor.bottom?.length)
+    return floor.message ?? '';
+  const names = (list: string[]): string => list.map((c) => entryName(c, byCodename)).join(' and ');
+  const expected = floor.floor.filter((c) => !floor.bottom?.includes(c));
+  const instead = floor.bottom.filter((c) => !floor.floor?.includes(c));
+  if (!expected.length || !instead.length)
+    return 'the expected entries are not at the bottom of the board';
+  return `${names(expected)} should be at the bottom of the board; ${names(instead)} finished below it`;
+}
+
+function adaptTrust(
+  trust: RawTrust | null,
+  board: RawBoard,
+  byCodename: Map<string, DemoManifest>,
+): Trust {
   const floor = trust?.floor ?? board.floor ?? {};
   const human = trust?.humanAgreement;
   return {
-    floor_check: { passed: floor.passed === true, detail: floor.message ?? '' },
+    floor_check: { passed: floor.passed === true, detail: floorDetail(floor, byCodename) },
     judge_agreement: trust?.agreement?.share ?? 0,
     family_agreement: (trust?.familyAgreement ?? []).map((f) => ({
       pair: f.families.join(' / '),
@@ -438,6 +501,7 @@ export function adaptLeaderboard(
   trust: RawTrust | null,
   manifests: DemoManifest[],
   codenames: Map<string, string>,
+  counts: Tally | null = null,
 ): Leaderboard {
   const published = raw.published === true;
   const boardKey = published && raw.headline && raw.boards?.[raw.headline] ? raw.headline : 'agent';
@@ -465,7 +529,7 @@ export function adaptLeaderboard(
     bakeoff: bakeoffId,
     generated: new Date().toISOString().slice(0, 10),
     headline: 'agent' as const,
-    trust: adaptTrust(trust, raw),
+    trust: adaptTrust(trust, raw, byCodename),
   };
   const rows = [...byCodename.entries()].map(([codename, m]) => {
     const r = records[codename] ?? { wins: 0, losses: 0, ties: 0 };
@@ -481,16 +545,24 @@ export function adaptLeaderboard(
         : {}),
     };
   });
+  // Stated only when it accounts for exactly the comparisons on the board.
+  const tally =
+    counts &&
+    counts.judged > 0 &&
+    counts.missing >= 0 &&
+    counts.judged + counts.automatic === verdicts
+      ? counts
+      : undefined;
   if (!published) {
     return {
       ...base,
       published: false,
       withheld:
-        `No ranking is published for this run. The floor check failed (${raw.floor?.message ?? trust?.floor?.message ?? 'see the trust report'}), ` +
+        `No ranking is published for this run. The floor check failed (${base.trust.floor_check.detail || 'see the trust report'}), ` +
         'so the judging cannot be trusted to place the bottom of the board. The floor rule itself is being corrected for wave 2, and nothing here was re-fitted. ' +
         'This page shows each entry\u2019s record, the pair matrix and the trust report only.',
       records: rows,
-      boards: { agent: { verdicts, entries: [], matrix } },
+      boards: { agent: { verdicts, ...(tally ? { tally } : {}), entries: [], matrix } },
     };
   }
   const entries = (source.overall ?? []).map((o) => {
@@ -517,6 +589,6 @@ export function adaptLeaderboard(
       ...(m?.role === 'anchor' ? { anchor: true } : {}),
     };
   });
-  const agent: Board = { verdicts, entries, matrix };
+  const agent: Board = { verdicts, ...(tally ? { tally } : {}), entries, matrix };
   return { ...base, published: true, boards: { agent } };
 }

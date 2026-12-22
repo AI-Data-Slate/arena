@@ -197,11 +197,11 @@ export async function renderVote(base: string, root: HTMLElement): Promise<void>
       el(
         'div',
         { class: 'wrap page', 'data-testid': 'vote-page' },
-        el('p', { class: 'eyebrow', text: 'Vote mode · entries are anonymous' }),
+        el('p', { class: 'eyebrow', text: 'Vote mode · names hidden' }),
         el('h1', { class: 'display', 'data-testid': 'vote-question', text: index.question }),
         el('p', {
           class: 'muted',
-          text: 'Play both for a few minutes, then choose. Names stay hidden until the results are revealed.',
+          text: 'Play both for a few minutes, then choose. Names are hidden on this page, but results are published, so votes are informed preference, not blind judging.',
         }),
         el('div', { class: 'vote-pair' }, playPanel(a, 'A', base), playPanel(b, 'B', base)),
         el(
