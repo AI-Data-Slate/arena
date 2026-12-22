@@ -332,7 +332,25 @@ for (const [name, route] of [
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(route);
     await page.waitForSelector('main > *');
-    await page.waitForLoadState('networkidle');
+    // Streaming attract clips keep a 206 range response open, so networkidle can hang on home.
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await document.fonts.ready;
+      const pending = Array.from(document.querySelectorAll('img')).filter(
+        (img) =>
+          !img.complete &&
+          (img.loading !== 'lazy' || img.getBoundingClientRect().top < window.innerHeight),
+      );
+      await Promise.all(
+        pending.map(
+          (img) =>
+            new Promise<void>((resolve) => {
+              img.addEventListener('load', () => resolve(), { once: true });
+              img.addEventListener('error', () => resolve(), { once: true });
+            }),
+        ),
+      );
+    });
     const report = await layoutReport(page);
     expect(report.overflowX, 'horizontal overflow').toBeLessThanOrEqual(0);
     expect(report.minFontPx, report.minFontSample).toBeGreaterThanOrEqual(14);
